@@ -4,7 +4,7 @@
   { "id": "game-07", "title": "게임 7", "category": "", "engine": "E", "icon": "🔤" },
   { "id": "game-08", "title": "짝 찾기", "category": "", "engine": "A", "icon": "🍎" },
   { "id": "game-09", "title": "게임 9", "category": "", "engine": "B", "icon": "🧸" },
-  { "id": "game-10", "title": "게임 10", "category": "", "engine": "B", "icon": "🐟" },
+  { "id": "game-10", "title": "물고기 집 찾기", "category": "색", "engine": "B", "icon": "🐟" },
   { "id": "game-11", "title": "게임 11", "category": "", "engine": "A", "icon": "🚗" },
   { "id": "game-12", "title": "키 순서", "category": "", "engine": "C", "icon": "📏" },
   { "id": "game-14", "title": "게임 14", "category": "", "engine": "B", "icon": "🌈" },

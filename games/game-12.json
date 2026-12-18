@@ -1,0 +1,17 @@
+{
+  "id": "game-12",
+  "title": "키 순서",
+  "engine": "C",
+  "orientation": ["landscape", "portrait"],
+  "passScore": 3,
+  "rounds": [
+    { "prompt": { "say": "제일 작은 동물부터 차례로 눌러 볼까?" }, "hint": { "say": "제일 작은 친구는 개미야." },
+      "items": [{ "pic": "🐜", "size": 1, "label": "개미" }, { "pic": "🐈", "size": 2, "label": "고양이" }, { "pic": "🐘", "size": 3, "label": "코끼리" }] },
+    { "prompt": { "say": "작은 친구부터 줄을 세워 줘!" }, "hint": { "say": "제일 작은 친구는 생쥐야." },
+      "items": [{ "pic": "🐁", "size": 1, "label": "생쥐" }, { "pic": "🐕", "size": 2, "label": "강아지" }, { "pic": "🦒", "size": 3, "label": "기린" }] },
+    { "prompt": { "say": "이번엔 네 친구야. 작은 친구부터 눌러 볼까?" }, "hint": { "say": "개미, 토끼, 소, 코끼리 순서야." },
+      "items": [{ "pic": "🐜", "size": 1, "label": "개미" }, { "pic": "🐇", "size": 2, "label": "토끼" }, { "pic": "🐄", "size": 3, "label": "소" }, { "pic": "🐘", "size": 4, "label": "코끼리" }] },
+    { "prompt": { "say": "마지막이야! 작은 친구부터 줄을 세워 줘!" }, "hint": { "say": "생쥐, 닭, 강아지, 기린 순서야." },
+      "items": [{ "pic": "🐁", "size": 1, "label": "생쥐" }, { "pic": "🐓", "size": 2, "label": "닭" }, { "pic": "🐕", "size": 3, "label": "강아지" }, { "pic": "🦒", "size": 4, "label": "기린" }] }
+  ]
+}

@@ -17,15 +17,29 @@ export let GAMES = [];
 export function go(name, arg) {
   if (GUARDED.includes(name) && isLocked()) name = 'lock';
   stop();
+  allowPortrait(false);
   current = name;
   app.replaceChildren();
   SCREENS[name](app, arg);
 }
 
-// 1280×800 화면을 기기 크기에 맞춰 확대·축소 (남는 곳은 배경색)
+// 1280×800 화면을 기기 크기에 맞춰 확대·축소 (남는 곳은 배경색).
+// 세로 지원 게임에서 기기가 세로면 800×1280 화면(.port)으로 바꾼다.
+let portrait = null;
 function fit() {
-  const s = Math.min(innerWidth / 1280, innerHeight / 800);
-  app.style.transform = `translate(-50%, -50%) scale(${s})`;
+  const port = portrait && innerHeight > innerWidth;
+  const [w, h] = port ? [800, 1280] : [1280, 800];
+  app.classList.toggle('port', !!port);
+  app.style.width = w + 'px';
+  app.style.height = h + 'px';
+  app.style.transform = `translate(-50%, -50%) scale(${Math.min(innerWidth / w, innerHeight / h)})`;
+}
+// 설치한 앱(전체 화면)에서만 회전 고정이 먹는다. 브라우저 탭에서는 조용히 넘어간다.
+export function allowPortrait(ok) {
+  if (ok === portrait) return;
+  portrait = ok;
+  screen.orientation?.lock?.(ok ? 'any' : 'landscape').catch(() => {});
+  fit();
 }
 addEventListener('resize', fit);
 fit();

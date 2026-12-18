@@ -1,0 +1,24 @@
+{
+  "id": "game-10",
+  "title": "물고기 집 찾기",
+  "engine": "B",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    { "prompt": { "say": "물고기를 같은 색 어항에 넣어 줄까?" }, "hint": { "say": "물고기 색이랑 어항 색이 같아야 해." },
+      "pieces": [{ "color": "#E53935", "key": "r", "label": "빨간 물고기" }, { "color": "#1E88E5", "key": "b", "label": "파란 물고기" }, { "color": "#FDD835", "key": "y", "label": "노란 물고기" }],
+      "targets": [{ "color": "#E53935", "key": "r", "label": "빨간 어항" }, { "color": "#1E88E5", "key": "b", "label": "파란 어항" }, { "color": "#FDD835", "key": "y", "label": "노란 어항" }] },
+    { "prompt": { "say": "이번에도 같은 색 집을 찾아 줘!" }, "hint": { "say": "초록 물고기는 초록 어항으로!" },
+      "pieces": [{ "color": "#43A047", "key": "g", "label": "초록 물고기" }, { "color": "#E53935", "key": "r", "label": "빨간 물고기" }, { "color": "#1E88E5", "key": "b", "label": "파란 물고기" }],
+      "targets": [{ "color": "#43A047", "key": "g", "label": "초록 어항" }, { "color": "#E53935", "key": "r", "label": "빨간 어항" }, { "color": "#1E88E5", "key": "b", "label": "파란 어항" }] },
+    { "prompt": { "say": "물고기들이 집에 가고 싶대. 도와줄까?" }, "hint": { "say": "보라 물고기는 보라 어항으로!" },
+      "pieces": [{ "color": "#8E24AA", "key": "p", "label": "보라 물고기" }, { "color": "#FDD835", "key": "y", "label": "노란 물고기" }, { "color": "#43A047", "key": "g", "label": "초록 물고기" }],
+      "targets": [{ "color": "#8E24AA", "key": "p", "label": "보라 어항" }, { "color": "#FDD835", "key": "y", "label": "노란 어항" }, { "color": "#43A047", "key": "g", "label": "초록 어항" }] },
+    { "prompt": { "say": "같은 색 어항을 찾아 쏙 넣어 볼까?" }, "hint": { "say": "주황 물고기는 주황 어항으로!" },
+      "pieces": [{ "color": "#FB8C00", "key": "o", "label": "주황 물고기" }, { "color": "#1E88E5", "key": "b", "label": "파란 물고기" }, { "color": "#8E24AA", "key": "p", "label": "보라 물고기" }],
+      "targets": [{ "color": "#FB8C00", "key": "o", "label": "주황 어항" }, { "color": "#1E88E5", "key": "b", "label": "파란 어항" }, { "color": "#8E24AA", "key": "p", "label": "보라 어항" }] },
+    { "prompt": { "say": "마지막이야! 물고기를 집에 데려다 줘!" }, "hint": { "say": "물고기 색이랑 어항 색이 같아야 해." },
+      "pieces": [{ "color": "#E53935", "key": "r", "label": "빨간 물고기" }, { "color": "#FB8C00", "key": "o", "label": "주황 물고기" }, { "color": "#43A047", "key": "g", "label": "초록 물고기" }],
+      "targets": [{ "color": "#E53935", "key": "r", "label": "빨간 어항" }, { "color": "#FB8C00", "key": "o", "label": "주황 어항" }, { "color": "#43A047", "key": "g", "label": "초록 어항" }] }
+  ]
+}

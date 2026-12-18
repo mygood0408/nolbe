@@ -1,0 +1,19 @@
+{
+  "id": "game-08",
+  "title": "짝 찾기",
+  "engine": "A",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    { "prompt": { "say": "사과랑 똑같은 그림을 찾아볼까?" }, "hint": { "say": "빨갛고 동그란 사과를 찾아봐." },
+      "target": "🍎", "items": [{ "pic": "🍎", "label": "사과", "answer": true }, { "pic": "🍌", "label": "바나나" }, { "pic": "🍇", "label": "포도" }] },
+    { "prompt": { "say": "강아지랑 똑같은 그림은 어디 있을까?" }, "hint": { "say": "멍멍 짖는 강아지야." },
+      "target": "🐶", "items": [{ "pic": "🐱", "label": "고양이" }, { "pic": "🐶", "label": "강아지", "answer": true }, { "pic": "🐰", "label": "토끼" }] },
+    { "prompt": { "say": "자동차랑 똑같은 그림을 찾아줘!" }, "hint": { "say": "빵빵, 빨간 자동차야." },
+      "target": "🚗", "items": [{ "pic": "🚌", "label": "버스" }, { "pic": "🚲", "label": "자전거" }, { "pic": "🚗", "label": "자동차", "answer": true }] },
+    { "prompt": { "say": "해바라기랑 똑같은 꽃을 찾아볼까?" }, "hint": { "say": "노랗고 커다란 해바라기야." },
+      "target": "🌻", "items": [{ "pic": "🌷", "label": "튤립" }, { "pic": "🌻", "label": "해바라기", "answer": true }, { "pic": "🌹", "label": "장미" }] },
+    { "prompt": { "say": "곰돌이랑 똑같은 그림은 어디 있을까?" }, "hint": { "say": "갈색 곰돌이 얼굴이야." },
+      "target": "🐻", "items": [{ "pic": "🐼", "label": "판다" }, { "pic": "🐨", "label": "코알라" }, { "pic": "🐻", "label": "곰", "answer": true }] }
+  ]
+}

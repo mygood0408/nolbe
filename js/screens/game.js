@@ -4,10 +4,15 @@ import { finishGame, md } from '../core/progress.js';
 import { say } from '../core/voice.js';
 import { sfx } from '../core/sound.js';
 import { get } from '../core/store.js';
-import { go } from '../main.js';
-import * as testEngine from '../engine/test.js';
+import { go, allowPortrait } from '../main.js';
+import * as test from '../engine/test.js';
+import * as A from '../engine/a.js';
+import * as B from '../engine/b.js';
+import * as C from '../engine/c.js';
+import * as D from '../engine/d.js';
+import * as F from '../engine/f.js';
 
-const ENGINES = { test: testEngine };
+const ENGINES = { test, A, B, C, D, F };
 const HINT_MS = 4000;
 const PRAISE = ['잘했어!', '최고야!', '맞았어!', '멋져!'];
 const RETRY = ['괜찮아, 다시 해볼까?', '천천히 다시 찾아보자.'];
@@ -28,6 +33,7 @@ export default async function game(root, meta) {
   const g = createGame(def);
   const engine = ENGINES[def.engine];
   const name = get('app.childName', '');
+  allowPortrait(!!def.orientation?.includes('portrait'));
 
   root.innerHTML = `<div class="scr game">
   <div class="hd"><button class="back" aria-label="처음으로">←</button>
