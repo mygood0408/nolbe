@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>놀이배움 · 1단계 화면 모양 샘플 A/B/C</title>
+<style>
+body{margin:0;padding:24px;background:#ECECEC;font-family:system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;color:#222}
+h1{font-size:30px;margin:0 0 6px} .lead{font-size:18px;margin:0 0 28px}
+section{margin-bottom:44px}
+h2{font-size:28px;margin:0;display:flex;align-items:center;gap:18px}
+h2 p{font-size:18px;font-weight:400;margin:0}
+.icon{width:72px;height:72px;border-radius:18px;background:var(--icon);color:var(--iconInk);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;line-height:1;font-weight:800}
+.icon small{font-size:11px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,576px);gap:18px;margin-top:14px}
+figure{margin:0} figcaption{font-size:17px;margin:0 0 6px;font-weight:700}
+.frame{width:576px;height:360px;overflow:hidden;border-radius:12px;box-shadow:0 2px 8px #0003}
+.scr{width:1280px;height:800px;transform:scale(.45);transform-origin:0 0;background:var(--bg);color:var(--ink);font-weight:var(--fw);position:relative;overflow:hidden}
+.scr *{box-sizing:border-box}
+button{font:inherit}
+
+/* 테마 */
+.tA{--bg:#FFFFFF;--ink:#212121;--panel:#EEEEEE;--t1:#E0E0E0;--t2:#E0E0E0;--t3:#E0E0E0;--t4:#E0E0E0;--t5:#E0E0E0;--tileInk:#212121;--chip:#FFFFFF;--chipOn:#424242;--chipOnInk:#FFFFFF;--btn:#E0E0E0;--btnInk:#212121;--r:8px;--sh:none;--bd:2px solid #9E9E9E;--stage:#F5F5F5;--hint:#FFFFFF;--hintInk:#212121;--fw:500;--icon:#616161;--iconInk:#FFFFFF}
+.tB{--bg:#FFF8EE;--ink:#4A3426;--panel:#FFFFFF;--t1:#FFD6C9;--t2:#D6EBFF;--t3:#D4F3E1;--t4:#E9E1FF;--t5:#FFF0C9;--tileInk:#4A3426;--chip:#FFFFFF;--chipOn:#4A3426;--chipOnInk:#FFF8EE;--btn:#FFE3B3;--btnInk:#4A3426;--r:28px;--sh:0 6px 0 #E8D5BC;--bd:0 solid transparent;--stage:#EAF6EC;--hint:#FFE08A;--hintInk:#4A3426;--fw:700;--icon:#FFD6C9;--iconInk:#4A3426}
+.tC{--bg:#E8F4FF;--ink:#102A43;--panel:#FFFFFF;--t1:#C62828;--t2:#1565C0;--t3:#2E7D32;--t4:#6A1B9A;--t5:#B23C00;--tileInk:#FFFFFF;--chip:#FFFFFF;--chipOn:#1565C0;--chipOnInk:#FFFFFF;--btn:#FFC400;--btnInk:#102A43;--r:20px;--sh:0 6px 0 #102A43;--bd:4px solid #102A43;--stage:#FFFDE7;--hint:#FFC400;--hintInk:#102A43;--fw:800;--icon:#1565C0;--iconInk:#FFFFFF}
+
+/* 홈 */
+.top{height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.logo{font-size:42px;font-weight:800} .logo small{font-size:22px;margin-left:14px;font-weight:600}
+.count{font-size:26px;background:var(--panel);padding:12px 22px;border-radius:var(--r);border:var(--bd)}
+.chips{display:flex;gap:14px;padding:0 40px;height:70px;align-items:center}
+.chip{font-size:24px;padding:10px 26px;border-radius:999px;background:var(--chip);border:var(--bd);color:var(--ink)}
+.chip.on{background:var(--chipOn);color:var(--chipOnInk)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,222px);gap:20px;padding:14px 40px 0}
+.tile{border-radius:var(--r);background:var(--t);color:var(--tileInk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;box-shadow:var(--sh);border:var(--bd)}
+.tile:nth-child(5n+1){--t:var(--t1)}.tile:nth-child(5n+2){--t:var(--t2)}.tile:nth-child(5n+3){--t:var(--t3)}.tile:nth-child(5n+4){--t:var(--t4)}.tile:nth-child(5n){--t:var(--t5)}
+.tile .ic{font-size:84px;line-height:1}
+.tile .nm{font-size:26px;font-weight:800}
+.tile .star{position:absolute;top:8px;right:12px;font-size:36px}
+.dots{display:flex;justify-content:center;gap:14px;height:44px;align-items:center}
+.dots i{width:18px;height:18px;border-radius:50%;background:#BDBDBD}.dots i.on{background:var(--ink)}
+.bottom{display:flex;justify-content:space-between;align-items:center;padding:0 40px;height:110px}
+.btnrow{display:flex;gap:20px}
+.big{font-size:30px;font-weight:800;padding:16px 34px;border-radius:var(--r);background:var(--btn);color:var(--btnInk);border:var(--bd);box-shadow:var(--sh)}
+.gear{font-size:20px;padding:8px 18px;border-radius:var(--r);background:var(--panel);color:var(--ink);border:var(--bd);display:flex;flex-direction:column;align-items:center}
+.gear b{font-size:38px}
+
+/* 공통 머리 */
+.hd{height:100px;display:flex;align-items:center;gap:24px;padding:0 30px;font-size:38px;font-weight:800}
+.hd .sub{margin-left:auto;font-size:28px}
+.back{font-size:44px;width:76px;height:76px;border-radius:50%;background:var(--panel);color:var(--ink);border:var(--bd);flex:none}
+
+/* 게임 C안 */
+.prog{display:flex;gap:14px}.prog i{width:30px;height:30px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}.prog i.on{background:var(--ink)}
+.stage{position:absolute;left:30px;right:30px;top:100px;bottom:30px;border-radius:var(--r);background:var(--stage);border:var(--bd)}
+.ball{position:absolute;width:190px;height:190px;border-radius:50%;top:110px}
+.ball.hl{outline:10px dashed #FFB300;outline-offset:14px}
+.tag{position:absolute;top:30px;left:520px;font-size:24px;background:#FFFFFF;color:#212121;border:3px solid #FFB300;border-radius:999px;padding:6px 18px}
+.guide{position:absolute;left:50px;bottom:50px;display:flex;align-items:flex-end;gap:12px}
+.char{font-size:150px;line-height:1}
+.bubble{background:#FFFFFF;color:#212121;border-radius:28px;padding:22px 26px;font-size:30px;font-weight:700;border:3px solid #424242;margin-bottom:70px}
+.btns{display:flex;gap:14px;margin-top:16px}
+.replay{font-size:24px;font-weight:700;background:#1A6FC0;color:#FFFFFF;border:0;border-radius:999px;padding:12px 24px}
+.hint{font-size:24px;font-weight:700;background:var(--hint);color:var(--hintInk);border:3px solid var(--hintInk);border-radius:999px;padding:9px 24px}
+
+/* 스티커북 */
+.st{fill:#C62828;font-size:17px;font-weight:800;text-anchor:middle}
+.dt{fill:var(--ink);font-size:19px;font-weight:700;text-anchor:middle}
+.no{fill:#5D4037;font-size:28px;font-weight:700;text-anchor:middle}
+
+/* 쿠폰함 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:30px 40px}
+.coupon{display:flex;align-items:center;gap:20px;padding:28px;border-radius:var(--r);background:var(--panel);border:4px dashed var(--ink);color:var(--ink)}
+.coupon .gift{font-size:80px;line-height:1}
+.coupon b{font-size:30px;display:block}.coupon span{font-size:22px;display:block;margin-top:6px}
+.coupon.next{opacity:.55}
+
+/* 설정 */
+.form{padding:6px 60px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border-radius:var(--r);padding:14px 28px;font-size:28px;border:var(--bd);color:var(--ink)}
+.seg{display:flex;gap:10px}.seg span{padding:8px 22px;border-radius:999px;background:var(--bg);border:2px solid var(--ink);font-size:24px}
+.seg span.on{background:var(--chipOn);color:var(--chipOnInk);border-color:var(--chipOn)}
+.inp{background:#FFFFFF;color:#212121;border:2px solid #757575;border-radius:12px;padding:6px 18px;min-width:240px;font-size:26px}
+
+/* 잠금 */
+.lock{display:flex;align-items:center;justify-content:space-around;height:100%}
+.sleep{text-align:center}.sleep .e{font-size:160px;line-height:1}.sleep h3{font-size:46px;margin:14px 0}.sleep p{font-size:30px;margin:0}
+.pad{background:var(--panel);border-radius:var(--r);padding:26px 30px;border:var(--bd);text-align:center;color:var(--ink)}
+.pad .t{font-size:26px;font-weight:800}
+.pins{display:flex;gap:16px;justify-content:center;margin:16px 0}.pins i{width:24px;height:24px;border-radius:50%;border:3px solid var(--ink)}.pins i.f{background:var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(3,96px);gap:14px}
+.keys span{height:80px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;background:var(--bg);border-radius:18px;border:2px solid var(--ink)}
+</style>
+</head>
+<body>
+<h1>놀이배움 · 1단계 화면 모양 샘플</h1>
+<p class="lead">세 가지 중 하나를 골라 주세요. 화면 구성(C안, 6×2 그리드, 기찻길 20칸)은 같고 색·모양만 다릅니다. 토끼와 아이콘은 임시 이모지이며, 일러스트는 5단계에서 정합니다.</p>
+<div id="out"></div>
+<script>
+const TH=[
+ ['tA','A · 임시 회색','모양 결정은 5단계로 미루고 회색 상자와 글자만 씁니다.'],
+ ['tB','B · 파스텔 동화','스티커북 칸과 같은 파스텔 색. 둥글고 부드럽게.'],
+ ['tC','C · 선명한 원색','진한 원색 타일에 흰 글씨, 굵은 테두리.']
+];
+const P=['#FFD6C9','#D6EBFF','#D4F3E1','#E9E1FF','#FFF0C9'];
+const G=[['🧩','게임 2'],['🎨','게임 5'],['🔤','게임 7'],['🍎','짝 찾기',1],['🧸','게임 9'],['🐟','게임 10'],['🚗','게임 11'],['📏','키 순서',1],['🌈','게임 14'],['🎵','게임 15'],['🧠','게임 16'],['ㄱ','단어 찾기',1]];
+const D=['12/9','12/10','12/12','12/13','12/15','12/17','12/18'];
+const POS=[];
+[110,270,430,590,750,910,1070].forEach(x=>POS.push([x,120]));
+[1040,880,720,560,400,240].forEach(x=>POS.push([x,340]));
+[250,385,520,655,790,925,1060].forEach(x=>POS.push([x,560]));
+
+const back='<button class="back">←</button>';
+const home=()=>`<div class="top"><div class="logo">놀이배움<small>놀면서 배우자!</small></div><div class="count">🏅 도장 7 / 20 · 2권</div></div>
+<div class="chips">${['전체','색','그림','숫자','한글','생각','마음'].map((c,i)=>`<span class="chip${i?'':' on'}">${c}</span>`).join('')}</div>
+<div class="tiles">${G.map(([e,n,s])=>`<div class="tile">${s?'<span class="star">⭐</span>':''}<span class="ic">${e}</span><span class="nm">${n}</span></div>`).join('')}</div>
+<div class="dots"><i class="on"></i><i></i></div>
+<div class="bottom"><div class="btnrow"><button class="big">📖 스티커북</button><button class="big">🎟️ 쿠폰함</button></div><button class="gear"><b>⚙️</b>3초 꾹</button></div>`;
+
+const game=()=>`<div class="hd">${back}<div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="stage"><span class="tag">💡 힌트 · 4초 뒤 사라짐</span>
+<div class="ball hl" style="left:540px;background:#E53935"></div><div class="ball" style="left:790px;background:#1E88E5"></div><div class="ball" style="left:1010px;background:#FDD835"></div></div>
+<div class="guide"><div class="char">🐰</div><div class="bubble">빨간 동그라미를 눌러볼까?<div class="btns"><button class="replay">🔊 다시 듣기</button><button class="hint">💡 힌트</button></div></div></div>`;
+
+function board(){
+ const p='M 30 120 H 1130 A 110 110 0 0 1 1130 340 H 170 A 110 110 0 0 0 170 560 H 1150';
+ let s=`<svg viewBox="0 0 1280 700" width="1280" height="700">
+ <path d="${p}" fill="none" stroke="#6D4C41" stroke-width="36" stroke-dasharray="6 14"/>
+ <path d="${p}" fill="none" stroke="#757575" stroke-width="20"/>
+ <path d="${p}" fill="none" style="stroke:var(--bg)" stroke-width="10"/>
+ <rect x="0" y="18" width="112" height="50" rx="10" fill="#2E7D32"/><text x="56" y="53" fill="#FFFFFF" font-size="26" font-weight="800" text-anchor="middle">출발</text>
+ <g transform="translate(1235 60)"><rect x="-4" y="0" width="8" height="70" fill="#424242"/><rect x="-7" y="-38" width="14" height="76" fill="#FFFFFF" stroke="#C62828" stroke-width="3" transform="rotate(45)"/><rect x="-7" y="-38" width="14" height="76" fill="#FFFFFF" stroke="#C62828" stroke-width="3" transform="rotate(-45)"/></g>
+ <rect x="1168" y="500" width="10" height="92" fill="#424242"/><rect x="1110" y="500" width="120" height="16" fill="#C62828"/><rect x="1130" y="500" width="16" height="16" fill="#FFFFFF"/><rect x="1166" y="500" width="16" height="16" fill="#FFFFFF"/><rect x="1202" y="500" width="16" height="16" fill="#FFFFFF"/>
+ <circle cx="1222" cy="630" r="48" fill="#FFF0C9" stroke="#C62828" stroke-width="4" stroke-dasharray="8 6"/><text x="1222" y="650" font-size="54" text-anchor="middle">🎁</text>
+ <text x="1196" y="258" font-size="64" text-anchor="middle">🚂</text><text x="1222" y="214" font-size="34">🐰</text>`;
+ POS.forEach(([x,y],i)=>{
+  s+=`<circle cx="${x}" cy="${y}" r="50" fill="${P[i%5]}" stroke="#FFFFFF" stroke-width="6"/>`;
+  s+= i<D.length
+   ? `<g transform="rotate(-12 ${x} ${y})"><circle cx="${x}" cy="${y}" r="40" fill="none" stroke="#C62828" stroke-width="5"/><text x="${x}" y="${y-5}" class="st">참</text><text x="${x}" y="${y+17}" class="st">잘했어요</text></g><text x="${x}" y="${y+78}" class="dt">${D[i]}</text>`
+   : `<text x="${x}" y="${y+10}" class="no">${i+1}</text>`;
+ });
+ return s+'</svg>';
+}
+const book=()=>`<div class="hd">${back}📖 스티커북 2권<span class="sub">🏅 7 / 20</span></div>${board()}`;
+
+const coupons=()=>`<div class="hd">${back}🎟️ 쿠폰함<span class="sub">모은 쿠폰 1장</span></div>
+<div class="cards">
+<div class="coupon"><span class="gift">🎁</span><div><b>큰 선물 쿠폰</b><span>스티커북 1권 완성</span><span>11월 30일</span></div></div>
+<div class="coupon next"><span class="gift">🔒</span><div><b>다음 쿠폰</b><span>도장 13개 더 모으면!</span></div></div>
+</div>`;
+
+const settings=()=>`<div class="hd">${back}⚙️ 부모 설정</div>
+<div class="form">
+<div class="row">아이 이름<span class="inp">서준</span></div>
+<div class="row">안내 캐릭터<span class="inp">🐰 토끼 ▾</span></div>
+<div class="row">음성<div class="seg"><span class="on">기계 음성</span><span>녹음 음성</span></div></div>
+<div class="row">이용 제한<div class="seg"><span>끄기</span><span class="on">시간</span><span>판 수</span></div></div>
+<div class="row">하루 이용 시간<div class="seg"><span>−</span><span class="on">30분</span><span>+</span></div></div>
+<div class="row">부모 비밀번호 (4자리)<div class="seg"><span>바꾸기</span></div></div>
+</div>`;
+
+const lock=()=>`<div class="lock"><div class="sleep"><div class="e">🌙🐰</div><h3>오늘 놀이 시간이 끝났어요</h3><p>내일 또 만나요!</p></div>
+<div class="pad"><div class="t">부모님 비밀번호</div><div class="pins"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+<div class="keys">${['1','2','3','4','5','6','7','8','9','⌫','0','✓'].map(k=>`<span>${k}</span>`).join('')}</div></div></div>`;
+
+const SCREENS=[['① 홈',home],['② 게임 화면 (C안 · 힌트 켜진 상태)',game],['③ 스티커북 (도장 + 날짜)',book],['④ 쿠폰함',coupons],['⑤ 부모 설정',settings],['⑥ 이용 제한 잠금',lock]];
+document.getElementById('out').innerHTML=TH.map(([cls,name,desc])=>`<section class="${cls}">
+<h2><span class="icon">🐰<small>놀이배움</small></span>${name}<p>${desc}</p></h2>
+<div class="grid">${SCREENS.map(([cap,f])=>`<figure><figcaption>${cap}</figcaption><div class="frame"><div class="scr">${f()}</div></div></figure>`).join('')}</div></section>`).join('');
+</script>
+</body>
+</html>
