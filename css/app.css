@@ -3,7 +3,7 @@
   --bg: #FFF8EE; --ink: #4A3426; --panel: #FFFFFF;
   --t1: #FFD6C9; --t2: #D6EBFF; --t3: #D4F3E1; --t4: #E9E1FF; --t5: #FFF0C9;
   --chipOn: #4A3426; --chipOnInk: #FFF8EE; --btn: #FFE3B3; --hintBg: #FFE08A;
-  --r: 28px; --sh: 0 6px 0 #E8D5BC; --stage: #EAF6EC;
+  --r: 28px; --sh: 0 6px 0 #E8D5BC;
   --red: #C62828; --blue: #1A6FC0; --focus: #E65100;
 }
 * { box-sizing: border-box; }
@@ -54,18 +54,20 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .hd .sub { margin-left: auto; font-size: 28px; }
 .back { font-size: 44px; width: 76px; height: 76px; border-radius: 50%; background: var(--panel); flex: none; }
 
-/* 게임 C안 */
+/* 게임 C안 · 배경 C(카드형): 배너 살구색, 게임 영역 흰 카드 + 갈색 테두리, 그림자 없음 */
+.game { background: var(--btn); }
+.game .hd { height: 92px; }
 .prog { display: flex; gap: 14px; }
 .prog i { width: 30px; height: 30px; border-radius: 50%; background: var(--panel); border: 3px solid var(--ink); }
 .prog i.on { background: var(--ink); }
-.stage { position: absolute; left: 30px; right: 30px; top: 100px; bottom: 30px; border-radius: var(--r); background: var(--stage); }
+.stage { position: absolute; left: 16px; right: 16px; top: 92px; bottom: 16px; border-radius: var(--r); background: #FFFFFF; border: 8px solid var(--ink); }
 .play { position: absolute; inset: 0; }
-.balls { position: absolute; right: 60px; top: 120px; display: flex; gap: 50px; }
+.balls { position: absolute; right: 70px; top: 100px; display: flex; gap: 50px; }
 .ball { width: 190px; height: 190px; border-radius: 50%; box-shadow: 0 8px 0 #0002; }
 .ball.hl { outline: 10px dashed var(--focus); outline-offset: 14px; }
 .ball.no { animation: shake .4s; }
-.tag { position: absolute; top: 24px; right: 60px; font-size: 26px; background: var(--panel); border: 3px solid var(--focus); border-radius: 999px; padding: 6px 20px; }
-.guide { position: absolute; left: 50px; bottom: 50px; display: flex; align-items: flex-end; gap: 12px; z-index: 1; }
+.tag { position: absolute; top: 24px; right: 70px; font-size: 26px; background: var(--panel); border: 3px solid var(--focus); border-radius: 999px; padding: 6px 20px; }
+.guide { position: absolute; left: 64px; bottom: 64px; /* 테두리 안쪽에서 40px 띄움 */ display: flex; align-items: flex-end; gap: 12px; z-index: 1; }
 .char { font-size: 150px; line-height: 1; }
 .bubble { background: #FFFFFF; color: #212121; border-radius: 28px; padding: 22px 26px; font-size: 30px; border: 3px solid #424242; margin-bottom: 70px; max-width: 560px; }
 .btns { display: flex; gap: 14px; margin-top: 16px; }

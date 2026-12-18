@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>놀이배움 · 수정 샘플 (게임 화면 배경, 기차)</title>
+<style>
+body{margin:0;padding:24px;background:#ECECEC;font-family:system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;color:#222}
+h1{font-size:30px;margin:0 0 6px} h2{font-size:26px;margin:34px 0 4px} .lead{font-size:18px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,576px);gap:18px;margin-top:12px}
+figure{margin:0} figcaption{font-size:19px;margin:0 0 6px;font-weight:800} figcaption small{font-weight:400;font-size:15px;display:block}
+.frame{width:576px;height:360px;overflow:hidden;border-radius:12px;box-shadow:0 2px 8px #0003}
+.frame.board{height:315px}
+.scr{width:1280px;height:800px;transform:scale(.45);transform-origin:0 0;position:relative;overflow:hidden;font-weight:700;color:#4A3426}
+.scr.b{height:700px;background:#FFF8EE}
+.scr *{box-sizing:border-box} button{font:inherit;border:0;color:inherit}
+.close{display:flex;align-items:center;gap:14px;margin:8px 0}
+.close svg{background:#FFF8EE;border-radius:12px}
+.play{font-size:18px;font-weight:800;padding:10px 18px;border-radius:999px;background:#4A3426;color:#FFF8EE;cursor:pointer}
+
+/* 게임 화면 공통 (B 파스텔 동화) */
+.hd{height:100px;display:flex;align-items:center;gap:24px;padding:0 30px;font-size:38px;font-weight:800}
+.hd .sub{margin-left:auto;font-size:28px}
+.back{font-size:44px;width:76px;height:76px;border-radius:50%;background:#FFFFFF;color:#4A3426}
+.prog{display:flex;gap:14px}.prog i{width:30px;height:30px;border-radius:50%;background:#FFFFFF;border:3px solid var(--dot)}.prog i.on{background:var(--dot)}
+.stage{position:absolute;left:30px;right:30px;top:100px;bottom:30px;border-radius:28px}
+.ball{position:absolute;width:190px;height:190px;border-radius:50%;top:120px;box-shadow:0 8px 0 #0002}
+.guide{position:absolute;left:50px;bottom:50px;display:flex;align-items:flex-end;gap:12px}
+.char{font-size:150px;line-height:1}
+.bubble{background:#FFFFFF;color:#212121;border-radius:28px;padding:22px 26px;font-size:30px;border:3px solid #424242;margin-bottom:70px}
+.btns{display:flex;gap:14px;margin-top:16px}
+.replay{font-size:24px;background:#1A6FC0;color:#FFFFFF;border-radius:999px;padding:12px 24px}
+.hint{font-size:24px;background:#FFE08A;border:3px solid #4A3426;border-radius:999px;padding:9px 24px}
+
+/* 배경 선택지 */
+.gA{background:#CFE8FB;--dot:#4A3426}.gA .stage{background:#FFFDF6;border:5px solid #4A3426}
+.gB{background:#4A3426;--dot:#FFF8EE}.gB .hd{color:#FFF8EE}.gB .prog i{background:transparent}.gB .prog i.on{background:#FFF8EE}.gB .stage{background:#EAF6EC}
+.gC{background:#FFE3B3;--dot:#4A3426}.gC .stage{background:#FFFFFF;border:8px solid #4A3426;box-shadow:0 10px 0 #C9A97F}
+.gNow{background:#FFF8EE;--dot:#4A3426}.gNow .stage{background:#EAF6EC}
+
+.st{fill:#C62828;font-size:17px;font-weight:800;text-anchor:middle}
+.dt{fill:#4A3426;font-size:19px;font-weight:700;text-anchor:middle}
+.no{fill:#5D4037;font-size:28px;font-weight:700;text-anchor:middle}
+</style>
+</head>
+<body>
+<h1>놀이배움 · 수정 샘플</h1>
+<p class="lead">두 가지를 각각 하나씩 골라 주세요. (예: "배경 B, 기차 A")</p>
+
+<h2>① 게임 화면: 배너와 게임 영역 구분</h2>
+<p class="lead">윗줄(뒤로가기·진행 점·게임 이름)과 바깥 테두리를 <b>배너</b>, 가운데 동그라미가 있는 곳을 <b>게임 영역</b>으로 보고 색을 나눴습니다. 맨 앞은 지금 모습입니다.</p>
+<div class="grid" id="games"></div>
+
+<h2>② 기차: 토끼가 기차 안에 탄 모습 + 도장 따라 움직이기</h2>
+<p class="lead">기차는 가장 최근 도장이 찍힌 정거장 위에 서 있고, 도장이 새로 찍히면 레일을 따라 다음 정거장까지 달려갑니다. "▶ 도장 찍기"를 눌러 움직임을 보세요. "출발" 표지판은 기차와 겹치지 않게 레일 아래로 옮겼습니다.</p>
+<div class="grid" id="trains"></div>
+
+<script>
+// ---------- ① 게임 화면 ----------
+const GAME = [
+ ['gNow','지금','바깥과 게임 영역이 둘 다 옅은 색이라 경계가 흐립니다.'],
+ ['gA','A · 하늘 배너','배너는 연하늘, 게임 영역은 크림색 + 갈색 테두리.'],
+ ['gB','B · 진한 배너','배너는 진한 갈색(글씨는 크림색), 게임 영역은 연초록. 가장 확실히 구분됩니다.'],
+ ['gC','C · 카드형','배너는 살구색, 게임 영역은 흰 카드 + 두꺼운 테두리와 그림자.'],
+];
+const gameHtml = cls => `<div class="scr ${cls}"><div class="hd"><button class="back">←</button>
+ <div class="prog"><i class="on"></i><i></i><i></i></div><span class="sub">짝 찾기</span></div>
+ <div class="stage"><div class="ball" style="left:540px;background:#E53935"></div><div class="ball" style="left:790px;background:#1E88E5"></div><div class="ball" style="left:1010px;background:#FDD835"></div></div>
+ <div class="guide"><div class="char">🐰</div><div class="bubble">빨간 동그라미를 눌러볼까?<div class="btns"><button class="replay">🔊 다시 듣기</button><button class="hint">💡 힌트</button></div></div></div></div>`;
+document.getElementById('games').innerHTML = GAME.map(([c,n,d]) =>
+ `<figure><figcaption>${n}<small>${d}</small></figcaption><div class="frame"><div class="scr-wrap">${gameHtml(c)}</div></div></figure>`).join('');
+
+// ---------- ② 기차 (앞쪽이 오른쪽, 바퀴 바닥이 y=0) ----------
+const RABBIT = (x, y, s) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">🐰</text>`;
+const wheels = (xs, fill, hub) => xs.map(x => `<circle cx="${x}" cy="-10" r="10" fill="${fill}"/><circle cx="${x}" cy="-10" r="3.5" fill="${hub}"/>`).join('');
+const TRAINS = {
+ A: ['A · 빨간 증기기관차', '지붕 있는 운전칸 창문으로 토끼 얼굴이 보여요.', () => `
+  <rect x="-12" y="-46" width="58" height="30" rx="12" fill="#E53935"/>
+  <rect x="24" y="-62" width="12" height="18" fill="#424242"/><rect x="20" y="-66" width="20" height="6" rx="2" fill="#424242"/>
+  <rect x="-50" y="-72" width="42" height="56" rx="6" fill="#C62828"/><rect x="-55" y="-78" width="52" height="9" rx="3" fill="#4A3426"/>
+  <rect x="-44" y="-65" width="30" height="27" rx="4" fill="#FFF8EE"/>${RABBIT(-29, -40, 26)}
+  <polygon points="46,-22 58,-8 46,-8" fill="#4A3426"/><rect x="-55" y="-20" width="104" height="8" rx="3" fill="#4A3426"/>
+  ${wheels([-36, -6, 28], '#424242', '#FFD54F')}`],
+ B: ['B · 파란 꼬마기차', '지붕 없는 운전칸에 토끼가 앉아 있어요. 귀와 얼굴이 다 보여요.', () => `
+  <rect x="-50" y="-42" width="98" height="26" rx="10" fill="#1E88E5"/>
+  <rect x="22" y="-60" width="13" height="20" rx="3" fill="#FDD835"/>
+  <circle cx="44" cy="-30" r="5" fill="#FFF59D"/>
+  ${RABBIT(-30, -46, 36)}
+  <rect x="-52" y="-52" width="42" height="12" rx="5" fill="#1565C0"/>
+  <rect x="-55" y="-20" width="104" height="8" rx="3" fill="#4A3426"/>
+  ${wheels([-34, -4, 28], '#FDD835', '#4A3426')}`],
+ C: ['C · 초록 기관차 + 객차', '기관차 창문에 토끼, 뒤에 노란 객차 한 칸이 따라와요.', () => `
+  <rect x="-112" y="-50" width="60" height="34" rx="6" fill="#FFB74D"/>
+  <rect x="-104" y="-44" width="18" height="14" rx="3" fill="#FFF8EE"/><rect x="-78" y="-44" width="18" height="14" rx="3" fill="#FFF8EE"/>
+  <rect x="-54" y="-24" width="8" height="5" fill="#4A3426"/>
+  <rect x="-12" y="-46" width="58" height="30" rx="12" fill="#43A047"/>
+  <rect x="24" y="-62" width="12" height="18" fill="#424242"/>
+  <rect x="-46" y="-72" width="38" height="56" rx="6" fill="#2E7D32"/><rect x="-50" y="-78" width="46" height="9" rx="3" fill="#4A3426"/>
+  <rect x="-40" y="-65" width="26" height="27" rx="4" fill="#FFF8EE"/>${RABBIT(-27, -40, 24)}
+  <polygon points="46,-22 58,-8 46,-8" fill="#4A3426"/><rect x="-115" y="-20" width="164" height="8" rx="3" fill="#4A3426"/>
+  ${wheels([-100, -66, -32, -4, 28], '#424242', '#FFD54F')}`],
+};
+
+const PASTEL = ['#FFD6C9','#D6EBFF','#D4F3E1','#E9E1FF','#FFF0C9'];
+const POS = [
+ ...[150,305,460,615,770,925,1080].map(x=>[x,120]),
+ ...[1040,880,720,560,400,240].map(x=>[x,340]),
+ ...[250,385,520,655,790,925,1060].map(x=>[x,560]),
+];
+const RAIL = 'M 30 120 H 1130 A 110 110 0 0 1 1130 340 H 170 A 110 110 0 0 0 170 560 H 1150';
+const LIFT = 52;           // 기차가 정거장 위로 떠 있는 높이 (정거장 반지름 50)
+const DATES = ['12/9','12/10','12/12','12/13','12/15','12/17','12/18','12/19','12/20','12/21'];
+
+function stationSvg(i, stamped) {
+ const [x,y] = POS[i];
+ let s = `<circle cx="${x}" cy="${y}" r="50" fill="${PASTEL[i%5]}" stroke="#FFFFFF" stroke-width="6"/>`;
+ s += stamped
+  ? `<g transform="rotate(-12 ${x} ${y})"><circle cx="${x}" cy="${y}" r="40" fill="none" stroke="#C62828" stroke-width="5"/><text x="${x}" y="${y-5}" class="st">참</text><text x="${x}" y="${y+17}" class="st">잘했어요</text></g><text x="${x}" y="${y+78}" class="dt">${DATES[i % DATES.length]}</text>`
+  : `<text x="${x}" y="${y+10}" class="no">${i+1}</text>`;
+ return `<g id="s${i}">${s}</g>`;
+}
+
+function boardSvg(key, n) {
+ return `<svg viewBox="0 0 1280 700" width="1280" height="700">
+ <path d="${RAIL}" fill="none" stroke="#6D4C41" stroke-width="36" stroke-dasharray="6 14"/>
+ <path class="rail" d="${RAIL}" fill="none" stroke="#757575" stroke-width="20"/>
+ <path d="${RAIL}" fill="none" stroke="#FFF8EE" stroke-width="10"/>
+ <rect x="0" y="152" width="100" height="50" rx="10" fill="#2E7D32"/><text x="50" y="187" fill="#FFFFFF" font-size="26" font-weight="800" text-anchor="middle">출발</text>
+ <g transform="translate(1235 60)"><rect x="-4" y="0" width="8" height="70" fill="#424242"/><rect x="-7" y="-38" width="14" height="76" fill="#FFFFFF" stroke="#C62828" stroke-width="3" transform="rotate(45)"/><rect x="-7" y="-38" width="14" height="76" fill="#FFFFFF" stroke="#C62828" stroke-width="3" transform="rotate(-45)"/></g>
+ <rect x="1168" y="500" width="10" height="92" fill="#424242"/><rect x="1110" y="500" width="120" height="16" fill="#C62828"/><rect x="1130" y="500" width="16" height="16" fill="#FFFFFF"/><rect x="1166" y="500" width="16" height="16" fill="#FFFFFF"/><rect x="1202" y="500" width="16" height="16" fill="#FFFFFF"/>
+ <circle cx="1222" cy="630" r="48" fill="#FFF0C9" stroke="#C62828" stroke-width="4" stroke-dasharray="8 6"/><text x="1222" y="650" font-size="54" text-anchor="middle">🎁</text>
+ ${POS.map((_, i) => stationSvg(i, i < n)).join('')}
+ <g class="train"><g class="flip">${TRAINS[key][2]()}</g></g></svg>`;
+}
+
+// 레일 위 각 정거장의 거리(경로 길이) — 경로를 따라 가장 가까운 점을 찾는다
+function stationLengths(path) {
+ const total = path.getTotalLength();
+ return POS.map(([x,y]) => {
+  let best = 0, bd = Infinity;
+  for (let l = 0; l <= total; l += 2) { const p = path.getPointAtLength(l); const d = (p.x-x)**2 + (p.y-y)**2; if (d < bd) { bd = d; best = l; } }
+  return best;
+ });
+}
+
+function place(train, path, len) {
+ const p = path.getPointAtLength(len);
+ const q = path.getPointAtLength(Math.min(len + 1, path.getTotalLength()));
+ const dir = q.x < p.x - 0.01 ? -1 : 1;  // 왼쪽으로 가면 좌우 뒤집기
+ train.setAttribute('transform', `translate(${p.x} ${p.y - LIFT})`);
+ train.firstElementChild.setAttribute('transform', `scale(${dir} 1)`);
+}
+
+function move(train, path, from, to, done) {
+ const dur = Math.max(900, Math.abs(to - from) * 2.2), t0 = performance.now();
+ const step = now => {
+  const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2*k*k : 1 - (-2*k + 2)**2 / 2;
+  place(train, path, from + (to - from) * e);
+  k < 1 ? requestAnimationFrame(step) : done();
+ };
+ requestAnimationFrame(step);
+}
+
+document.getElementById('trains').innerHTML = Object.entries(TRAINS).map(([k,[n,d]]) =>
+ `<figure data-k="${k}"><figcaption>${n}<small>${d}</small></figcaption>
+ <div class="close"><svg viewBox="-125 -90 195 100" width="300" height="154"><line x1="-125" y1="0" x2="70" y2="0" stroke="#757575" stroke-width="5"/>${TRAINS[k][2]()}</svg>
+ <button class="play">▶ 도장 찍기</button></div>
+ <div class="frame board"><div class="scr b">${boardSvg(k, 6)}</div></div></figure>`).join('');
+
+document.querySelectorAll('#trains figure').forEach(fig => {
+ const svg = fig.querySelector('.scr svg'), path = svg.querySelector('.rail'), train = svg.querySelector('.train');
+ const L = stationLengths(path);
+ let n = 6;                                   // 도장 6개 → 기차는 6번 정거장 위
+ place(train, path, L[n - 1]);
+ fig.querySelector('.play').onclick = e => {
+  if (n >= 20) { n = 0; }
+  const from = n ? L[n - 1] : 0;
+  e.target.disabled = true;
+  move(train, path, from, L[n], () => {
+   svg.querySelector('#s' + n).outerHTML = stationSvg(n, true);
+   n++; e.target.disabled = false;
+  });
+ };
+});
+</script>
+</body>
+</html>

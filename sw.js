@@ -1,5 +1,5 @@
 // 오프라인 지원: 온라인이면 항상 새 파일(네트워크 우선), 끊기면 저장해 둔 파일.
-const CACHE = 'nolbe-v1';
+const CACHE = 'nolbe-v2';
 const CORE = [
   './', 'index.html', 'manifest.json', 'css/app.css',
   'js/main.js', 'js/core/store.js', 'js/core/progress.js', 'js/core/game.js', 'js/core/voice.js', 'js/core/sound.js',
