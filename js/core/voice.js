@@ -18,9 +18,8 @@ export const LINES = {
 };
 
 let files = {};
-if (globalThis.document) {
-  fetch('audio/index.json').then(r => r.json()).then(j => { files = j; }).catch(() => {});
-}
+// 앱을 켜자마자 읽는 문장도 녹음으로 나오도록, 목록을 다 읽은 뒤에 말한다
+const ready = globalThis.document && fetch('audio/index.json').then(r => r.json()).then(j => { files = j; }).catch(() => {});
 
 const audio = globalThis.Audio && new Audio();
 let finish = () => {}; // 지금 읽는 문장의 약속을 끝낸다
@@ -51,11 +50,14 @@ export function say(p) {
       speechSynthesis.speak(u);
       timer = setTimeout(done, 1500 + p.say.length * 200); // 끝 신호를 안 주는 기기 대비
     };
-    const file = get('app.voiceMode', 'recorded') === 'recorded' && files[p.voice ?? p.say];
-    if (!file) return tts();
-    audio.src = `audio/${file}`;
-    audio.onended = done;
-    audio.onerror = tts;
-    audio.play().catch(e => { if (e.name === 'NotAllowedError') tts(); }); // 파일 문제는 onerror가 맡는다
+    ready.then(() => {
+      if (finish !== done) return;
+      const file = get('app.voiceMode', 'recorded') === 'recorded' && files[p.voice ?? p.say];
+      if (!file) return tts();
+      audio.src = `audio/${file}`;
+      audio.onended = done;
+      audio.onerror = tts;
+      audio.play().catch(e => { if (e.name === 'NotAllowedError') done(); }); // 화면을 누르기 전이라 소리가 막힘. 파일 문제는 onerror가 맡는다
+    });
   });
 }

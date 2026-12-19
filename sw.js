@@ -1,5 +1,5 @@
 // 오프라인 지원: 온라인이면 항상 새 파일(네트워크 우선), 끊기면 저장해 둔 파일.
-const CACHE = 'nolbe-v6';
+const CACHE = 'nolbe-v7';
 const VOICE = 'nolbe-voice'; // 녹음 음성. 파일 이름이 내용마다 달라서 앱 버전이 올라가도 그대로 쓴다
 const CORE = [
   './', 'index.html', 'manifest.json', 'css/app.css', 'css/engines.css',

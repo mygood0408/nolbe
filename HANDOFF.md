@@ -27,7 +27,7 @@ kidsgame 폴더의 CLAUDE.md와 HANDOFF.md를 끝까지 읽고, HANDOFF.md의 "�
 
 ## 파일 구성
 
-- `index.html`, `manifest.json`(전체 화면·가로), `sw.js`(네트워크 우선 + 오프라인 캐시 `nolbe-v4`)
+- `index.html`, `manifest.json`(전체 화면·가로), `sw.js`(네트워크 우선 + 오프라인 캐시 `nolbe-v7`, 녹음 음성은 따로 `nolbe-voice`)
 - `css/engines.css` — 게임 엔진 화면 전부, `css/app.css` — 나머지 화면. 1280×800 기준, `js/main.js`가 기기 크기에 맞춰 확대·축소
 - `js/main.js` — 화면 전환 `go()`, 이용 시간 10초마다 세기, 제한 걸리면 잠금
 - `js/core/` — store(저장, 접두어 `nolbe.`), progress(도장·권·쿠폰·제한·비밀번호), game(한 판), voice(녹음/TTS), sound(효과음)
@@ -49,7 +49,11 @@ kidsgame 폴더의 CLAUDE.md와 HANDOFF.md를 끝까지 읽고, HANDOFF.md의 "�
 
 ## 알아 둘 점
 
-- voice.js: audioFile이 있으면 무조건 녹음 파일 사용. 설정의 기계/녹음 전환 연결은 5단계
+- 녹음 다시 만들기: 읽는 문장을 바꾸거나 늘리면 `node tests/data.test.mjs`가 "녹음 없음"으로 알려 줌
+  1. `C:/tts/qwen3/.venv/Scripts/python.exe tools/record.py` (빠진 문장만, 문장당 약 2.5초). GPU 6GB를 거의 다 쓰므로 두 개를 동시에 돌리지 않는다
+  2. `python tools/check_voice.py 0 2`와 `1 2`를 동시에 → `python tools/check_voice.py report` (받아쓰기로 대본과 비교)
+  3. `C:/tts/qwen3/.venv/Scripts/python.exe tools/record.py --build` (mp3와 `audio/index.json`)
+- 원본 wav는 `voice-work/`(git 제외). 이상하게 읽는 문장은 `record.py`의 `READ`에 소리 나는 대로 적음. 게임 밖에서 읽는 문장은 `voice.js`의 `LINES`
 - 파일을 바꿔 배포할 때 `sw.js`의 `CACHE` 이름 숫자를 올리고, 새 파일은 `CORE` 목록에 추가
 - 도장 글씨 빨강 #C62828은 파스텔 칸 위 4.21~4.97:1 → 큰 글씨 기준(3:1)으로 통과
 
@@ -76,7 +80,7 @@ kidsgame 폴더의 CLAUDE.md와 HANDOFF.md를 끝까지 읽고, HANDOFF.md의 "�
 
 1. 사용자가 태블릿에서 24개 게임을 보고 고칠 점 제시 → 반영. 새 모양을 바꿀 땐 샘플 A/B/C 먼저
 2. 태블릿 실기기에서 세로 회전(12, 19, 20, 29) 확인 필요: 회전 고정은 설치 앱에서만 바뀜
-3. 사용자 승인 후 2·3·4단계 완료 기록, 5단계(디자인 통일: 일러스트, 배경 세트, 녹음 음성) 시작
+3. 사용자 승인 후 2·3·4단계 완료 기록, 5단계(디자인 통일: 일러스트, 배경 세트) 시작
 
 ## 남은 질문 (사용자에게)
 

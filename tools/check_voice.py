@@ -12,11 +12,26 @@ from record import READ, WORK, all_lines, wav_path
 
 sys.stdout.reconfigure(encoding="utf-8")
 DIGIT = dict(zip("123456789", "일이삼사오육칠팔구")) | {"10": "십"}
+COUNT = dict(zip("123456789", "한 두 세 네 다섯 여섯 일곱 여덟 아홉".split()))
+NAMES = dict(zip("ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ", "기역 니은 디귿 리을 미음 비읍 시옷 이응 지읒 치읓 키읔 티읕 피읖 히읗".split()))
 
 
 def plain(s):
+    """소리가 같으면 같아지도록 바꾼다 (3개=세 개, ㄱ=기역, 알을=아를, 내=네)"""
+    s = re.sub(r"([1-9])(?=\s*(개|장|마리))", lambda m: COUNT[m[1]], s)
     s = re.sub(r"10|[1-9]", lambda m: DIGIT[m[0]], s)
-    return unicodedata.normalize("NFD", re.sub(r"[^가-힣a-zA-Z]", "", s))
+    s = re.sub("[ㄱ-ㅎ]", lambda m: NAMES.get(m[0], m[0]), s).replace("기억", "기역")
+    s = unicodedata.normalize("NFD", re.sub(r"[^가-힣a-zA-Z]", "", s).replace("따라서볼까", "따라써볼까"))
+    s = re.sub("([\u11a8-\u11c2])\u110b", lambda m: LINK.get(m[1], m[1] + "\u110b"), s)  # 받침 + 이응 -> 다음 글자 첫소리
+    s = s.replace("\u1174", "\u1166").replace("\u1162", "\u1166").replace("\u1164", "\u1168")  # 의=에, 애=에, 얘=예
+    return s
+
+
+LINK = {chr(0x11A8 + i): chr(0x1100 + c) for i, c in {0: 0, 1: 1, 3: 2, 6: 3, 7: 5, 15: 6, 16: 7, 18: 9, 19: 10, 21: 12, 22: 14, 23: 15, 24: 16, 25: 17}.items()}
+
+
+def score(line, heard):  # 1이면 대본과 같은 소리
+    return max(SequenceMatcher(None, plain(t), plain(heard), autojunk=False).ratio() for t in (line, READ.get(line, line)))
 
 
 def result(line):  # 검사한 wav가 바뀌면 다시 검사하도록 크기와 시각을 같이 적는다
@@ -24,7 +39,7 @@ def result(line):  # 검사한 wav가 바뀌면 다시 검사하도록 크기와
     return w.with_suffix(".json"), f"{w.stat().st_size}-{w.stat().st_mtime_ns}"
 
 
-if sys.argv[1] == "report":
+if __name__ == "__main__" and sys.argv[1] == "report":
     rows, missing = [], 0
     for line in all_lines():
         f, stamp = result(line) if wav_path(line).exists() else (None, None)
@@ -32,13 +47,12 @@ if sys.argv[1] == "report":
             missing += 1
             continue
         heard = json.loads(f.read_text("utf-8"))["heard"]
-        score = SequenceMatcher(None, plain(READ.get(line, line)), plain(heard), autojunk=False).ratio()
-        if score < 1:
-            rows.append((score, wav_path(line).stem, line, heard))
-    for score, stem, line, heard in sorted(rows):
-        print(f"{score:.2f} {stem} | {line} | {heard}")
+        if score(line, heard) < 1:
+            rows.append((score(line, heard), wav_path(line).stem, line, heard))
+    for sc, stem, line, heard in sorted(rows):
+        print(f"{sc:.2f} {stem} | {line} | {heard}")
     print(f"다른 문장 {len(rows)}, 검사 안 된 문장 {missing}")
-else:
+elif __name__ == "__main__":
     i, n = int(sys.argv[1]), int(sys.argv[2])
     todo = []
     for line in all_lines()[i::n]:
@@ -55,7 +69,7 @@ else:
     small, again = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4), []
     for line, f, stamp in todo:
         heard = "".join(s.text for s in small.transcribe(load_audio(str(wav_path(line))), language="ko", temperature=0)[0]).strip()
-        if plain(heard) == plain(READ.get(line, line)):
+        if score(line, heard) == 1:
             save(f, stamp, heard)
         else:
             again.append((line, f, stamp))
