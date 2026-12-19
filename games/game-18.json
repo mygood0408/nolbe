@@ -1,7 +1,7 @@
 {
   "id": "game-18",
   "title": "글자 만들기",
-  "category": "한글",
+  "category": "글",
   "engine": "B",
   "orientation": ["landscape"],
   "passScore": 4,

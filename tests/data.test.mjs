@@ -7,9 +7,9 @@ import { lines } from '../tools/lines.mjs';
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
-const CATS = ['색', '그림', '숫자', '한글', '생각', '마음'];
-assert.equal(index.length, 24);
-assert.equal(new Set(index.map(g => g.id)).size, 24);
+const CATS = ['수', '글', '관찰·집중', '논리·순서', '마음·표현'];
+assert.equal(index.length, 20);
+assert.equal(new Set(index.map(g => g.id)).size, 20);
 
 const check = {
   A(r) {
@@ -44,8 +44,9 @@ for (const g of index) {
   const def = json(`games/${g.id}.json`);
   for (const k of ['id', 'title', 'category', 'engine']) assert.equal(def[k], g[k], `${g.id} ${k}`);
   assert.ok(CATS.includes(g.category) && check[g.engine], g.id);
-  assert.ok(def.passScore >= 1 && def.passScore <= def.rounds.length, g.id);
-  def.rounds.forEach((r, i) => {
+  const sets = def.themes ?? [def.rounds];
+  sets.forEach(s => assert.ok(def.passScore >= 1 && def.passScore <= s.length, g.id));
+  sets.flat().forEach((r, i) => {
     try {
       if (g.engine !== 'write') assert.ok(r.prompt.say && r.hint.say);
       check[g.engine](r);

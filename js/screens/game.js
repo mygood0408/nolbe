@@ -24,6 +24,7 @@ export default async function game(root, meta) {
   const def = await fetch(`games/${meta.id}.json`).then(r => r.json()).catch(() => null);
   if (!def) return go('home'); // 오프라인인데 저장된 파일도 없을 때
   const engine = ENGINES[def.engine];
+  if (def.themes) def.rounds = def.themes[get(`game.${meta.id}.plays`, 0) % def.themes.length];
   if (engine.prepare) def.rounds = def.rounds.map(engine.prepare); // 판마다 달라지는 문제(한글 따라 쓰기)
   const g = createGame(def);
   const name = get('app.childName', '');
@@ -46,8 +47,13 @@ export default async function game(root, meta) {
   const tell = p => { $('.msg').textContent = p.say; return say(p); };
 
   // 안내를 읽고, 읽은 뒤 시작할 것이 있는 엔진(실로폰)은 이어서 시작한다
-  async function ask() {
+  async function ask(intro) {
     const t = ++turn;
+    if (intro) {
+      $('.msg').textContent = g.current.prompt.say;
+      await say(intro);
+      if (t !== turn || !scr.isConnected) return;
+    }
     await tell(g.current.prompt);
     if (t === turn && scr.isConnected) view.start?.();
   }
@@ -61,7 +67,7 @@ export default async function game(root, meta) {
   function show() {
     scr.querySelectorAll('.prog i').forEach((d, i) => d.classList.toggle('on', i < g.index));
     view = engine.mount($('.play'), g.current, onAnswer);
-    ask();
+    ask(g.index === 0 && meta.title);
   }
 
   async function onAnswer(ok) {

@@ -1,0 +1,16 @@
+{
+  "id": "game-10_14",
+  "title": "꼬마 가게",
+  "category": "수",
+  "engine": "B",
+  "orientation": ["landscape"],
+  "passScore": 5,
+  "rounds": [
+    {"prompt":{"say":"토끼 손님이 왔어요. 당근 두 개 주세요!"},"hint":{"say":"당근을 두 개 담아 줘."},"praise":{"say":"고맙습니다! 이제 계산해요."},"layout":"basket","order":["🐰","🥕","🥕"],"pieces":[{"key":"c","pic":"🥕","label":"당근"},{"key":"c","pic":"🥕","label":"당근"},{"key":"a","pic":"🍎","label":"사과"},{"key":"b","pic":"🍞","label":"빵"}],"targets":[{"label":"장바구니","pic":"🛍️","need":{"c":2}}],"count":true},
+    {"prompt":{"say":"동전 두 개를 계산대 위에 놔 줘!"},"hint":{"say":"동전을 하나씩 놓으면서 세어 봐."},"praise":{"say":"띵! 감사합니다! 또 올게요!"},"layout":"basket","count":true,"order":["🐰","🪙","🪙"],"pieces":[{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"}],"targets":[{"label":"계산대","pic":"🏪","need":{"w":2}}]},
+    {"prompt":{"say":"강아지 손님이에요. 달걀 세 개 주세요!"},"hint":{"say":"달걀을 세 개 담아 줘."},"praise":{"say":"고맙습니다! 이제 계산해요."},"layout":"basket","order":["🐶","🥚","🥚","🥚"],"pieces":[{"key":"e","pic":"🥚","label":"달걀"},{"key":"e","pic":"🥚","label":"달걀"},{"key":"e","pic":"🥚","label":"달걀"},{"key":"m","pic":"🥛","label":"우유"},{"key":"c","pic":"🥕","label":"당근"}],"targets":[{"label":"장바구니","pic":"🛍️","need":{"e":3}}],"count":true},
+    {"prompt":{"say":"동전 세 개를 계산대 위에 놔 줘!"},"hint":{"say":"동전을 하나씩 놓으면서 세어 봐."},"praise":{"say":"띵! 감사합니다! 또 올게요!"},"layout":"basket","count":true,"order":["🐶","🪙","🪙","🪙"],"pieces":[{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"}],"targets":[{"label":"계산대","pic":"🏪","need":{"w":3}}]},
+    {"prompt":{"say":"판다 손님이에요. 사과 두 개, 당근 두 개 주세요!"},"hint":{"say":"사과 둘, 당근 둘을 담아 줘."},"praise":{"say":"고맙습니다! 이제 계산해요."},"layout":"basket","order":["🐼","🍎","🍎","🥕","🥕"],"pieces":[{"key":"a","pic":"🍎","label":"사과"},{"key":"a","pic":"🍎","label":"사과"},{"key":"c","pic":"🥕","label":"당근"},{"key":"c","pic":"🥕","label":"당근"},{"key":"b","pic":"🍞","label":"빵"},{"key":"e","pic":"🥚","label":"달걀"}],"targets":[{"label":"장바구니","pic":"🛍️","need":{"a":2,"c":2}}]},
+    {"prompt":{"say":"동전 네 개를 계산대 위에 놔 줘!"},"hint":{"say":"동전을 하나씩 놓으면서 세어 봐."},"praise":{"say":"띵! 감사합니다! 또 올게요!"},"layout":"basket","count":true,"order":["🐼","🪙","🪙","🪙","🪙"],"pieces":[{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"},{"key":"w","pic":"🪙","label":"동전"}],"targets":[{"label":"계산대","pic":"🏪","need":{"w":4}}]}
+  ]
+}

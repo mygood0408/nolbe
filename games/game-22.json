@@ -1,7 +1,7 @@
 {
   "id": "game-22",
   "title": "반대말 찾기",
-  "category": "생각",
+  "category": "글",
   "engine": "A",
   "orientation": ["landscape"],
   "passScore": 4,

@@ -1,7 +1,7 @@
 {
   "id": "game-07",
   "title": "조각 퍼즐",
-  "category": "그림",
+  "category": "관찰·집중",
   "engine": "B",
   "orientation": ["landscape"],
   "passScore": 3,

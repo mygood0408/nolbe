@@ -1,7 +1,7 @@
 {
   "id": "game-32",
   "title": "짝 맞추기",
-  "category": "생각",
+  "category": "논리·순서",
   "engine": "F",
   "orientation": ["landscape"],
   "passScore": 3,

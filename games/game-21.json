@@ -1,7 +1,7 @@
 {
   "id": "game-21",
   "title": "카드 뒤집기",
-  "category": "그림",
+  "category": "관찰·집중",
   "engine": "memory",
   "orientation": ["landscape"],
   "passScore": 3,

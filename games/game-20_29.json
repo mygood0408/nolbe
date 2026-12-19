@@ -1,0 +1,22 @@
+{
+  "id": "game-20_29",
+  "title": "순서 놓기",
+  "category": "논리·순서",
+  "engine": "C",
+  "orientation": ["landscape","portrait"],
+  "passScore": 3,
+  "themes": [
+    [
+      {"prompt":{"say":"병아리가 태어나는 이야기야. 무엇이 먼저일까?"},"hint":{"say":"알, 병아리, 닭 순서야."},"praise":{"say":"알에서 병아리가 나와 닭이 됐어!"},"cards":true,"items":[{"pic":"🥚","label":"알","size":1},{"pic":"🐣","label":"병아리","size":2},{"pic":"🐔","label":"닭","size":3}]},
+      {"prompt":{"say":"비가 왔어. 무슨 일이 먼저일까?"},"hint":{"say":"비가 오고, 우산을 쓰고, 무지개가 떠."},"praise":{"say":"비가 그치고 무지개가 떴어!"},"cards":true,"items":[{"pic":"🌧️","label":"비가 와요","size":1},{"pic":"☂️","label":"우산 써요","size":2},{"pic":"🌈","label":"무지개","size":3}]},
+      {"prompt":{"say":"씨앗이 자라는 이야기야. 차례로 눌러 볼까?"},"hint":{"say":"씨앗, 새싹, 나무, 사과 순서야."},"praise":{"say":"씨앗이 자라서 사과가 열렸어!"},"cards":true,"items":[{"pic":"🌰","label":"씨앗","size":1},{"pic":"🌱","label":"새싹","size":2},{"pic":"🌳","label":"나무","size":3},{"pic":"🍎","label":"사과","size":4}]},
+      {"prompt":{"say":"생일 케이크 이야기야. 차례로 눌러 줘!"},"hint":{"say":"반죽하고, 케이크를 만들고, 노래하고, 먹어."},"praise":{"say":"맛있는 생일 케이크였어!"},"cards":true,"items":[{"pic":"🥣","label":"반죽해요","size":1},{"pic":"🎂","label":"케이크","size":2},{"pic":"🎶","label":"노래해요","size":3},{"pic":"😋","label":"먹어요","size":4}]}
+    ],
+    [
+      {"prompt":{"say":"아침에 무엇부터 할까?"},"hint":{"say":"일어나서, 밥 먹고, 유치원에 가."},"praise":{"say":"아침 준비 끝!"},"cards":true,"items":[{"pic":"🌞","label":"일어나요","size":1},{"pic":"🍚","label":"아침밥","size":2},{"pic":"🎒","label":"유치원","size":3}]},
+      {"prompt":{"say":"저녁에는 무엇부터 할까?"},"hint":{"say":"저녁밥 먹고, 목욕하고, 잠을 자."},"praise":{"say":"잘 자요!"},"cards":true,"items":[{"pic":"🍲","label":"저녁밥","size":1},{"pic":"🛁","label":"목욕해요","size":2},{"pic":"😴","label":"잠자요","size":3}]},
+      {"prompt":{"say":"밖에서 놀고 왔어. 무엇부터 할까?"},"hint":{"say":"집에 와서, 손 씻고, 간식을 먹어."},"praise":{"say":"손 씻고 먹으니 깨끗해!"},"cards":true,"items":[{"pic":"🏠","label":"집에 와요","size":1},{"pic":"🧼","label":"손 씻어요","size":2},{"pic":"🍪","label":"간식","size":3}]},
+      {"prompt":{"say":"하루를 차례로 눌러 볼까?"},"hint":{"say":"일어나서, 유치원에 가고, 저녁밥 먹고, 잠을 자."},"praise":{"say":"오늘 하루도 잘 보냈어!"},"cards":true,"items":[{"pic":"🌞","label":"일어나요","size":1},{"pic":"🎒","label":"유치원","size":2},{"pic":"🍲","label":"저녁밥","size":3},{"pic":"😴","label":"잠자요","size":4}]}
+    ]
+  ]
+}

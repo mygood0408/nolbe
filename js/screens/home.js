@@ -1,56 +1,30 @@
-// 홈: 카테고리 칩, 6×2 그리드(페이지), 스티커북·쿠폰함, 부모 설정(3초 꾹)
+// 홈: 분류 카드 5장 → 그 분류의 게임 목록(5×2, 빈 칸은 "곧 만나요"). 스티커북·쿠폰함·부모 설정(3초 꾹)은 카드 화면에
 import { get } from '../core/store.js';
 import { hasPlayed, hasPin, BOOK_SIZE } from '../core/progress.js';
 import { go, GAMES } from '../main.js';
+import { say, LINES } from '../core/voice.js';
 import { askPin } from './lock.js';
 
-const CATS = ['전체', '색', '그림', '숫자', '한글', '생각', '마음'];
-const PER_PAGE = 12;
-let cat = '전체';
-let page = 0;
+// [분류 이름(games.json의 category), 그림, 눌렀을 때 읽는 말 번호는 순서와 같다]
+const CATS = [['수', '🔢'], ['글', '🔤'], ['관찰·집중', '🔍'], ['논리·순서', '🧩'], ['마음·표현', '💗']];
+const SLOTS = 10;
+let cat = null; // null이면 카드 화면. 게임을 하고 돌아오면 보던 분류 목록으로 온다
 
 export default function home(root) {
-  const list = cat === '전체' ? GAMES : GAMES.filter(g => g.category === cat);
-  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
-  page = Math.min(page, pages - 1);
-  const shown = list.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
-
-  root.innerHTML = `<div class="scr home">
-  <div class="top"><div class="logo">놀이배움<small>놀면서 배우자!</small></div>
-    <div class="count">🏅 도장 ${get('app.stamps', []).length} / ${BOOK_SIZE} · ${get('app.book', 1)}권</div></div>
-  <div class="chips">${CATS.map(c => `<button class="chip${c === cat ? ' on' : ''}" data-cat="${c}">${c}</button>`).join('')}</div>
-  <div class="tiles">${shown.length
-    ? shown.map(g => `<button class="tile" data-id="${g.id}">${hasPlayed(g.id) ? '<span class="star">⭐</span>' : ''}<span class="ic">${g.icon}</span><span class="nm">${g.title}</span></button>`).join('')
-    : '<p class="empty">곧 만나요!</p>'}</div>
-  <div class="dots">${Array.from({ length: pages }, (_, i) => `<button class="${i === page ? 'on' : ''}" data-page="${i}" aria-label="${i + 1}쪽"></button>`).join('')}</div>
-  <div class="bottom">
-    <div class="btnrow"><button class="big" data-go="book">📖 스티커북</button><button class="big" data-go="coupons">🎟️ 쿠폰함</button></div>
-    <button class="gear" aria-label="부모 설정, 3초 길게 누르기"><b>⚙️</b>3초 꾹</button></div>
-  </div>`;
-
+  root.innerHTML = cat === null ? cards() : tiles();
   // 이벤트는 #app(root)이 아니라 이 화면 요소에 단다. root에 달면 다른 화면에서도 계속 동작한다.
   const scr = root.firstElementChild;
-  let swiped = false;
   scr.onclick = e => {
     const b = e.target.closest('button');
-    if (!b || swiped) return;
-    if (b.dataset.cat) { cat = b.dataset.cat; page = 0; home(root); }
-    else if (b.dataset.page) { page = +b.dataset.page; home(root); }
+    if (!b) return;
+    if (b.dataset.cat) { cat = +b.dataset.cat; home(root); say(LINES.cats[cat]); }
     else if (b.dataset.id) go('game', GAMES.find(g => g.id === b.dataset.id));
     else if (b.dataset.go) go(b.dataset.go);
+    else if (b.classList.contains('soon')) say(LINES.soon);
+    else if (b.classList.contains('back')) { cat = null; home(root); }
   };
-
-  // 옆으로 밀어서 페이지 넘기기
-  const tiles = scr.querySelector('.tiles');
-  let x0 = 0;
-  tiles.onpointerdown = e => { x0 = e.clientX; swiped = false; };
-  tiles.onpointerup = e => {
-    const dx = e.clientX - x0;
-    if (Math.abs(dx) < 80 || pages < 2) return;
-    swiped = true;
-    page = Math.max(0, Math.min(pages - 1, page + (dx < 0 ? 1 : -1)));
-    setTimeout(() => home(root)); // 뒤따르는 click이 타일을 열지 않게 한 박자 늦춘다
-  };
+  if (cat !== null) return;
+  say(LINES.home);
 
   // 부모 설정: 3초 길게 누르기 (비밀번호를 정해 두었으면 비밀번호도 확인)
   const gear = scr.querySelector('.gear');
@@ -61,4 +35,26 @@ export default function home(root) {
     timer = setTimeout(() => { cancel(); hasPin() ? askPin(() => go('settings')) : go('settings'); }, 3000);
   };
   gear.onpointerup = gear.onpointerleave = gear.onpointercancel = cancel;
+}
+
+function cards() {
+  return `<div class="scr home">
+  <div class="top"><div class="logo">놀이배움<small>놀면서 배우자!</small></div>
+    <div class="count">🏅 도장 ${get('app.stamps', []).length} / ${BOOK_SIZE} · ${get('app.book', 1)}권</div></div>
+  <div class="cats">${CATS.map(([name, pic], i) => `<button class="cat" data-cat="${i}"><span>${pic}</span><small>${name}</small></button>`).join('')}</div>
+  <div class="bottom">
+    <div class="ask"><span>🐰</span><p>${LINES.home}</p></div>
+    <div class="btnrow"><button class="big" data-go="book">📖 스티커북</button><button class="big" data-go="coupons">🎟️ 쿠폰함</button></div>
+    <button class="gear" aria-label="부모 설정, 3초 길게 누르기"><b>⚙️</b>3초 꾹</button></div>
+  </div>`;
+}
+
+function tiles() {
+  const list = GAMES.filter(g => g.category === CATS[cat][0]);
+  return `<div class="scr home">
+  <div class="top"><button class="back" aria-label="처음으로">←</button>
+    <div class="minis">${CATS.map(([name, pic], i) => `<button class="mini${i === cat ? ' on' : ''}" data-cat="${i}" aria-label="${name}"><span>${pic}</span><small>${name}</small></button>`).join('')}</div></div>
+  <div class="tiles">${list.map(g => `<button class="tile" data-id="${g.id}">${hasPlayed(g.id) ? '<span class="star">⭐</span>' : ''}<span class="ic">${g.icon}</span><span class="nm">${g.title}</span></button>`).join('')}${
+    '<button class="soon" aria-label="곧 만나요"><span>🐰</span></button>'.repeat(Math.max(0, SLOTS - list.length))}</div>
+  </div>`;
 }

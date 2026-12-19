@@ -1,7 +1,7 @@
 {
   "id": "game-16",
   "title": "자음 친구",
-  "category": "한글",
+  "category": "글",
   "engine": "A",
   "orientation": ["landscape"],
   "passScore": 4,

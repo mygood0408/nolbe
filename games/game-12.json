@@ -1,7 +1,7 @@
 {
   "id": "game-12",
   "title": "키 순서",
-  "category": "숫자",
+  "category": "수",
   "engine": "C",
   "orientation": ["landscape","portrait"],
   "passScore": 3,

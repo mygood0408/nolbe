@@ -1,7 +1,7 @@
 {
   "id": "game-31",
   "title": "숫자 점잇기",
-  "category": "숫자",
+  "category": "수",
   "engine": "D",
   "orientation": ["landscape"],
   "passScore": 3,

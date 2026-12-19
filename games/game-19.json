@@ -1,7 +1,7 @@
 {
   "id": "game-19",
   "title": "한글 따라 쓰기",
-  "category": "한글",
+  "category": "글",
   "engine": "write",
   "orientation": ["landscape","portrait"],
   "passScore": 4,

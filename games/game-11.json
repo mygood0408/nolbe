@@ -1,7 +1,7 @@
 {
   "id": "game-11",
   "title": "누가 더 많아?",
-  "category": "숫자",
+  "category": "수",
   "engine": "A",
   "orientation": ["landscape"],
   "passScore": 4,

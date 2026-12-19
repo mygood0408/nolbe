@@ -1,7 +1,7 @@
 // 엔진 B · 드래그 놓기: 조각(pieces)을 끌어 그 조각이 필요한 자리(targets)에 놓는다.
 // target.need = { 조각 key: 개수 }. 모든 자리의 need가 차면 정답. need가 없는 자리나 필요 없는 조각이면 오답.
 // 자리 가장자리에서 60px 안이면 판정하고 자석처럼 붙인다.
-// round.layout: sort(오른쪽에 자리 세로줄) basket(큰 바구니 하나) mix(물감 섞는 그릇) table(책상 위·아래·옆) syl(자모 칸) puzzle(조각판)
+// round.layout: sort(오른쪽에 자리 세로줄) basket(큰 바구니 하나) mix(물감 섞는 그릇) syl(자모 칸) puzzle(조각판)
 import { shuffle, point, box, gap, shake } from './util.js';
 import { sfx } from '../core/sound.js';
 import { say, LINES } from '../core/voice.js';
@@ -38,7 +38,6 @@ export function mount(el, round, onAnswer) {
     basket: () => round.order
       ? `<div class="order" aria-label="주문">${round.order.map(o => `<span>${o}</span>`).join('')}</div>` : '',
     mix: () => `<div class="goal" aria-label="만들 색 ${round.goal.label}"><span class="paint" style="--c:${round.goal.color}"></span><b>${round.goal.label}</b></div>`,
-    table: () => '<div class="desk" aria-hidden="true"></div>',
     syl: () => `<div class="goal" aria-label="만들 글자 ${round.goal}"><span>${round.goal}</span><b>${round.word}</b></div><div class="made" aria-hidden="true">${round.goal}</div>`,
     puzzle: () => `<div class="ghost" aria-hidden="true"><span class="whole">${round.pic}</span></div>`,
   }[layout]?.() ?? '';

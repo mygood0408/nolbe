@@ -1,7 +1,7 @@
 {
   "id": "game-05",
   "title": "소리 따라치기",
-  "category": "색",
+  "category": "마음·표현",
   "engine": "xylo",
   "orientation": ["landscape"],
   "passScore": 3,

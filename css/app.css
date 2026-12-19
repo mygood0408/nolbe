@@ -24,24 +24,34 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .logo { font-size: 42px; font-weight: 800; }
 .logo small { font-size: 22px; margin-left: 14px; font-weight: 600; }
 .count { font-size: 26px; background: var(--panel); padding: 12px 22px; border-radius: var(--r); }
-.chips { display: flex; gap: 14px; padding: 0 40px; height: 70px; align-items: center; }
-.chip { font-size: 24px; padding: 10px 26px; border-radius: 999px; background: var(--panel); }
-.chip.on { background: var(--chipOn); color: var(--chipOnInk); }
-.tiles { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, 222px); gap: 20px; padding: 14px 40px 0; height: 478px; }
-.tile { border-radius: var(--r); background: var(--t1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; position: relative; box-shadow: var(--sh); }
+.cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; padding: 20px 40px; height: 530px; }
+.cat { border-radius: 40px; background: var(--t1); box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.cat span { font-size: 130px; line-height: 1; }
+.cat small { font-size: 24px; }
+.cat:nth-child(2), .mini:nth-child(2) { background: var(--t2); }
+.cat:nth-child(3), .mini:nth-child(3) { background: var(--t3); }
+.cat:nth-child(4), .mini:nth-child(4) { background: var(--t4); }
+.cat:nth-child(5), .mini:nth-child(5) { background: var(--t5); }
+.minis { display: flex; gap: 14px; margin: 0 auto; }
+.mini { width: 150px; height: 84px; border-radius: 22px; background: var(--t1); border: 5px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.mini.on { border-color: var(--ink); }
+.mini span { font-size: 40px; line-height: 1; }
+.mini small { font-size: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 320px); gap: 20px; padding: 20px 40px; }
+.tile { border-radius: var(--r); background: var(--t1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; position: relative; box-shadow: var(--sh); }
 .tile:nth-child(5n+2) { background: var(--t2); }
 .tile:nth-child(5n+3) { background: var(--t3); }
 .tile:nth-child(5n+4) { background: var(--t4); }
 .tile:nth-child(5n) { background: var(--t5); }
-.tile .ic { font-size: 84px; line-height: 1; }
+.tile .ic { font-size: 110px; line-height: 1; }
 .tile .nm { font-size: 26px; font-weight: 800; word-break: keep-all; text-align: center; line-height: 1.2; padding: 0 8px; }
 .tile .star { position: absolute; top: 8px; right: 12px; font-size: 36px; }
-.empty { grid-column: 1 / -1; grid-row: 1 / -1; align-self: center; text-align: center; font-size: 40px; }
-.dots { display: flex; justify-content: center; gap: 6px; height: 44px; align-items: center; }
-.dots button { width: 44px; height: 44px; position: relative; }
-.dots button::after { content: ""; position: absolute; inset: 12px; border-radius: 50%; border: 3px solid var(--ink); }
-.dots button.on::after { background: var(--ink); }
-.bottom { display: flex; justify-content: space-between; align-items: center; padding: 0 40px; height: 110px; }
+.soon { border-radius: var(--r); border: 5px dashed #C9B29A; display: flex; align-items: center; justify-content: center; }
+.soon span { font-size: 90px; filter: grayscale(1); opacity: .25; }
+.ask { display: flex; align-items: center; gap: 12px; }
+.ask span { font-size: 80px; line-height: 1; }
+.ask p { background: #FFFFFF; color: #212121; border: 3px solid #424242; border-radius: 28px; padding: 14px 24px; font-size: 28px; margin: 0; }
+.bottom { display: flex; justify-content: space-between; align-items: center; padding: 0 40px; height: 130px; }
 .btnrow, .row2 { display: flex; gap: 20px; justify-content: center; }
 .big { font-size: 30px; font-weight: 800; padding: 16px 34px; border-radius: var(--r); background: var(--btn); box-shadow: var(--sh); }
 .gear { font-size: 20px; padding: 8px 18px; border-radius: var(--r); background: var(--panel); display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }

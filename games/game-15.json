@@ -1,7 +1,7 @@
 {
   "id": "game-15",
   "title": "주사위 놀이",
-  "category": "숫자",
+  "category": "수",
   "engine": "dice",
   "orientation": ["landscape"],
   "passScore": 4,
