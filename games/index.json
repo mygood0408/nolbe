@@ -7,6 +7,7 @@
   {"id":"game-10","title":"과일 바구니","category":"숫자","engine":"B","icon":"🧺"},
   {"id":"game-11","title":"누가 더 많아?","category":"숫자","engine":"A","icon":"⚖️"},
   {"id":"game-12","title":"키 순서","category":"숫자","engine":"C","icon":"📏"},
+  {"id":"game-13","title":"패턴 기차","category":"숫자","engine":"B","icon":"🚂"},
   {"id":"game-14","title":"꼬마 가게","category":"숫자","engine":"B","icon":"🏪"},
   {"id":"game-15","title":"주사위 놀이","category":"숫자","engine":"dice","icon":"🎲"},
   {"id":"game-16","title":"자음 친구","category":"한글","engine":"A","icon":"ㄱ"},
@@ -22,5 +23,8 @@
   {"id":"game-29","title":"하루 일과 순서","category":"마음","engine":"C","icon":"⏰"},
   {"id":"game-31","title":"숫자 점잇기","category":"숫자","engine":"D","icon":"🔢"},
   {"id":"game-32","title":"짝 맞추기","category":"생각","engine":"F","icon":"🥕"},
-  {"id":"game-34","title":"자음 낚시","category":"한글","engine":"A","icon":"🎣"}
+  {"id":"game-34","title":"자음 낚시","category":"한글","engine":"A","icon":"🎣"},
+  {"id":"game-35","title":"사탕 나눠 담기","category":"숫자","engine":"candy","icon":"🍬"},
+  {"id":"game-36","title":"숫자 따라 쓰기","category":"숫자","engine":"write","icon":"🔟"},
+  {"id":"game-37","title":"손가락 놀이","category":"숫자","engine":"fingers","icon":"✋"}
 ]

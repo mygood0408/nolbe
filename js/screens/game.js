@@ -14,8 +14,10 @@ import * as write from '../engine/write.js';
 import * as xylo from '../engine/xylo.js';
 import * as dice from '../engine/dice.js';
 import * as memory from '../engine/memory.js';
+import * as candy from '../engine/candy.js';
+import * as fingers from '../engine/fingers.js';
 
-const ENGINES = { A, B, C, D, F, write, xylo, dice, memory };
+const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers };
 const HINT_MS = 4000;
 const PRAISE = ['잘했어!', '최고야!', '맞았어!', '멋져!'];
 const RETRY = ['괜찮아, 다시 해볼까?', '천천히 다시 찾아보자.'];

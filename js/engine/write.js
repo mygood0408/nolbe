@@ -34,6 +34,7 @@ function sample(line) {
 export function mount(el, round, onAnswer) {
   const chars = [...round.text];
   const lines = chars.flatMap((ch, c) => strokes(ch).map(s => ({ c, pts: sample(s) })));
+  const flipped = []; // 거꾸로(좌우 반전) 쓰기 시작한 숫자 칸
   let si = 0, idx = 0, drawing = false, hinting = false, cell, ox, oy;
 
   el.innerHTML = '<svg class="ew"></svg>';
@@ -54,14 +55,26 @@ export function mount(el, round, onAnswer) {
     }).join('')
       + lines.map(q => `<polyline class="road" stroke-width="${w * 1.5}" points="${str(q, q.pts)}"/>`).join('')
       + lines.slice(0, si).map(q => `<polyline class="ink" stroke-width="${w}" points="${str(q, q.pts)}"/>`).join('')
-      + (l ? (idx ? `<polyline class="ink" stroke-width="${w}" points="${str(l, l.pts.slice(0, idx + 1))}"/>` : '') + arrow() : '');
+      + (l ? (idx ? `<polyline class="ink" stroke-width="${w}" points="${str(l, l.pts.slice(0, idx + 1))}"/>` : '') + arrow() : '')
+      // 숫자 게임: 다 쓰면 그 수만큼 그림이 하나씩 나타난다
+      + (!l && round.pic ? Array.from({ length: +round.text }, (_, i) => `<text class="num" style="animation-delay:${i * .12}s" x="${920 + (i % 5) * 62}" y="${150 + Math.floor(i / 5) * 90}">${round.pic}</text>`).join('') : '');
+  }
+
+  const mirror = l => { l.pts = l.pts.map(([x, y]) => [300 - x, y]); };
+  // 3이나 7을 뒤집어 쓰는 것은 흔하므로 통과시키고, 다 쓰면 바른 모양으로 다시 보여 준다
+  function tryFlip(p) {
+    const l = lines[si];
+    if (!round.pic || idx || flipped[l.c] !== undefined) return;
+    const d = q => { const [x, y] = px(l.c, q); return Math.hypot(p[0] - x, p[1] - y); };
+    const [x, y] = l.pts[0];
+    if (d(l.pts[0]) > 48 && d([300 - x, y]) <= 48) { flipped[l.c] = true; lines.filter(q => q.c === l.c).forEach(mirror); }
   }
 
   // 가로는 말풍선 위 윗줄(높이 284), 세로는 넓은 위쪽을 쓴다. 화면을 돌려도 쓰던 곳부터 이어진다.
   function layout() {
     const W = el.offsetWidth, H = el.offsetHeight, n = chars.length, port = H > W;
     cell = Math.min(port ? 560 : 284, (W - 80 - 12 * (n - 1)) / n);
-    ox = (W - n * cell - 12 * (n - 1)) / 2;
+    ox = ((round.pic && !port ? 880 : W) - n * cell - 12 * (n - 1)) / 2;
     oy = port ? 40 + (720 - cell) / 2 : 40;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     draw();
@@ -80,7 +93,7 @@ export function mount(el, round, onAnswer) {
     if (idx === l.pts.length - 1) {
       drawing = false; // 다음 획은 손을 떼고 새로 시작한다
       si++; idx = 0;
-      if (si === lines.length) { draw(); onAnswer(true); return true; }
+      if (si === lines.length) { lines.filter(q => flipped[q.c]).forEach(mirror); draw(); onAnswer(true); return true; }
       sfx.note(NOTES[(si - 1) % NOTES.length]);
     }
     draw();
@@ -91,6 +104,7 @@ export function mount(el, round, onAnswer) {
     if (si === lines.length) return;
     svg.setPointerCapture(e.pointerId);
     drawing = true;
+    tryFlip(point(el, e));
     if (!follow(e)) drawing = false;
   };
   svg.onpointermove = e => { if (drawing) follow(e); };

@@ -1,0 +1,15 @@
+{
+  "id": "game-36",
+  "title": "숫자 따라 쓰기",
+  "category": "숫자",
+  "engine": "write",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"step":"숫자","pick":["1","2","3"],"pic":"🍎"},
+    {"step":"숫자","pick":["4","5"],"pic":"🍎"},
+    {"step":"숫자","pick":["1","2","3","4","5"],"pic":"🍎"},
+    {"step":"숫자","pick":["6","7"],"pic":"🍎"},
+    {"step":"숫자","pick":["8","9","10"],"pic":"🍎"}
+  ]
+}
