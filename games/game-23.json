@@ -1,0 +1,15 @@
+{
+  "id": "game-23",
+  "title": "수수께끼",
+  "category": "생각",
+  "engine": "A",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"코가 손처럼 길어요. 나는 누구일까?"},"hint":{"say":"몸집이 아주 큰 동물이야."},"praise":{"say":"딩동댕! 코끼리!"},"items":[{"pic":"🐘","word":"코끼리","answer":true},{"pic":"🐰","word":"토끼"},{"pic":"🐷","word":"돼지"}]},
+    {"prompt":{"say":"비가 올 때 쓰고 나가요. 나는 무엇일까?"},"hint":{"say":"손잡이를 잡고 활짝 펴."},"praise":{"say":"딩동댕! 우산!"},"items":[{"pic":"☂️","word":"우산","answer":true},{"pic":"👓","word":"안경"},{"pic":"🎒","word":"가방"}]},
+    {"prompt":{"say":"노랗고 길어요. 껍질을 벗겨 먹어요. 무엇일까?"},"hint":{"say":"원숭이가 좋아해."},"praise":{"say":"딩동댕! 바나나!"},"items":[{"pic":"🍌","word":"바나나","answer":true},{"pic":"🍇","word":"포도"},{"pic":"🍉","word":"수박"}]},
+    {"prompt":{"say":"집을 등에 지고 느릿느릿 기어가요. 누구일까?"},"hint":{"say":"비 오는 날 풀잎에서 만나."},"praise":{"say":"딩동댕! 달팽이!"},"items":[{"pic":"🐌","word":"달팽이","answer":true},{"pic":"🐝","word":"꿀벌"},{"pic":"🐸","word":"개구리"}]},
+    {"prompt":{"say":"불이 나면 삐뽀삐뽀 달려가요. 무엇일까?"},"hint":{"say":"빨간색 자동차야."},"praise":{"say":"딩동댕! 소방차!"},"items":[{"pic":"🚒","word":"소방차","answer":true},{"pic":"🚌","word":"버스"},{"pic":"🚜","word":"트랙터"}]}
+  ]
+}

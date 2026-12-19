@@ -1,0 +1,15 @@
+{
+  "id": "game-11",
+  "title": "누가 더 많아?",
+  "category": "숫자",
+  "engine": "A",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"어느 쪽에 사과가 더 많을까?"},"hint":{"say":"하나씩 세어 봐."},"items":[{"pic":"🍎","count":4,"label":"4개","answer":true},{"pic":"🍎","count":1,"label":"1개"}]},
+    {"prompt":{"say":"사탕이 더 많은 쪽은 어디일까?"},"hint":{"say":"하나씩 세어 봐."},"items":[{"pic":"🍬","count":5,"label":"5개","answer":true},{"pic":"🍬","count":2,"label":"2개"}]},
+    {"prompt":{"say":"어느 쪽에 병아리가 더 많을까?"},"hint":{"say":"하나씩 세어 봐."},"items":[{"pic":"🐥","count":5,"label":"5개","answer":true},{"pic":"🐥","count":3,"label":"3개"}]},
+    {"prompt":{"say":"강아지랑 고양이 중에 누가 더 많을까?"},"hint":{"say":"하나씩 세어 봐."},"items":[{"pic":"🐶","count":4,"label":"4개","answer":true},{"pic":"🐱","count":3,"label":"3개"}]},
+    {"prompt":{"say":"마지막이야! 별이랑 달 중에 무엇이 더 많을까?"},"hint":{"say":"하나씩 세어 봐."},"items":[{"pic":"⭐","count":6,"label":"6개","answer":true},{"pic":"🌙","count":5,"label":"5개"}]}
+  ]
+}

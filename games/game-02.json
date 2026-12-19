@@ -1,0 +1,15 @@
+{
+  "id": "game-02",
+  "title": "물감 섞기",
+  "category": "색",
+  "engine": "B",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"주황색을 만들어 볼까? 물감 두 개를 그릇에 넣어 봐!"},"hint":{"say":"빨강이랑 노랑을 섞어 봐."},"praise":{"say":"빨강이랑 노랑을 섞으니 주황이 됐어!"},"layout":"mix","goal":{"color":"#FB8C00","label":"주황"},"pieces":[{"key":"r","color":"#E53935","label":"빨강"},{"key":"y","color":"#FDD835","label":"노랑"},{"key":"b","color":"#1E88E5","label":"파랑"}],"targets":[{"label":"물감 그릇","need":{"r":1,"y":1}}]},
+    {"prompt":{"say":"이번엔 초록색이야. 어떤 물감을 섞을까?"},"hint":{"say":"노랑이랑 파랑을 섞어 봐."},"praise":{"say":"노랑이랑 파랑을 섞으니 초록이 됐어!"},"layout":"mix","goal":{"color":"#43A047","label":"초록"},"pieces":[{"key":"y","color":"#FDD835","label":"노랑"},{"key":"b","color":"#1E88E5","label":"파랑"},{"key":"r","color":"#E53935","label":"빨강"}],"targets":[{"label":"물감 그릇","need":{"y":1,"b":1}}]},
+    {"prompt":{"say":"보라색을 만들어 줘!"},"hint":{"say":"빨강이랑 파랑을 섞어 봐."},"praise":{"say":"빨강이랑 파랑을 섞으니 보라가 됐어!"},"layout":"mix","goal":{"color":"#8E44AD","label":"보라"},"pieces":[{"key":"r","color":"#E53935","label":"빨강"},{"key":"b","color":"#1E88E5","label":"파랑"},{"key":"y","color":"#FDD835","label":"노랑"}],"targets":[{"label":"물감 그릇","need":{"r":1,"b":1}}]},
+    {"prompt":{"say":"분홍색은 어떻게 만들까?"},"hint":{"say":"빨강이랑 하양을 섞어 봐."},"praise":{"say":"빨강이랑 하양을 섞으니 분홍이 됐어!"},"layout":"mix","goal":{"color":"#F8A5C2","label":"분홍"},"pieces":[{"key":"r","color":"#E53935","label":"빨강"},{"key":"w","color":"#FFFFFF","label":"하양"},{"key":"b","color":"#1E88E5","label":"파랑"}],"targets":[{"label":"물감 그릇","need":{"r":1,"w":1}}]},
+    {"prompt":{"say":"마지막은 하늘색이야!"},"hint":{"say":"파랑이랑 하양을 섞어 봐."},"praise":{"say":"파랑이랑 하양을 섞으니 하늘색이 됐어!"},"layout":"mix","goal":{"color":"#90CAF9","label":"하늘색"},"pieces":[{"key":"b","color":"#1E88E5","label":"파랑"},{"key":"w","color":"#FFFFFF","label":"하양"},{"key":"r","color":"#E53935","label":"빨강"},{"key":"y","color":"#FDD835","label":"노랑"}],"targets":[{"label":"물감 그릇","need":{"b":1,"w":1}}]}
+  ]
+}

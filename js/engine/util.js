@@ -27,3 +27,16 @@ export function shake(node) {
   void node.offsetWidth;
   node.classList.add('shake');
 }
+
+// 여러 개 중 하나 고르기
+export const pickOne = a => a[Math.floor(Math.random() * a.length)];
+
+// 한글 한 글자를 자모로 나눈다: '강' → ['ㄱ', 'ㅏ', 'ㅇ'], 받침이 없으면 마지막은 ''
+const CHO = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+const JUNG = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
+const JONG = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+export function split(ch) {
+  const n = ch.charCodeAt(0) - 0xAC00;
+  if (n < 0 || n > 11171) return null;
+  return [CHO[Math.floor(n / 588)], JUNG[Math.floor(n % 588 / 28)], JONG[n % 28]];
+}

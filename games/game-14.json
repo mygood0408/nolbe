@@ -1,0 +1,15 @@
+{
+  "id": "game-14",
+  "title": "꼬마 가게",
+  "category": "숫자",
+  "engine": "B",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"토끼 손님이 왔어요. 당근 두 개 주세요!"},"hint":{"say":"당근을 두 개 담아 줘."},"praise":{"say":"고맙습니다! 또 올게요!"},"layout":"basket","order":["🐰","🥕","🥕"],"pieces":[{"key":"c","pic":"🥕","label":"당근"},{"key":"c","pic":"🥕","label":"당근"},{"key":"a","pic":"🍎","label":"사과"},{"key":"b","pic":"🍞","label":"빵"}],"targets":[{"label":"장바구니","pic":"🛍️","need":{"c":2}}]},
+    {"prompt":{"say":"곰 손님이 왔어요. 사과 한 개, 빵 한 개 주세요!"},"hint":{"say":"사과 하나, 빵 하나를 담아 줘."},"praise":{"say":"고맙습니다! 또 올게요!"},"layout":"basket","order":["🐻","🍎","🍞"],"pieces":[{"key":"a","pic":"🍎","label":"사과"},{"key":"b","pic":"🍞","label":"빵"},{"key":"c","pic":"🥕","label":"당근"},{"key":"m","pic":"🥛","label":"우유"}],"targets":[{"label":"장바구니","pic":"🛍️","need":{"a":1,"b":1}}]},
+    {"prompt":{"say":"고양이 손님이에요. 우유 두 개, 빵 한 개 주세요!"},"hint":{"say":"우유 둘, 빵 하나를 담아 줘."},"praise":{"say":"고맙습니다! 또 올게요!"},"layout":"basket","order":["🐱","🥛","🥛","🍞"],"pieces":[{"key":"m","pic":"🥛","label":"우유"},{"key":"m","pic":"🥛","label":"우유"},{"key":"b","pic":"🍞","label":"빵"},{"key":"a","pic":"🍎","label":"사과"},{"key":"e","pic":"🥚","label":"달걀"}],"targets":[{"label":"장바구니","pic":"🛍️","need":{"m":2,"b":1}}]},
+    {"prompt":{"say":"강아지 손님이에요. 달걀 세 개 주세요!"},"hint":{"say":"달걀을 세 개 담아 줘."},"praise":{"say":"고맙습니다! 또 올게요!"},"layout":"basket","order":["🐶","🥚","🥚","🥚"],"pieces":[{"key":"e","pic":"🥚","label":"달걀"},{"key":"e","pic":"🥚","label":"달걀"},{"key":"e","pic":"🥚","label":"달걀"},{"key":"m","pic":"🥛","label":"우유"},{"key":"c","pic":"🥕","label":"당근"}],"targets":[{"label":"장바구니","pic":"🛍️","need":{"e":3}}]},
+    {"prompt":{"say":"판다 손님이에요. 사과 두 개, 당근 두 개 주세요!"},"hint":{"say":"사과 둘, 당근 둘을 담아 줘."},"praise":{"say":"고맙습니다! 또 올게요!"},"layout":"basket","order":["🐼","🍎","🍎","🥕","🥕"],"pieces":[{"key":"a","pic":"🍎","label":"사과"},{"key":"a","pic":"🍎","label":"사과"},{"key":"c","pic":"🥕","label":"당근"},{"key":"c","pic":"🥕","label":"당근"},{"key":"b","pic":"🍞","label":"빵"},{"key":"e","pic":"🥚","label":"달걀"}],"targets":[{"label":"장바구니","pic":"🛍️","need":{"a":2,"c":2}}]}
+  ]
+}

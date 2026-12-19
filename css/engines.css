@@ -1,0 +1,181 @@
+/* 게임 엔진 화면. 게임 영역(.play) 1233×676 기준. 왼쪽 아래 토끼·말풍선(x 40~818, y 364~635)을 피해
+   윗줄(y 40~324)과 오른쪽 줄(x 892~1192)만 쓴다. 세로(.port)는 800×1280 화면 */
+.port .bubble { max-width: 430px; }
+.bubble { word-break: keep-all; }
+.hl { outline: 10px dashed var(--focus); outline-offset: 8px; }
+
+/* A · 터치 선택 */
+.ea { position: absolute; left: 40px; right: 40px; top: 40px; height: 270px; display: flex; align-items: center; justify-content: center; gap: 28px; }
+.target { flex: none; width: 240px; height: 240px; border-radius: var(--r); background: var(--t5); border: 6px dashed var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 140px; line-height: 1; }
+.target b { font-size: 36px; }
+.target:has(b) .t { font-size: 116px; }
+.arrow { font-size: 70px; }
+.opts { display: flex; gap: 36px; }
+.opt { width: 230px; height: 230px; padding: 0; border-radius: var(--r); background: var(--t2); font-size: 150px; line-height: 1; box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.opt:nth-child(2) { background: var(--t3); }
+.opt:nth-child(3) { background: var(--t4); }
+.opt b { font-size: 36px; }
+.opt:has(b) .pic { font-size: 112px; }
+.txt { font-size: 140px; font-weight: 800; }
+.shadow { filter: brightness(0); transition: filter .3s; }
+.opt.done .shadow { filter: none; }
+.opt.done:nth-child(n) { background: var(--t5); box-shadow: none; }
+.flip { animation: flip .5s linear; }
+@keyframes flip { 50% { transform: rotateY(90deg); } }
+/* 많은 쪽 고르기 */
+.groups .opt { width: 500px; height: 260px; }
+.grp { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px 14px; width: 440px; }
+.grp i { font-style: normal; font-size: 84px; line-height: 1.2; }
+/* 헤엄치는 물고기: 칸마다 하나씩 들어가고 칸 안에서만 움직여 서로 겹치지 않는다 */
+.ea.swim { height: 290px; }
+.swim .opts { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 138px); gap: 8px 0; }
+.swim .opt { position: relative; width: 236px; height: 138px; flex-direction: row; gap: 4px; padding: 0 34px 0 46px; animation: swim 7s ease-in-out infinite alternate; }
+.swim .opt:nth-child(n) { background: none; box-shadow: none; }
+.swim .opt:nth-child(even) { animation-duration: 9s; animation-direction: alternate-reverse; }
+.swim .opt svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--t1); stroke: var(--ink); stroke-width: 4; }
+.swim .opt:nth-child(2) svg { fill: var(--t2); }
+.swim .opt:nth-child(3) svg { fill: var(--t3); }
+.swim .opt:nth-child(4) svg { fill: var(--t4); }
+.swim .opt:nth-child(5) svg { fill: var(--t5); }
+.swim .opt .eye { fill: var(--ink); }
+.swim .opt .pic { position: relative; font-size: 50px; }
+.swim .opt b { position: relative; font-size: 31px; white-space: nowrap; }
+.swim .opt.done { animation-play-state: paused; opacity: .4; }
+.swim .opt.shake { animation: shake .4s, swim 7s ease-in-out infinite alternate; }
+@keyframes swim { to { translate: 140px 0; } }
+
+/* B · 드래그 놓기 */
+.pcs { position: absolute; left: 40px; top: 40px; width: 780px; height: 284px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: space-evenly; gap: 8px; }
+.pc { min-width: 120px; height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 100px; line-height: 1; touch-action: none; cursor: grab; transition: transform .25s ease-out, opacity .3s; position: relative; z-index: 1; }
+.pc b { font-size: 28px; margin-top: 8px; }
+.pc.drag { transition: none; z-index: 3; cursor: grabbing; filter: drop-shadow(0 10px 4px #0003); }
+.tg { border-radius: var(--r); border: 6px dashed var(--ink); background: var(--t2); display: flex; align-items: center; justify-content: center; }
+.tg .pic { font-size: 84px; line-height: 1; }
+.tg.near { box-shadow: 0 0 0 8px var(--focus); }
+/* 제자리 정리: 오른쪽에 자리 3개 */
+.sort .tgs { position: absolute; right: 40px; top: 40px; bottom: 40px; width: 300px; display: flex; flex-direction: column; justify-content: space-between; }
+.sort .tg { height: 184px; flex-direction: column; align-items: flex-start; padding-left: 22px; gap: 10px; border-style: solid; }
+.sort .tg:nth-child(2) { background: var(--t3); }
+.sort .tg:nth-child(3) { background: var(--t4); }
+.sort .tg b { font-size: 26px; }
+/* 바구니: 담긴 것이 위, 개수와 바구니 그림이 아래 */
+.basket .tg { position: absolute; right: 40px; top: 172px; width: 300px; height: 400px; background: var(--t5); border: 8px solid #8A5A2B; border-radius: 30px 30px 90px 90px; flex-direction: column; justify-content: flex-end; gap: 6px; padding-bottom: 22px; }
+.basket .cnt { font-size: 50px; }
+.order { position: absolute; right: 40px; top: 40px; width: 300px; height: 112px; border-radius: var(--r); border: 4px solid var(--ink); background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 58px; line-height: 1; }
+.order:has(span:nth-child(4)) { font-size: 46px; }
+.order:has(span:nth-child(5)) { gap: 4px; font-size: 36px; }
+/* 물감 섞기 */
+.paint { display: block; width: 100px; height: 86px; background: var(--c); border: 4px solid var(--ink); border-radius: 46% 54% 60% 40% / 52% 44% 56% 48%; }
+.goal { position: absolute; right: 40px; top: 40px; width: 300px; height: 170px; border-radius: var(--r); border: 4px solid var(--ink); background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 90px; line-height: 1; }
+.goal b { font-size: 40px; }
+.mix .tg { --c: #FFFFFF; position: absolute; right: 40px; top: 250px; width: 300px; height: 230px; border: 8px solid var(--ink); border-radius: 30px 30px 130px 130px; background: var(--c); transition: background .5s; }
+.mix .pc.done { opacity: 0; }
+/* 어디 있을까: 책상 위·아래·옆 */
+.table .pcs { width: 560px; }
+.table .pc { font-size: 110px; }
+.desk { position: absolute; left: 660px; top: 184px; width: 300px; height: 140px; border: 18px solid #B9773F; border-bottom: 0; border-radius: 10px 10px 0 0; }
+.table .tg { background: none; border-width: 4px; }
+/* 글자 만들기 */
+.syl .goal { left: 40px; right: auto; width: 270px; height: 284px; flex-direction: column; font-size: 130px; }
+.syl .goal b { font-size: 36px; }
+.syl .pcs { left: 340px; width: 500px; }
+.syl .pc { width: 116px; height: 124px; min-width: 0; border-radius: 22px; background: var(--t5); border: 4px solid var(--ink); font-size: 76px; font-weight: 800; }
+.syl .pc.done { border-color: transparent; background: none; }
+/* 다 넣으면 두 조각이 합쳐진 글자가 나타난다 */
+.made { position: absolute; left: 884px; top: 46px; width: 280px; height: 272px; border-radius: var(--r); background: var(--t5); display: flex; align-items: center; justify-content: center; font-size: 190px; font-weight: 800; line-height: 1; opacity: 0; pointer-events: none; z-index: 2; transition: opacity .4s .35s; }
+.syl.end .made { opacity: 1; }
+/* 조각 퍼즐: 바탕에 하늘·땅 색을 깔아 조각의 위아래를 알 수 있게 한다 */
+.ghost, .cut { display: block; position: relative; overflow: hidden; }
+.ghost { position: absolute; left: 892px; top: 40px; width: 300px; height: 300px; opacity: .3; }
+.whole { position: absolute; left: 0; top: 0; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; font-size: 220px; line-height: 1; background: linear-gradient(165deg, #BFE3FF 0 45%, #CDEBC2 60%); }
+.puzzle .pc { min-width: 0; height: auto; }
+.puzzle .tg { background: none; border: 3px dashed var(--ink); border-radius: 0; }
+.puzzle.end .tg { border-color: transparent; }
+
+/* C · 순서 맞추기 */
+.ec { position: absolute; left: 40px; right: 40px; top: 40px; height: 280px; display: flex; align-items: flex-end; justify-content: center; }
+.port .ec { height: 600px; }
+.ec .line { display: flex; align-items: flex-end; gap: 34px; padding: 0 30px; border-bottom: 8px solid var(--ink); }
+.ani { font-size: var(--f); line-height: 1; padding: 0; position: relative; }
+.port .ani { font-size: calc(var(--f) * .72); }
+.port .ec .line { gap: 14px; padding: 0 10px; }
+.ani.done::after { content: attr(data-n); position: absolute; left: 50%; top: -58px; transform: translateX(-50%); width: 50px; height: 50px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 30px; line-height: 50px; text-align: center; }
+.cardrow .ani { width: 232px; height: 200px; font-size: 100px; border-radius: var(--r); background: var(--t2); box-shadow: var(--sh); margin-bottom: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.cardrow .ani b { font-size: 28px; word-break: keep-all; }
+.cardrow .ani.done { background: var(--t5); box-shadow: none; }
+.port .cardrow .ani { width: 150px; height: 190px; font-size: 78px; }
+.port .cardrow .ani b { font-size: 24px; }
+.port .cardrow .line:not(:has(:nth-child(4))) .ani { width: 200px; height: 230px; font-size: 104px; }
+.port .cardrow .line { gap: 12px; padding: 0 6px; }
+
+/* D · 점잇기 */
+.ed { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.ed .fill { opacity: 0; transition: opacity .6s; }
+.ed.done .fill { opacity: .85; }
+.ed .path { fill: none; stroke: var(--blue); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.ed .band { stroke: var(--blue); stroke-width: 8; stroke-dasharray: 4 18; stroke-linecap: round; }
+.dot circle { fill: #FFFFFF; stroke: var(--ink); stroke-width: 5; }
+.dot text { fill: var(--ink); font-size: 32px; font-weight: 800; text-anchor: middle; pointer-events: none; }
+.dot.on circle { fill: var(--t5); stroke: var(--blue); }
+.dot.hl { outline: none; }
+.dot.hl circle { stroke: var(--focus); stroke-width: 10; stroke-dasharray: 10 8; }
+.ed .dot { transform-box: fill-box; transform-origin: center; }
+
+/* D(획) · 한글 따라 쓰기 */
+.ew { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.ew polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ew .cell { fill: #FFFFFF; stroke: #E8D5BC; stroke-width: 5; }
+.ew .cell.on { stroke: #2E8B57; }
+.ew .road { stroke: #DCE4EC; }
+.ew .ink { stroke: #E64A3B; }
+.ew .go { outline: none; }
+.ew .go circle { fill: #2E8B57; stroke: #FFFFFF; stroke-width: 4; }
+.ew .go path { fill: none; stroke: #FFFFFF; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.ew .go.hl circle { animation: pulse .6s ease-in-out infinite alternate; stroke: var(--focus); stroke-width: 8; }
+@keyframes pulse { to { transform: scale(1.6); } }
+
+/* F · 선 잇기 */
+.ef svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ef .lines line { stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
+.ef .band { stroke: var(--ink); stroke-width: 8; stroke-dasharray: 4 18; stroke-linecap: round; }
+.ef .lt { position: absolute; left: 40px; top: 40px; width: 780px; height: 200px; display: flex; align-items: center; justify-content: space-around; }
+.ef .rt { position: absolute; right: 40px; top: 40px; bottom: 40px; width: 200px; display: flex; flex-direction: column; justify-content: space-between; }
+.pr { width: 200px; height: 180px; border-radius: var(--r); background: var(--t2); font-size: 110px; line-height: 1; touch-action: none; box-shadow: var(--sh); }
+.rt .pr { background: var(--t3); }
+.pr.sel { outline: 8px solid var(--blue); outline-offset: 4px; }
+.pr.near { outline: 8px dashed var(--blue); outline-offset: 4px; }
+.lt .pr.done, .rt .pr.done { background: var(--t5); box-shadow: none; }
+
+/* 5 · 소리 따라치기 */
+.ex { position: absolute; left: 40px; right: 40px; top: 40px; height: 284px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+.bar { width: 150px; height: 284px; border-radius: 30px; border: 5px solid var(--ink); background: #FF8A80; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 22px; touch-action: none; }
+.bar b { font-size: 40px; }
+.bar:nth-child(2) { background: #FFB74D; height: 264px; }
+.bar:nth-child(3) { background: #FFE066; height: 244px; }
+.bar:nth-child(4) { background: #81D69B; height: 224px; }
+.bar:nth-child(5) { background: #8EC5FF; height: 204px; }
+.ex.busy .bar { opacity: .55; }
+.bar.ring { animation: ring .5s ease-out; }
+@keyframes ring { 0%, 60% { transform: scale(1.08); opacity: 1; box-shadow: 0 0 0 12px var(--focus); } }
+
+/* 15 · 주사위 놀이 */
+.ei { position: absolute; left: 40px; right: 40px; top: 40px; height: 284px; display: flex; align-items: center; justify-content: center; gap: 34px; }
+.die { width: 240px; height: 240px; border-radius: 46px; border: 6px solid var(--ink); background: #FFFFFF; box-shadow: var(--sh); display: grid; grid-template-columns: repeat(3, 1fr); place-items: center; padding: 22px; }
+.die i { width: 46px; height: 46px; border-radius: 50%; }
+.die i.on { background: var(--red); }
+.die.roll { animation: roll .3s linear infinite; }
+@keyframes roll { 25% { transform: rotate(14deg) translateY(-12px); } 75% { transform: rotate(-14deg) translateY(-6px); } }
+.num { font-size: 130px; font-weight: 800; }
+.off { visibility: hidden; }
+
+/* 21 · 카드 뒤집기 */
+.em { position: absolute; left: 40px; right: 40px; top: 40px; height: 284px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.flipc { width: 168px; height: 220px; padding: 0; perspective: 800px; }
+.em.n8 { gap: 14px; }
+.em.n8 .flipc { width: 130px; height: 190px; }
+.flipc .in { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .4s; }
+.flipc.up .in, .flipc.peek .in { transform: rotateY(180deg); }
+.flipc .bk, .flipc .ft { position: absolute; inset: 0; border-radius: var(--r); border: 5px solid var(--ink); display: flex; align-items: center; justify-content: center; backface-visibility: hidden; font-size: 92px; line-height: 1; }
+.flipc .bk { background: var(--t4); font-weight: 800; }
+.flipc .ft { background: #FFFFFF; transform: rotateY(180deg); }
+.flipc.done .ft { background: var(--t5); }

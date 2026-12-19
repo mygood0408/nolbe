@@ -1,0 +1,15 @@
+{
+  "id": "game-18",
+  "title": "글자 만들기",
+  "category": "한글",
+  "engine": "B",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"가방의 가를 만들어 볼까?"},"hint":{"say":"기역이랑 아를 칸에 넣어 봐."},"praise":{"say":"기역이랑 아, 가! 가방!"},"layout":"syl","goal":"가","word":"🎒 가방","vowel":"right","pieces":[{"key":"c","pic":"ㄱ","label":"ㄱ"},{"key":"v","pic":"ㅏ","label":"ㅏ"},{"key":"ㄴ","pic":"ㄴ","label":"ㄴ"}],"targets":[{"label":"자음 칸","need":{"c":1}},{"label":"모음 칸","need":{"v":1}}]},
+    {"prompt":{"say":"나비의 나를 만들어 볼까?"},"hint":{"say":"니은이랑 아를 칸에 넣어 봐."},"praise":{"say":"니은이랑 아, 나! 나비!"},"layout":"syl","goal":"나","word":"🦋 나비","vowel":"right","pieces":[{"key":"c","pic":"ㄴ","label":"ㄴ"},{"key":"v","pic":"ㅏ","label":"ㅏ"},{"key":"ㅁ","pic":"ㅁ","label":"ㅁ"}],"targets":[{"label":"자음 칸","need":{"c":1}},{"label":"모음 칸","need":{"v":1}}]},
+    {"prompt":{"say":"고양이의 고를 만들어 볼까?"},"hint":{"say":"기역이랑 오를 칸에 넣어 봐."},"praise":{"say":"기역이랑 오, 고! 고양이!"},"layout":"syl","goal":"고","word":"🐈 고양이","vowel":"below","pieces":[{"key":"c","pic":"ㄱ","label":"ㄱ"},{"key":"v","pic":"ㅗ","label":"ㅗ"},{"key":"ㅏ","pic":"ㅏ","label":"ㅏ"}],"targets":[{"label":"자음 칸","need":{"c":1}},{"label":"모음 칸","need":{"v":1}}]},
+    {"prompt":{"say":"무지개의 무를 만들어 볼까?"},"hint":{"say":"미음이랑 우를 칸에 넣어 봐."},"praise":{"say":"미음이랑 우, 무! 무지개!"},"layout":"syl","goal":"무","word":"🌈 무지개","vowel":"below","pieces":[{"key":"c","pic":"ㅁ","label":"ㅁ"},{"key":"v","pic":"ㅜ","label":"ㅜ"},{"key":"ㄴ","pic":"ㄴ","label":"ㄴ"},{"key":"ㅣ","pic":"ㅣ","label":"ㅣ"}],"targets":[{"label":"자음 칸","need":{"c":1}},{"label":"모음 칸","need":{"v":1}}]},
+    {"prompt":{"say":"비행기의 비를 만들어 볼까?"},"hint":{"say":"비읍이랑 이를 칸에 넣어 봐."},"praise":{"say":"비읍이랑 이, 비! 비행기!"},"layout":"syl","goal":"비","word":"✈️ 비행기","vowel":"right","pieces":[{"key":"c","pic":"ㅂ","label":"ㅂ"},{"key":"v","pic":"ㅣ","label":"ㅣ"},{"key":"ㅅ","pic":"ㅅ","label":"ㅅ"},{"key":"ㅗ","pic":"ㅗ","label":"ㅗ"}],"targets":[{"label":"자음 칸","need":{"c":1}},{"label":"모음 칸","need":{"v":1}}]}
+  ]
+}

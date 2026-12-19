@@ -1,0 +1,69 @@
+// 게임 데이터 점검: node tests/data.test.mjs — 풀 수 없는 문제, 틀린 정답, 빠진 파일을 잡는다.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { split } from '../js/engine/util.js';
+import { strokes } from '../js/engine/jamo.js';
+
+const json = f => JSON.parse(readFileSync(f, 'utf8'));
+const index = json('games/index.json');
+const CATS = ['색', '그림', '숫자', '한글', '생각', '마음'];
+assert.equal(index.length, 24);
+assert.equal(new Set(index.map(g => g.id)).size, 24);
+
+const check = {
+  A(r) {
+    const ok = r.items.filter(i => i.answer);
+    assert.ok(ok.length >= 1 && ok.length < r.items.length);
+    if (r.items[0].count) assert.equal(Math.max(...r.items.map(i => i.count)), ok[0].count);
+    if (r.jamo) r.items.forEach(i => assert.equal(split(i.word[0])[0] === r.jamo, !!i.answer, i.word));
+  },
+  B(r) {
+    if (r.layout === 'puzzle') return assert.ok(r.cols * r.rows >= 4 && r.pic);
+    const need = {};
+    r.targets.forEach(t => Object.entries(t.need).forEach(([k, n]) => { need[k] = (need[k] ?? 0) + n; }));
+    assert.ok(Object.keys(need).length);
+    Object.entries(need).forEach(([k, n]) => assert.ok(r.pieces.filter(p => p.key === k).length >= n, k));
+    if (r.layout === 'syl') {
+      const [c, v] = split(r.goal);
+      assert.deepEqual(['c', 'v'].map(k => r.pieces.find(p => p.key === k).pic), [c, v]);
+      assert.equal(r.vowel, 'ㅗㅛㅜㅠㅡ'.includes(v) ? 'below' : 'right');
+      assert.ok(r.word.includes(r.goal));
+    }
+  },
+  C: r => assert.equal(new Set(r.items.map(i => i.size)).size, r.items.length),
+  D: r => assert.ok(r.dots.length >= 5 && r.box.length >= 3),
+  F: r => assert.deepEqual(r.left.map(i => i.key).sort(), r.right.map(i => i.key).sort()),
+  write: r => r.pick.forEach(w => [...w].forEach(ch => assert.ok(strokes(ch).length))),
+  xylo: r => r.notes.forEach(n => assert.ok('CDEGA'.includes(n))),
+  dice: r => r.values.forEach(v => assert.ok(v >= 1 && v <= 6)),
+  memory: r => assert.equal(new Set(r.pics).size, r.pics.length),
+};
+
+for (const g of index) {
+  const def = json(`games/${g.id}.json`);
+  for (const k of ['id', 'title', 'category', 'engine']) assert.equal(def[k], g[k], `${g.id} ${k}`);
+  assert.ok(CATS.includes(g.category) && check[g.engine], g.id);
+  assert.ok(def.passScore >= 1 && def.passScore <= def.rounds.length, g.id);
+  def.rounds.forEach((r, i) => {
+    try {
+      if (g.engine !== 'write') assert.ok(r.prompt.say && r.hint.say);
+      check[g.engine](r);
+    } catch (e) { e.message = `${g.id} ${i + 1}번 문제: ${e.message}`; throw e; }
+  });
+}
+
+// 아이 이름에 나올 수 있는 모든 글자를 획으로 만들 수 있고, 획이 칸(300×300)을 벗어나지 않는다
+for (let c = 0xAC00; c <= 0xD7A3; c++) {
+  const ch = String.fromCharCode(c);
+  assert.ok(strokes(ch).flat().every(([x, y]) => x >= 8 && x <= 292 && y >= 8 && y <= 292), ch);
+}
+
+// 오프라인 목록(sw.js)에 실제 파일이 빠짐없이 있다
+const core = eval(readFileSync('sw.js', 'utf8').match(/const CORE = (\[[\s\S]*?\]);/)[1]);
+core.filter(f => f !== './').forEach(f => readFileSync(f));
+for (const d of ['js', 'js/core', 'js/engine', 'js/screens', 'games', 'css']) {
+  readdirSync(d, { withFileTypes: true }).filter(f => f.isFile())
+    .forEach(f => assert.ok(core.includes(`${d}/${f.name}`), `sw.js에 없음: ${d}/${f.name}`));
+}
+
+console.log('data: all checks passed');

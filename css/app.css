@@ -62,10 +62,6 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .prog i.on { background: var(--ink); }
 .stage { position: absolute; left: 16px; right: 16px; top: 92px; bottom: 16px; border-radius: var(--r); background: #FFFFFF; border: 8px solid var(--ink); }
 .play { position: absolute; inset: 0; }
-.balls { position: absolute; right: 70px; top: 100px; display: flex; gap: 50px; }
-.ball { width: 190px; height: 190px; border-radius: 50%; box-shadow: 0 8px 0 #0002; }
-.ball.hl { outline: 10px dashed var(--focus); outline-offset: 14px; }
-.ball.no { animation: shake .4s; }
 .tag { position: absolute; top: -78px; left: 50%; transform: translateX(-50%); /* 게임 그림을 가리지 않게 배너에 */ font-size: 26px; background: var(--panel); border: 3px solid var(--focus); border-radius: 999px; padding: 6px 20px; }
 .guide { position: absolute; left: 64px; bottom: 64px; /* 테두리 안쪽에서 40px 띄움 */ display: flex; align-items: flex-end; gap: 12px; z-index: 1; }
 .char { font-size: 150px; line-height: 1; }
@@ -121,61 +117,3 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .keys button { height: 80px; font-size: 36px; font-weight: 800; background: var(--bg); border-radius: 18px; border: 2px solid var(--ink); }
 .shake { animation: shake .4s; }
 @keyframes shake { 25% { transform: translateX(-14px); } 75% { transform: translateX(14px); } }
-
-/* ── 2단계 엔진. 게임 영역(.play) 1233×676 기준. 왼쪽 아래 토끼·말풍선(x 40~818, y 364~635)을 피해
-      윗줄(y 40~324)과 오른쪽 줄(x 900~1193)만 쓴다. 세로(.port)는 800×1280 화면 */
-.port .bubble { max-width: 430px; }
-.bubble { word-break: keep-all; }
-.hl { outline: 10px dashed var(--focus); outline-offset: 8px; }
-
-/* A · 터치 선택 */
-.ea { position: absolute; left: 40px; right: 40px; top: 40px; height: 270px; display: flex; align-items: center; justify-content: center; gap: 28px; }
-.target { width: 240px; height: 240px; border-radius: var(--r); background: var(--t5); border: 6px dashed var(--ink); display: flex; align-items: center; justify-content: center; font-size: 150px; line-height: 1; }
-.arrow { font-size: 70px; }
-.opts { display: flex; gap: 36px; }
-.opt { width: 230px; height: 230px; border-radius: var(--r); background: var(--t2); font-size: 150px; line-height: 1; box-shadow: var(--sh); }
-.opt:nth-child(2) { background: var(--t3); }
-.opt:nth-child(3) { background: var(--t4); }
-
-/* B · 드래그 놓기 */
-.eb .pcs { position: absolute; left: 40px; top: 40px; width: 780px; height: 240px; display: flex; align-items: center; justify-content: space-around; }
-.pc { width: 200px; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 120px; touch-action: none; cursor: grab; transition: transform .25s ease-out; position: relative; z-index: 1; }
-.pc svg { width: 200px; height: 134px; }
-.pc.drag { transition: none; z-index: 3; cursor: grabbing; }
-.pc.drag svg { filter: drop-shadow(0 10px 4px #0003); }
-.eb .tgs { position: absolute; right: 40px; top: 40px; bottom: 40px; width: 290px; display: flex; flex-direction: column; justify-content: space-between; }
-.tg { height: 180px; border-radius: 40px 40px 90px 90px; border: 10px solid var(--c); background: color-mix(in srgb, var(--c) 22%, #FFFFFF); display: flex; align-items: center; justify-content: center; font-size: 100px; }
-.tg.near { box-shadow: 0 0 0 8px var(--focus); }
-
-/* C · 순서 맞추기 */
-.ec { position: absolute; left: 40px; right: 40px; top: 40px; height: 280px; display: flex; align-items: flex-end; justify-content: center; }
-.port .ec { height: 600px; }
-.ec .line { display: flex; align-items: flex-end; gap: 34px; padding: 0 30px; border-bottom: 8px solid var(--ink); }
-.ani { font-size: var(--f); line-height: 1; padding: 0; position: relative; }
-.port .ani { font-size: calc(var(--f) * .72); }
-.port .ec .line { gap: 14px; padding: 0 10px; }
-.ani.done::after { content: attr(data-n); position: absolute; left: 50%; top: -58px; transform: translateX(-50%); width: 50px; height: 50px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 30px; line-height: 50px; text-align: center; }
-
-/* D · 점잇기 */
-.ed { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-.ed .fill { opacity: 0; transition: opacity .6s; }
-.ed.done .fill { opacity: .85; }
-.ed .path { fill: none; stroke: var(--blue); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
-.ed .band { stroke: var(--blue); stroke-width: 8; stroke-dasharray: 4 18; stroke-linecap: round; }
-.dot circle { fill: #FFFFFF; stroke: var(--ink); stroke-width: 5; }
-.dot text { fill: var(--ink); font-size: 32px; font-weight: 800; text-anchor: middle; pointer-events: none; }
-.dot.on circle { fill: var(--t5); stroke: var(--blue); }
-.dot.hl circle { stroke: var(--focus); stroke-width: 10; stroke-dasharray: 10 8; }
-.ed .dot { transform-box: fill-box; transform-origin: center; }
-
-/* F · 선 잇기 */
-.ef svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.ef .lines line { stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
-.ef .band { stroke: var(--ink); stroke-width: 8; stroke-dasharray: 4 18; stroke-linecap: round; }
-.ef .lt { position: absolute; left: 40px; top: 40px; width: 780px; height: 200px; display: flex; align-items: center; justify-content: space-around; }
-.ef .rt { position: absolute; right: 40px; top: 40px; bottom: 40px; width: 200px; display: flex; flex-direction: column; justify-content: space-between; }
-.pr { width: 200px; height: 180px; border-radius: var(--r); background: var(--t2); font-size: 110px; line-height: 1; touch-action: none; box-shadow: var(--sh); }
-.rt .pr { background: var(--t3); }
-.pr.sel { outline: 8px solid var(--blue); outline-offset: 4px; }
-.pr.near { outline: 8px dashed var(--blue); outline-offset: 4px; }
-.pr.done { background: var(--t5); box-shadow: none; }

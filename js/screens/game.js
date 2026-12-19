@@ -5,33 +5,29 @@ import { say } from '../core/voice.js';
 import { sfx } from '../core/sound.js';
 import { get } from '../core/store.js';
 import { go, allowPortrait } from '../main.js';
-import * as test from '../engine/test.js';
 import * as A from '../engine/a.js';
 import * as B from '../engine/b.js';
 import * as C from '../engine/c.js';
 import * as D from '../engine/d.js';
 import * as F from '../engine/f.js';
+import * as write from '../engine/write.js';
+import * as xylo from '../engine/xylo.js';
+import * as dice from '../engine/dice.js';
+import * as memory from '../engine/memory.js';
 
-const ENGINES = { test, A, B, C, D, F };
+const ENGINES = { A, B, C, D, F, write, xylo, dice, memory };
 const HINT_MS = 4000;
 const PRAISE = ['잘했어!', '최고야!', '맞았어!', '멋져!'];
 const RETRY = ['괜찮아, 다시 해볼까?', '천천히 다시 찾아보자.'];
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-// 게임 데이터가 아직 없으면(1단계) 테스트 게임으로 연다. 기록은 누른 게임 id로 남는다.
-async function load(id) {
-  try {
-    const r = await fetch(`games/${id}.json`);
-    if (r.ok) return r.json();
-  } catch { /* 오프라인이고 캐시에 없음 */ }
-  return (await fetch('games/game-test.json')).json();
-}
-
 export default async function game(root, meta) {
-  const def = await load(meta.id);
-  const g = createGame(def);
+  const def = await fetch(`games/${meta.id}.json`).then(r => r.json()).catch(() => null);
+  if (!def) return go('home'); // 오프라인인데 저장된 파일도 없을 때
   const engine = ENGINES[def.engine];
+  if (engine.prepare) def.rounds = def.rounds.map(engine.prepare); // 판마다 달라지는 문제(한글 따라 쓰기)
+  const g = createGame(def);
   const name = get('app.childName', '');
   allowPortrait(!!def.orientation?.includes('portrait'));
 
@@ -47,8 +43,16 @@ export default async function game(root, meta) {
   let busy = false;
   let view;
   let hintTimer;
+  let turn = 0;
 
   const tell = p => { $('.msg').textContent = p.say; return say(p); };
+
+  // 안내를 읽고, 읽은 뒤 시작할 것이 있는 엔진(실로폰)은 이어서 시작한다. 끝 신호가 없는 기기는 5초 뒤에 시작
+  async function ask() {
+    const t = ++turn;
+    await Promise.race([tell(g.current.prompt), wait(5000)]);
+    if (t === turn && scr.isConnected) view.start?.();
+  }
 
   function clearHint() {
     clearTimeout(hintTimer);
@@ -59,18 +63,20 @@ export default async function game(root, meta) {
   function show() {
     scr.querySelectorAll('.prog i').forEach((d, i) => d.classList.toggle('on', i < g.index));
     view = engine.mount($('.play'), g.current, onAnswer);
-    tell(g.current.prompt);
+    ask();
   }
 
   async function onAnswer(ok) {
     if (busy) return;
+    turn++;
+    const { praise } = g.current;
     const res = g.answer(ok);
     if (res.type === 'wrong') { sfx.wrong(); tell({ say: pick(RETRY) }); return; }
     busy = true;
     clearHint();
     sfx.correct();
-    // TTS가 끝 신호를 안 주는 기기가 있어 최대 3초만 기다린다
-    await Promise.race([tell({ say: (name ? `${name}, ` : '') + pick(PRAISE) }), wait(3000)]);
+    // TTS가 끝 신호를 안 주는 기기가 있어 최대 3초만 기다린다. 완성된 그림을 볼 시간은 1.4초 이상 준다
+    await Promise.all([wait(1400), Promise.race([tell(praise ?? { say: (name ? `${name}, ` : '') + pick(PRAISE) }), wait(3000)])]);
     if (!scr.isConnected) return;
     busy = false;
     if (res.type === 'next') show(); else done(res.result);
@@ -103,7 +109,7 @@ export default async function game(root, meta) {
   }
 
   $('.back').onclick = () => { clearHint(); go('home'); };
-  $('.replay').onclick = () => tell(g.current.prompt);
+  $('.replay').onclick = () => { if (!busy) ask(); };
   $('.hint').onclick = () => {
     if (busy) return;
     clearHint();

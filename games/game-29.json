@@ -1,0 +1,14 @@
+{
+  "id": "game-29",
+  "title": "하루 일과 순서",
+  "category": "마음",
+  "engine": "C",
+  "orientation": ["landscape","portrait"],
+  "passScore": 3,
+  "rounds": [
+    {"prompt":{"say":"아침에 무엇부터 할까?"},"hint":{"say":"일어나서, 밥 먹고, 유치원에 가."},"praise":{"say":"아침 준비 끝!"},"cards":true,"items":[{"pic":"🌞","label":"일어나요","size":1},{"pic":"🍚","label":"아침밥","size":2},{"pic":"🎒","label":"유치원","size":3}]},
+    {"prompt":{"say":"저녁에는 무엇부터 할까?"},"hint":{"say":"저녁밥 먹고, 목욕하고, 잠을 자."},"praise":{"say":"잘 자요!"},"cards":true,"items":[{"pic":"🍲","label":"저녁밥","size":1},{"pic":"🛁","label":"목욕해요","size":2},{"pic":"😴","label":"잠자요","size":3}]},
+    {"prompt":{"say":"밖에서 놀고 왔어. 무엇부터 할까?"},"hint":{"say":"집에 와서, 손 씻고, 간식을 먹어."},"praise":{"say":"손 씻고 먹으니 깨끗해!"},"cards":true,"items":[{"pic":"🏠","label":"집에 와요","size":1},{"pic":"🧼","label":"손 씻어요","size":2},{"pic":"🍪","label":"간식","size":3}]},
+    {"prompt":{"say":"하루를 차례로 눌러 볼까?"},"hint":{"say":"일어나서, 유치원에 가고, 저녁밥 먹고, 잠을 자."},"praise":{"say":"오늘 하루도 잘 보냈어!"},"cards":true,"items":[{"pic":"🌞","label":"일어나요","size":1},{"pic":"🎒","label":"유치원","size":2},{"pic":"🍲","label":"저녁밥","size":3},{"pic":"😴","label":"잠자요","size":4}]}
+  ]
+}

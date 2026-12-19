@@ -1,0 +1,15 @@
+{
+  "id": "game-15",
+  "title": "주사위 놀이",
+  "category": "숫자",
+  "engine": "dice",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"주사위를 눌러 굴려 봐! 점이 몇 개일까?"},"hint":{"say":"주사위를 굴리고, 점을 하나씩 세어 봐."},"values":[1,2]},
+    {"prompt":{"say":"또 굴려 볼까? 점을 세어 봐!"},"hint":{"say":"주사위를 굴리고, 점을 하나씩 세어 봐."},"values":[2,3]},
+    {"prompt":{"say":"데굴데굴! 이번엔 몇 개일까?"},"hint":{"say":"주사위를 굴리고, 점을 하나씩 세어 봐."},"values":[3,4]},
+    {"prompt":{"say":"주사위를 굴려서 점을 세어 줘!"},"hint":{"say":"주사위를 굴리고, 점을 하나씩 세어 봐."},"values":[4,5]},
+    {"prompt":{"say":"마지막이야! 점이 몇 개일까?"},"hint":{"say":"주사위를 굴리고, 점을 하나씩 세어 봐."},"values":[5,6]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "game-22",
+  "title": "반대말 찾기",
+  "category": "생각",
+  "engine": "A",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"크다의 반대말은 무엇일까?"},"hint":{"say":"개미는 어떨까?"},"praise":{"say":"맞아! 크다의 반대는 작다!"},"target":"<span class=\"t\">🐘</span><b>크다</b>","items":[{"pic":"🐜","word":"작다","answer":true},{"pic":"🌹","word":"예쁘다"},{"pic":"🍯","word":"달다"}]},
+    {"prompt":{"say":"뜨겁다의 반대말은 무엇일까?"},"hint":{"say":"얼음을 만지면 어떨까?"},"praise":{"say":"맞아! 뜨겁다의 반대는 차갑다!"},"target":"<span class=\"t\">🔥</span><b>뜨겁다</b>","items":[{"pic":"🧊","word":"차갑다","answer":true},{"pic":"🐘","word":"크다"},{"pic":"⭐","word":"빛나다"}]},
+    {"prompt":{"say":"빠르다의 반대말은 무엇일까?"},"hint":{"say":"거북이는 어떻게 걸을까?"},"praise":{"say":"맞아! 빠르다의 반대는 느리다!"},"target":"<span class=\"t\">🚀</span><b>빠르다</b>","items":[{"pic":"🐢","word":"느리다","answer":true},{"pic":"🎈","word":"가볍다"},{"pic":"🍋","word":"시다"}]},
+    {"prompt":{"say":"낮의 반대말은 무엇일까?"},"hint":{"say":"달님이 뜨는 때야."},"praise":{"say":"맞아! 낮의 반대는 밤!"},"target":"<span class=\"t\">☀️</span><b>낮</b>","items":[{"pic":"🌙","word":"밤","answer":true},{"pic":"🌧️","word":"비"},{"pic":"🌸","word":"봄"}]},
+    {"prompt":{"say":"웃다의 반대말은 무엇일까?"},"hint":{"say":"눈물이 뚝뚝 나는 얼굴이야."},"praise":{"say":"맞아! 웃다의 반대는 울다!"},"target":"<span class=\"t\">😀</span><b>웃다</b>","items":[{"pic":"😢","word":"울다","answer":true},{"pic":"😴","word":"자다"},{"pic":"😋","word":"먹다"}]}
+  ]
+}

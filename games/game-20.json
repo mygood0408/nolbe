@@ -1,0 +1,14 @@
+{
+  "id": "game-20",
+  "title": "이야기 순서",
+  "category": "생각",
+  "engine": "C",
+  "orientation": ["landscape","portrait"],
+  "passScore": 3,
+  "rounds": [
+    {"prompt":{"say":"병아리가 태어나는 이야기야. 무엇이 먼저일까?"},"hint":{"say":"알, 병아리, 닭 순서야."},"praise":{"say":"알에서 병아리가 나와 닭이 됐어!"},"cards":true,"items":[{"pic":"🥚","label":"알","size":1},{"pic":"🐣","label":"병아리","size":2},{"pic":"🐔","label":"닭","size":3}]},
+    {"prompt":{"say":"비가 왔어. 무슨 일이 먼저일까?"},"hint":{"say":"비가 오고, 우산을 쓰고, 무지개가 떠."},"praise":{"say":"비가 그치고 무지개가 떴어!"},"cards":true,"items":[{"pic":"🌧️","label":"비가 와요","size":1},{"pic":"☂️","label":"우산 써요","size":2},{"pic":"🌈","label":"무지개","size":3}]},
+    {"prompt":{"say":"씨앗이 자라는 이야기야. 차례로 눌러 볼까?"},"hint":{"say":"씨앗, 새싹, 나무, 사과 순서야."},"praise":{"say":"씨앗이 자라서 사과가 열렸어!"},"cards":true,"items":[{"pic":"🌰","label":"씨앗","size":1},{"pic":"🌱","label":"새싹","size":2},{"pic":"🌳","label":"나무","size":3},{"pic":"🍎","label":"사과","size":4}]},
+    {"prompt":{"say":"생일 케이크 이야기야. 차례로 눌러 줘!"},"hint":{"say":"반죽하고, 케이크를 만들고, 노래하고, 먹어."},"praise":{"say":"맛있는 생일 케이크였어!"},"cards":true,"items":[{"pic":"🥣","label":"반죽해요","size":1},{"pic":"🎂","label":"케이크","size":2},{"pic":"🎶","label":"노래해요","size":3},{"pic":"😋","label":"먹어요","size":4}]}
+  ]
+}

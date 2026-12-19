@@ -1,0 +1,15 @@
+{
+  "id": "game-16",
+  "title": "자음 친구",
+  "category": "한글",
+  "engine": "A",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"기역을 찾아볼까? 친구가 숨어 있어!"},"hint":{"say":"옆으로 갔다가 아래로 꺾인 모양이야."},"praise":{"say":"기역! 가방의 기역이야!"},"items":[{"pic":"<span class=\"txt\">ㄱ</span>","label":"기역","friend":"🎒","friendWord":"가방","answer":true},{"pic":"<span class=\"txt\">ㅅ</span>","label":"시옷"},{"pic":"<span class=\"txt\">ㅇ</span>","label":"이응"}]},
+    {"prompt":{"say":"니은을 찾아볼까? 친구가 숨어 있어!"},"hint":{"say":"아래로 내려갔다가 옆으로 가는 모양이야."},"praise":{"say":"니은! 나비의 니은이야!"},"items":[{"pic":"<span class=\"txt\">ㄴ</span>","label":"니은","friend":"🦋","friendWord":"나비","answer":true},{"pic":"<span class=\"txt\">ㅂ</span>","label":"비읍"},{"pic":"<span class=\"txt\">ㅅ</span>","label":"시옷"}]},
+    {"prompt":{"say":"미음을 찾아볼까? 친구가 숨어 있어!"},"hint":{"say":"네모 모양이야."},"praise":{"say":"미음! 말의 미음이야!"},"items":[{"pic":"<span class=\"txt\">ㅁ</span>","label":"미음","friend":"🐴","friendWord":"말","answer":true},{"pic":"<span class=\"txt\">ㄱ</span>","label":"기역"},{"pic":"<span class=\"txt\">ㅎ</span>","label":"히읗"}]},
+    {"prompt":{"say":"이응을 찾아볼까? 친구가 숨어 있어!"},"hint":{"say":"동그라미 모양이야."},"praise":{"say":"이응! 오리의 이응이야!"},"items":[{"pic":"<span class=\"txt\">ㅇ</span>","label":"이응","friend":"🦆","friendWord":"오리","answer":true},{"pic":"<span class=\"txt\">ㅁ</span>","label":"미음"},{"pic":"<span class=\"txt\">ㄴ</span>","label":"니은"}]},
+    {"prompt":{"say":"시옷을 찾아볼까? 친구가 숨어 있어!"},"hint":{"say":"산처럼 뾰족한 모양이야."},"praise":{"say":"시옷! 사과의 시옷이야!"},"items":[{"pic":"<span class=\"txt\">ㅅ</span>","label":"시옷","friend":"🍎","friendWord":"사과","answer":true},{"pic":"<span class=\"txt\">ㅇ</span>","label":"이응"},{"pic":"<span class=\"txt\">ㅂ</span>","label":"비읍"}]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "game-05",
+  "title": "소리 따라치기",
+  "category": "색",
+  "engine": "xylo",
+  "orientation": ["landscape"],
+  "passScore": 3,
+  "rounds": [
+    {"prompt":{"say":"잘 듣고 똑같이 쳐 볼까?"},"hint":{"say":"반짝이는 막대를 쳐 봐."},"notes":["C","E"]},
+    {"prompt":{"say":"이번에도 잘 들어 봐!"},"hint":{"say":"반짝이는 막대를 쳐 봐."},"notes":["G","E"]},
+    {"prompt":{"say":"이번엔 소리가 세 개야!"},"hint":{"say":"반짝이는 막대를 쳐 봐."},"notes":["C","D","E"]},
+    {"prompt":{"say":"잘 듣고 따라 쳐 줘!"},"hint":{"say":"반짝이는 막대를 쳐 봐."},"notes":["E","G","A"]}
+  ]
+}

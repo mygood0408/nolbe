@@ -1,0 +1,15 @@
+{
+  "id": "game-28",
+  "title": "어떤 기분일까",
+  "category": "마음",
+  "engine": "A",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"생일 선물을 받았어. 어떤 기분일까?"},"hint":{"say":"입이 활짝 웃고 있어."},"praise":{"say":"맞아, 선물을 받으면 기뻐!"},"target":"<span class=\"t\">🎁</span>","items":[{"pic":"😀","word":"기뻐요","answer":true},{"pic":"😢","word":"슬퍼요"},{"pic":"😡","word":"화나요"}]},
+    {"prompt":{"say":"아이스크림을 떨어뜨렸어. 어떤 기분일까?"},"hint":{"say":"눈물이 날 것 같아."},"praise":{"say":"그래, 슬펐겠다. 토닥토닥!"},"target":"<span class=\"t\">🍦</span>","items":[{"pic":"😢","word":"슬퍼요","answer":true},{"pic":"😀","word":"기뻐요"},{"pic":"😱","word":"무서워요"}]},
+    {"prompt":{"say":"친구가 내 블록을 일부러 무너뜨렸어. 어떤 기분일까?"},"hint":{"say":"얼굴이 빨개졌어."},"praise":{"say":"맞아, 화가 날 수 있어. 말로 얘기해 보자!"},"target":"<span class=\"t\">🧱</span>","items":[{"pic":"😡","word":"화나요","answer":true},{"pic":"😀","word":"기뻐요"},{"pic":"😱","word":"무서워요"}]},
+    {"prompt":{"say":"깜깜한 밤에 천둥이 쳤어. 어떤 기분일까?"},"hint":{"say":"깜짝 놀라 몸이 덜덜 떨려."},"praise":{"say":"무서울 땐 엄마 아빠를 꼭 안아!"},"target":"<span class=\"t\">⛈️</span>","items":[{"pic":"😱","word":"무서워요","answer":true},{"pic":"😀","word":"기뻐요"},{"pic":"😡","word":"화나요"}]},
+    {"prompt":{"say":"친구가 꼭 안아 줬어. 어떤 기분일까?"},"hint":{"say":"마음이 따뜻해져."},"praise":{"say":"맞아, 안아 주면 기분이 좋아!"},"target":"<span class=\"t\">🤗</span>","items":[{"pic":"😀","word":"기뻐요","answer":true},{"pic":"😡","word":"화나요"},{"pic":"😢","word":"슬퍼요"}]}
+  ]
+}
