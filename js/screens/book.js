@@ -1,7 +1,7 @@
 // 스티커북(StickerFinal 기찻길 20칸) + 쿠폰함
 import { get, set } from '../core/store.js';
 import { BOOK_SIZE, md } from '../core/progress.js';
-import { say } from '../core/voice.js';
+import { say, LINES } from '../core/voice.js';
 import { sfx } from '../core/sound.js';
 import { go } from '../main.js';
 
@@ -116,7 +116,7 @@ export async function book(root, done) {
     scr.insertAdjacentHTML('beforeend', `<div class="ov"><div class="card"><div class="gift">🎁</div>
       <p>${no}권을 다 채웠어요!<br>선물 쿠폰이 생겼어요</p>
       <div class="row2"><button class="big" data-go="coupons">🎟️ 쿠폰함 보기</button><button class="big" data-go="book">📖 ${no + 1}권 시작</button></div></div></div>`);
-    say('스티커북을 다 채웠어! 선물 쿠폰이 생겼어!');
+    say(LINES.bookDone);
   }, 800);
 }
 

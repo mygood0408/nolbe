@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { split } from '../js/engine/util.js';
 import { strokes } from '../js/engine/jamo.js';
+import { lines } from '../tools/lines.mjs';
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
@@ -65,5 +66,10 @@ for (const d of ['js', 'js/core', 'js/engine', 'js/screens', 'games', 'css']) {
   readdirSync(d, { withFileTypes: true }).filter(f => f.isFile())
     .forEach(f => assert.ok(core.includes(`${d}/${f.name}`), `sw.js에 없음: ${d}/${f.name}`));
 }
+
+// 읽는 문장마다 녹음 파일이 있다 (문장을 바꿨으면 tools/record.py로 다시 녹음)
+const voice = json('audio/index.json');
+lines.forEach(l => assert.ok(voice[l], `녹음 없음: ${l}`));
+assert.deepEqual(Object.values(voice).sort(), readdirSync('audio').filter(f => f.endsWith('.mp3')).sort());
 
 console.log('data: all checks passed');

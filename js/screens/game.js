@@ -1,7 +1,7 @@
 // 게임 공통 화면 (C안): 진행 점, 게임 영역, 토끼 + 말풍선 + 다시 듣기 + 힌트
 import { createGame } from '../core/game.js';
 import { finishGame, md } from '../core/progress.js';
-import { say } from '../core/voice.js';
+import { say, LINES } from '../core/voice.js';
 import { sfx } from '../core/sound.js';
 import { get } from '../core/store.js';
 import { go, allowPortrait } from '../main.js';
@@ -17,8 +17,6 @@ import * as memory from '../engine/memory.js';
 
 const ENGINES = { A, B, C, D, F, write, xylo, dice, memory };
 const HINT_MS = 4000;
-const PRAISE = ['잘했어!', '최고야!', '맞았어!', '멋져!'];
-const RETRY = ['괜찮아, 다시 해볼까?', '천천히 다시 찾아보자.'];
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -47,10 +45,10 @@ export default async function game(root, meta) {
 
   const tell = p => { $('.msg').textContent = p.say; return say(p); };
 
-  // 안내를 읽고, 읽은 뒤 시작할 것이 있는 엔진(실로폰)은 이어서 시작한다. 끝 신호가 없는 기기는 5초 뒤에 시작
+  // 안내를 읽고, 읽은 뒤 시작할 것이 있는 엔진(실로폰)은 이어서 시작한다
   async function ask() {
     const t = ++turn;
-    await Promise.race([tell(g.current.prompt), wait(5000)]);
+    await tell(g.current.prompt);
     if (t === turn && scr.isConnected) view.start?.();
   }
 
@@ -71,12 +69,13 @@ export default async function game(root, meta) {
     turn++;
     const { praise } = g.current;
     const res = g.answer(ok);
-    if (res.type === 'wrong') { sfx.wrong(); tell({ say: pick(RETRY) }); return; }
+    if (res.type === 'wrong') { sfx.wrong(); tell({ say: pick(LINES.retry) }); return; }
     busy = true;
     clearHint();
     sfx.correct();
-    // TTS가 끝 신호를 안 주는 기기가 있어 최대 3초만 기다린다. 완성된 그림을 볼 시간은 1.4초 이상 준다
-    await Promise.all([wait(1400), Promise.race([tell(praise ?? { say: (name ? `${name}, ` : '') + pick(PRAISE) }), wait(3000)])]);
+    // 칭찬을 끝까지 읽되, 완성된 그림을 볼 시간은 1.4초 이상 준다
+    const word = pick(LINES.praise);
+    await Promise.all([wait(1400), tell(praise ?? { say: (name ? `${name}, ` : '') + word, voice: word })]);
     if (!scr.isConnected) return;
     busy = false;
     if (res.type === 'next') show(); else done(res.result);
@@ -93,11 +92,11 @@ export default async function game(root, meta) {
         <p>${r.bookDone ? '스티커북을 다 채웠어요!<br>선물 쿠폰이 생겼어요 🎁' : `도장 ${r.stamps.length}개 모았어요!`}</p>
         <div class="row2"><button class="big" data-go="book">📖 스티커북</button><button class="big" data-go="home">🏠 처음으로</button></div></div>`;
       sfx.stamp();
-      say(r.bookDone ? '스티커북을 다 채웠어! 선물 쿠폰이 생겼어!' : '참 잘했어요! 도장 쾅!');
+      say(r.bookDone ? LINES.bookDone : LINES.stamp);
     } else {
       ov.innerHTML = `<div class="card"><div class="char">🐰</div><p>끝까지 잘했어요!<br>다음엔 도장을 받아 보자!</p>
         <div class="row2"><button class="big" data-go="again">🔁 다시 하기</button><button class="big" data-go="home">🏠 처음으로</button></div></div>`;
-      say('끝까지 잘했어! 다음엔 도장을 받아 보자!');
+      say(LINES.again);
     }
     ov.onclick = e => {
       const t = e.target.closest('[data-go]')?.dataset.go;

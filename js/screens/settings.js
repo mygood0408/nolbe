@@ -9,7 +9,7 @@ const RANGE = { minutes: [30, 5, 5, 180, '분'], plays: [5, 1, 1, 30, '판'] };
 
 export default function settings(root) {
   const limit = get('app.limit', { mode: 'off', value: 0 });
-  const voice = get('app.voiceMode', 'tts');
+  const voice = get('app.voiceMode', 'recorded');
   const seg = (attr, cur, opts) =>
     `<div class="seg">${opts.map(([v, label]) => `<button data-${attr}="${v}" class="${v === cur ? 'on' : ''}">${label}</button>`).join('')}</div>`;
   const r = RANGE[limit.mode];
@@ -18,8 +18,8 @@ export default function settings(root) {
   <div class="form">
     <label class="row">아이 이름<input class="inp name" maxlength="10" placeholder="이름을 적어 주세요"></label>
     <div class="row">안내 캐릭터<select class="inp"><option value="rabbit">🐰 토끼</option></select></div>
-    <div class="row"><span>음성<br><small class="note">녹음 음성은 녹음 파일이 생기면 쓰여요</small></span>
-      ${seg('voice', voice, [['tts', '기계 음성'], ['recorded', '녹음 음성']])}</div>
+    <div class="row"><span>음성<br><small class="note">아이 이름은 글자로만 나오고 녹음 음성은 읽지 않아요</small></span>
+      ${seg('voice', voice, [['recorded', '녹음 음성'], ['tts', '기계 음성']])}</div>
     <div class="row">이용 제한${seg('mode', limit.mode, [['off', '끄기'], ['minutes', '시간'], ['plays', '판 수']])}</div>
     ${r ? `<div class="row">${limit.mode === 'minutes' ? '하루 이용 시간' : '하루 판 수'}
       <div class="seg"><button data-step="-1" aria-label="줄이기">−</button><button class="on">${limit.value}${r[4]}</button><button data-step="1" aria-label="늘리기">+</button></div></div>` : ''}

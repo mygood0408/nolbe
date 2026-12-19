@@ -14,11 +14,16 @@ const eul = w => (split(w.at(-1))?.[2] ? '을' : '를');
 export function prepare(round) {
   const name = round.name ? [...get('app.childName', '')].filter(split).slice(0, 4).join('') : '';
   const text = name || pickOne(round.pick);
+  return { ...round, text, ...(name
+    ? { ...phrases(text), prompt: { say: `내 이름 ${text}${eul(text)} 써 볼까?`, voice: NAME_ASK }, praise: { say: `${text}! 잘 썼어!`, voice: NAME_DONE } }
+    : phrases(text)) };
+}
+
+// 녹음이 있는 이름 없는 문장 (이름은 기기에서 정하므로 미리 녹음할 수 없다)
+export const NAME_ASK = '내 이름을 써 볼까?', NAME_DONE = '이름을 잘 썼어!';
+export function phrases(text) {
   const read = NAME[text] ?? text;
-  return { ...round, text,
-    prompt: { say: name ? `내 이름 ${read}${eul(read)} 써 볼까?` : `${read}${eul(read)} 따라 써 볼까?` },
-    hint: { say: '초록 동그라미에서 시작해서 화살표 쪽으로 가 봐.' },
-    praise: { say: `${read}! 잘 썼어!` } };
+  return { prompt: { say: `${read}${eul(read)} 따라 써 볼까?` }, hint: { say: '초록 동그라미에서 시작해서 화살표 쪽으로 가 봐.' }, praise: { say: `${read}! 잘 썼어!` } };
 }
 
 // 꺾은선을 STEP 간격의 점으로

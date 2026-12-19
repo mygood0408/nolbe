@@ -57,7 +57,12 @@ setInterval(() => {
   if (current !== 'game' && isLocked()) go('lock');
 }, TICK * 1000);
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+  const saveVoice = () => navigator.serviceWorker.ready.then(r => r.active.postMessage('voice')); // 녹음 음성 저장 시작
+  saveVoice();
+  navigator.serviceWorker.addEventListener('controllerchange', saveVoice); // 새 버전으로 바뀐 직후에도
+}
 
 GAMES = await (await fetch('games/index.json')).json();
 go('home');

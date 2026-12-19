@@ -1,6 +1,6 @@
 // 숫자 키패드, 비밀번호 확인·새로 정하기, 이용 제한 잠금 화면
 import { checkPin, setPin, unlock } from '../core/progress.js';
-import { say } from '../core/voice.js';
+import { say, LINES } from '../core/voice.js';
 import { go } from '../main.js';
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'];
@@ -74,5 +74,5 @@ export default function lock(root) {
   root.firstElementChild.append(pad('부모님 비밀번호', async (p, setTitle) => {
     if (await unlock(p)) go('home'); else setTitle('비밀번호가 달라요');
   }));
-  say('오늘 놀이 시간이 끝났어요. 내일 또 만나요!');
+  say(LINES.locked);
 }

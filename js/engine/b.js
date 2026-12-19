@@ -4,10 +4,9 @@
 // round.layout: sort(오른쪽에 자리 세로줄) basket(큰 바구니 하나) mix(물감 섞는 그릇) table(책상 위·아래·옆) syl(자모 칸) puzzle(조각판)
 import { shuffle, point, box, gap, shake } from './util.js';
 import { sfx } from '../core/sound.js';
-import { say } from '../core/voice.js';
+import { say, LINES } from '../core/voice.js';
 
 const SNAP = 60;
-const COUNT = ['하나!', '둘!', '셋!', '넷!', '다섯!'];
 
 // 퍼즐은 그림 하나(round.pic)를 cols×rows로 잘라 조각과 자리를 만든다
 function cut(round) {
@@ -113,7 +112,7 @@ export function mount(el, round, onAnswer) {
       if (layout === 'mix') tgs[i].style.setProperty('--c', isFull(i) ? round.goal.color : piece.color);
       if (targets.every((t, j) => !total(t) || isFull(j))) { el.firstElementChild.classList.add('end'); onAnswer(true); return; }
       sfx.note('E');
-      if (round.count) say(COUNT[landed[i] - 1]);
+      if (round.count) say(LINES.count[landed[i] - 1]);
     };
   };
 
