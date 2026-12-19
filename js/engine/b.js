@@ -20,6 +20,19 @@ function cut(round) {
   return { pieces, targets };
 }
 
+// 패턴 기차: round.seq(기차 칸 그림) 중 round.hidden 자리를 비우고, round.choices에서 끌어 넣는다
+function train(round) {
+  const { seq, hidden, choices } = round, W = 1153, w = Math.min(150, W / (seq.length + 1) - 10);
+  const x = i => 40 + (W - (seq.length + 1) * (w + 10)) / 2 + (i + 1) * (w + 10);
+  const count = c => Math.max(1, hidden.filter(i => seq[i] === c).length); // 같은 그림이 두 칸이면 조각도 두 개
+  return {
+    pieces: choices.flatMap(c => Array.from({ length: count(c) }, () => ({ key: c, pic: c, label: c }))),
+    targets: hidden.map(i => ({ need: { [seq[i]]: 1 }, label: `${i + 1}번째 빈 칸`, at: [x(i), 60, w, 130] })),
+    cars: `<span class="car loco" style="left:${x(-1)}px;width:${w}px">🚂</span>` + seq.map((c, i) =>
+      `<span class="car" style="left:${x(i)}px;width:${w}px">${hidden.includes(i) ? '❓' : c}</span>`).join(''),
+  };
+}
+
 // 자모 칸: 모음이 오른쪽에 붙는 글자와 아래에 붙는 글자
 const SYL = {
   right: [[884, 72, 130, 220], [1034, 72, 130, 220]],
@@ -30,11 +43,12 @@ const look = p => p.html ?? (p.color ? `<span class="paint" style="--c:${p.color
 
 export function mount(el, round, onAnswer) {
   const layout = round.layout;
-  const src = layout === 'puzzle' ? cut(round) : round;
+  const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : round;
   const pieces = shuffle(src.pieces);
   const targets = layout === 'sort' ? shuffle(src.targets) : src.targets;
   const at = (t, i) => t.at ?? (layout === 'syl' ? SYL[round.vowel][i] : null);
   const extra = {
+    train: () => `<div class="cars" aria-label="패턴 기차">${src.cars}</div>`,
     basket: () => round.order
       ? `<div class="order" aria-label="주문">${round.order.map(o => `<span>${o}</span>`).join('')}</div>` : '',
     mix: () => `<div class="goal" aria-label="만들 색 ${round.goal.label}"><span class="paint" style="--c:${round.goal.color}"></span><b>${round.goal.label}</b></div>`,

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>35·37 화면 샘플</title>
+<style>
+  body { margin: 0; padding: 20px; background: #FFF8EE; color: #4A3426; font: 16px sans-serif; }
+  h2 { margin: 24px 0 8px; } p { margin: 4px 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .s { position: relative; width: 480px; height: 300px; background: #fff; border: 4px solid #4A3426; border-radius: 16px; overflow: hidden; }
+  .s * { position: absolute; box-sizing: border-box; line-height: 1; text-align: center; }
+  .rb { left: 10px; bottom: 8px; font-size: 40px; }
+  .bb { left: 60px; bottom: 12px; border: 2px solid #4A3426; border-radius: 12px; padding: 8px 12px; font-size: 13px; }
+  .plate { width: 130px; height: 90px; border-radius: 50%; background: #D6EBFF; border: 3px solid #4A3426; font-size: 24px; padding-top: 30px; }
+  .frame { width: 150px; height: 66px; border: 3px solid #4A3426; font-size: 22px; padding-top: 18px; letter-spacing: 6px; background: #FFF0C9; }
+  .f { width: 26px; border-radius: 13px; background: #FFD6C9; border: 2px solid #4A3426; }
+  .palm { width: 160px; height: 60px; border-radius: 24px; background: #FFD6C9; border: 2px solid #4A3426; }
+  .num { font-size: 44px; font-weight: 800; }
+  .d { font-size: 22px; }
+</style>
+
+<h1>35 사탕 나눠 담기</h1>
+<div class="row">
+  <div><p><b>A · 둥근 접시</b> (사탕 더미 위, 접시 2개 아래)</p><div class="s">
+    <div class="d" style="left:150px;top:20px;width:180px">🍬🍬🍬🍬🍬 <b>5</b></div>
+    <div class="plate" style="left:200px;top:80px">🍬🍬</div><div class="plate" style="left:340px;top:80px">🍬</div>
+    <div class="rb">🐰</div><div class="bb">두 접시에 나눠 볼까?</div></div></div>
+  <div><p><b>B · 5칸 틀</b> (칸에 정렬, 5와 10이 눈에 보임)</p><div class="s">
+    <div class="d" style="left:150px;top:20px;width:180px">🍬🍬🍬🍬🍬 <b>5</b></div>
+    <div class="frame" style="left:150px;top:80px">🍬🍬▫▫▫</div><div class="frame" style="left:315px;top:80px">🍬▫▫▫▫</div>
+    <div class="rb">🐰</div><div class="bb">두 접시에 나눠 볼까?</div></div></div>
+  <div><p><b>C · 숫자 집</b> (지붕에 전체 수, 방 2개)</p><div class="s">
+    <div style="left:220px;top:10px;width:200px;height:80px;background:#FFD6C9;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+    <div class="num" style="left:220px;top:40px;width:200px">5</div>
+    <div class="frame" style="left:220px;top:90px;width:100px;height:110px;padding-top:40px">🍬🍬</div><div class="frame" style="left:320px;top:90px;width:100px;height:110px;padding-top:40px">?</div>
+    <div class="d" style="left:30px;top:80px;width:150px">🍬🍬🍬</div>
+    <div class="rb">🐰</div><div class="bb">빈 방에 넣어 볼까?</div></div></div>
+</div>
+
+<h1>37 손가락 놀이 (펴면서 세기)</h1>
+<div class="row" id="hands"></div>
+<script>
+  // 손 하나: 손바닥 + 손가락 5개. up개는 펴짐
+  const hand = (x, y, up) => [44, 66, 74, 64, 36].map((h, i) =>
+    `<div class="f" style="left:${x + 8 + i * 30}px;top:${y + 80 - (i < up ? h : 20)}px;height:${i < up ? h : 20}px"></div>`).join('')
+    + `<div class="palm" style="left:${x}px;top:${y + 76}px"></div>`;
+  const screen = (name, body) => `<div><p>${name}</p><div class="s">${body}<div class="rb">🐰</div></div></div>`;
+  document.getElementById('hands').innerHTML =
+    screen('<b>A · 두 손 나란히</b> (위에 크게, 숫자는 가운데 위)',
+      `<div class="num" style="left:190px;top:8px;width:100px">7</div>` + hand(50, 60, 5) + hand(270, 60, 2)) +
+    screen('<b>B · 두 손 위아래</b> (숫자는 오른쪽 크게)',
+      hand(130, 8, 5) + hand(130, 150, 2) + `<div class="num" style="left:340px;top:110px;width:100px;font-size:72px">7</div>`);
+</script>

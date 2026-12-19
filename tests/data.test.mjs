@@ -8,8 +8,8 @@ import { lines } from '../tools/lines.mjs';
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
 const CATS = ['수', '글', '관찰·집중', '논리·순서', '마음·표현'];
-assert.equal(index.length, 20);
-assert.equal(new Set(index.map(g => g.id)).size, 20);
+assert.equal(index.length, 24);
+assert.equal(new Set(index.map(g => g.id)).size, 24);
 
 const check = {
   A(r) {
@@ -19,6 +19,7 @@ const check = {
     if (r.jamo) r.items.forEach(i => assert.equal(split(i.word[0])[0] === r.jamo, !!i.answer, i.word));
   },
   B(r) {
+    if (r.layout === 'train') return r.hidden.forEach(i => assert.ok(i < r.seq.length && r.choices.includes(r.seq[i])));
     if (r.layout === 'puzzle') return assert.ok(r.cols * r.rows >= 4 && r.pic);
     const need = {};
     r.targets.forEach(t => Object.entries(t.need).forEach(([k, n]) => { need[k] = (need[k] ?? 0) + n; }));
@@ -35,6 +36,8 @@ const check = {
   D: r => assert.ok(r.dots.length >= 5 && r.box.length >= 3),
   F: r => assert.deepEqual(r.left.map(i => i.key).sort(), r.right.map(i => i.key).sort()),
   write: r => r.pick.forEach(w => [...w].forEach(ch => assert.ok(strokes(ch).length))),
+  candy: r => assert.ok(r.mode === 'split' ? r.total >= 2 && r.total <= 10 : r.parts.every(n => n > 0)),
+  fingers: r => assert.ok(r.target >= (r.both ? 2 : 1) && r.target <= 10),
   xylo: r => r.notes.forEach(n => assert.ok('CDEGA'.includes(n))),
   dice: r => r.values.forEach(v => assert.ok(v >= 1 && v <= 6)),
   memory: r => assert.equal(new Set(r.pics).size, r.pics.length),

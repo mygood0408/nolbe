@@ -1,6 +1,8 @@
 // 앱이 소리로 읽는 문장 전부. node tools/lines.mjs → 한 줄에 하나씩 출력 (tools/record.py가 사용)
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { lines as candy } from '../js/engine/candy.js';
+import { lines as fingers } from '../js/engine/fingers.js';
 import { LINES } from '../js/core/voice.js';
 import { phrases, NAME_ASK, NAME_DONE } from '../js/engine/write.js';
 
@@ -8,6 +10,8 @@ const json = f => JSON.parse(readFileSync(new URL(`../games/${f}.json`, import.m
 const index = json('index');
 const rounds = index.flatMap(g => { const d = json(g.id); return d.themes?.flat() ?? d.rounds; });
 const ps = rounds.flatMap(r => (r.pick ? r.pick.map(phrases) : [r])).flatMap(r => [r.prompt, r.hint, r.praise]).filter(Boolean);
-export const lines = [...new Set([...ps.map(p => p.voice ?? p.say), NAME_ASK, NAME_DONE, ...index.map(g => g.title), ...Object.values(LINES).flat()])];
+const made = { candy, fingers }; // 엔진이 만들어 읽는 문장
+const spoken = index.filter(g => made[g.engine]).flatMap(g => json(g.id).rounds.flatMap(made[g.engine]));
+export const lines = [...new Set([...spoken, ...ps.map(p => p.voice ?? p.say), NAME_ASK, NAME_DONE, ...index.map(g => g.title), ...Object.values(LINES).flat()])];
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) console.log(lines.join('\n'));

@@ -1,0 +1,15 @@
+{
+  "id": "game-35",
+  "title": "사탕 나눠 담기",
+  "category": "수",
+  "engine": "candy",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"사탕 세 개를 두 접시에 나눠 볼까?"},"hint":{"say":"양쪽 접시에 모두 넣어 봐."},"mode":"split","total":3},
+    {"prompt":{"say":"이번엔 네 개야. 두 접시에 나눠 줘!"},"hint":{"say":"양쪽 접시에 모두 넣어 봐."},"mode":"split","total":4},
+    {"prompt":{"say":"두 접시의 사탕을 모으면 몇 개일까?"},"hint":{"say":"사탕을 하나씩 세어 봐."},"mode":"merge","parts":[2,3]},
+    {"prompt":{"say":"모두 다섯 개야. 뚜껑 밑에는 몇 개가 있을까?"},"hint":{"say":"다섯이 되려면 몇 개가 더 있어야 할까?"},"mode":"lid","parts":[3,2]},
+    {"prompt":{"say":"사탕 다섯 개를 두 접시에 나눠 볼까?"},"hint":{"say":"양쪽 접시에 모두 넣어 봐."},"mode":"split","total":5}
+  ]
+}

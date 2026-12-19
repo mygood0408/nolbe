@@ -1,0 +1,15 @@
+{
+  "id": "game-37",
+  "title": "손가락 놀이",
+  "category": "수",
+  "engine": "fingers",
+  "orientation": ["landscape"],
+  "passScore": 4,
+  "rounds": [
+    {"prompt":{"say":"손가락 두 개를 펴 볼까?"},"hint":{"say":"손가락을 하나씩 눌러 펴 봐."},"target":2},
+    {"prompt":{"say":"이번엔 손가락 네 개를 펴 줘!"},"hint":{"say":"하나씩 세면서 펴 봐."},"target":4},
+    {"prompt":{"say":"손가락 일곱 개를 펴 볼까?"},"hint":{"say":"한 손을 다 펴고 더 펴 봐."},"target":7},
+    {"prompt":{"say":"두 손을 같이 써서 다섯을 만들어 볼까?"},"hint":{"say":"왼손에도 오른손에도 펴 봐."},"target":5,"both":true},
+    {"prompt":{"say":"두 손으로 여덟을 만들어 줘!"},"hint":{"say":"왼손에도 오른손에도 펴 봐."},"target":8,"both":true}
+  ]
+}
