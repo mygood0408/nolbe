@@ -1,5 +1,5 @@
 // 홈: 분류 카드 5장 → 그 분류의 게임 목록(5×2, 빈 칸은 "곧 만나요"). 스티커북·쿠폰함·부모 설정(3초 꾹)은 카드 화면에
-import { get } from '../core/store.js';
+import { get, face } from '../core/store.js';
 import { hasPlayed, hasPin, BOOK_SIZE } from '../core/progress.js';
 import { go, GAMES } from '../main.js';
 import { say, LINES } from '../core/voice.js';
@@ -43,7 +43,7 @@ function cards() {
     <div class="count">🏅 도장 ${get('app.stamps', []).length} / ${BOOK_SIZE} · ${get('app.book', 1)}권</div></div>
   <div class="cats">${CATS.map(([name, pic], i) => `<button class="cat" data-cat="${i}"><span>${pic}</span><small>${name}</small></button>`).join('')}</div>
   <div class="bottom">
-    <div class="ask"><span>🐰</span><p>${LINES.home}</p></div>
+    <div class="ask"><span>${face()}</span><p>${LINES.home}</p></div>
     <div class="btnrow"><button class="big" data-go="book">📖 스티커북</button><button class="big" data-go="coupons">🎟️ 쿠폰함</button></div>
     <button class="gear" aria-label="부모 설정, 3초 길게 누르기"><b>⚙️</b>3초 꾹</button></div>
   </div>`;

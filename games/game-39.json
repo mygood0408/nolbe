@@ -1,0 +1,28 @@
+{
+  "id": "game-39",
+  "title": "주문 받기",
+  "category": "논리·순서",
+  "engine": "order",
+  "orientation": ["landscape"],
+  "passScore": 0,
+  "hintAfter": 2,
+  "fold": true,
+  "rounds": [],
+  "levels": [
+  [
+    {"prompt":{"say":"콘을 놓고, 그 위에 딸기를 올려 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"ice","steps":[["cone"],["straw"]]},
+    {"prompt":{"say":"아래 빵을 놓고, 그 위에 고기를 올려 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"burger","steps":[["bun"],["patty"]]},
+    {"prompt":{"say":"도우를 놓고, 그 위에 소스를 발라 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"pizza","steps":[["dough"],["sauce"]]}
+  ],
+  [
+    {"prompt":{"say":"콘 위에 초코, 초코 위에 바나나를 올려 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"ice","steps":[["cone"],["choco"],["banana"]]},
+    {"prompt":{"say":"아래 빵, 고기, 그 위에 치즈를 올려 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"burger","steps":[["bun"],["patty"],["cheese"]]},
+    {"prompt":{"say":"도우 위에 소스를 바르고, 그 위에 버섯을 올려 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"pizza","steps":[["dough"],["sauce"],["mushroom"]]}
+  ],
+  [
+    {"prompt":{"say":"콘 위에 딸기, 딸기 위에 바나나를 올려 줘. 체리는 접시 옆에 놔 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"ice","steps":[["cone"],["straw"],["banana"]],"side":["cherry"],"hide":8},
+    {"prompt":{"say":"아래 빵, 고기, 치즈, 위 빵 순서로 만들어 줘. 주스는 옆에 놔 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"burger","steps":[["bun"],["patty"],["cheese"],["top"]],"side":["juice"],"hide":8},
+    {"prompt":{"say":"도우, 소스, 그 위에 피망 두 개, 마지막에 치즈를 올려 줘!"},"hint":{"say":"주문서에서 다음 그림을 찾아봐."},"wrong":{"say":"어? 그건 아니네. 주문서를 다시 볼까?"},"praise":{"say":"맛있겠다! 고마워!"},"menu":"pizza","steps":[["dough"],["sauce"],["pepper","pepper"],["cheese"]],"hide":8}
+  ]
+  ]
+}

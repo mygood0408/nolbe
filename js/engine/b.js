@@ -41,6 +41,25 @@ function pair(round) {
   };
 }
 
+// 꼬마 가게 영수증: round.prices = [[물건, 값]...], 합만큼 동전을 낸다
+function receipt(round) {
+  const sum = round.prices.reduce((a, p) => a + p[1], 0);
+  return {
+    pieces: Array.from({ length: Math.max(5, sum + 1) }, () => ({ key: 'w', pic: '🪙', label: '동전' })),
+    targets: [{ label: '계산대', pic: '🏪', need: { w: sum }, at: [830, 40, 360, 360] }],
+  };
+}
+
+// 숫자 집: 지붕에 전체 수, 방 하나는 채워져 있고 빈 방에 숫자 카드를 넣는다. round.parts = [채운 수, 빈 방의 수]
+function house(round) {
+  const [given, n] = round.parts, total = given + n;
+  const picks = [...new Set([n, n + 1, n - 1, n + 2, given].filter(v => v > 0 && v <= total))].slice(0, 4);
+  return {
+    pieces: picks.map(v => ({ key: String(v), pic: String(v), label: String(v) })),
+    targets: [{ label: '빈 방', need: { [n]: 1 }, at: [616, 175, 150, 180] }],
+  };
+}
+
 // 옷 입히기: round.wear = 입어야 하는 것, round.sky = 창밖 날씨. 옷마다 몸에 붙는 자리와 크기
 const CLOTHES = { umbrella: ['☂️', '우산', .98, .36, .9], boots: ['🥾', '장화', .5, .93, .7], glasses: ['🕶️', '선글라스', .5, .13, .45],
   scarf: ['🧣', '목도리', .5, .27, .55], tshirt: ['👕', '반팔 옷', .5, .46, .8], coat: ['🧥', '두꺼운 옷', .5, .46, .9] };
@@ -64,12 +83,14 @@ const look = p => p.html ?? (p.color ? `<span class="paint" style="--c:${p.color
 
 export function mount(el, round, onAnswer) {
   const layout = round.layout;
-  const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : layout === 'pair' ? pair(round) : layout === 'dress' ? dress(round) : round;
+  const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : layout === 'pair' ? pair(round) : layout === 'dress' ? dress(round) : layout === 'receipt' ? receipt(round) : layout === 'house' ? house(round) : round;
   const pieces = shuffle(src.pieces);
   const targets = layout === 'sort' ? shuffle(src.targets) : src.targets;
   const at = (t, i) => t.at ?? (layout === 'syl' ? SYL[round.vowel][i] : null);
   const extra = {
     dress: () => `<div class="sky" aria-label="창밖 날씨"><span>${round.sky}</span></div>`,
+    receipt: () => `<div class="bill" aria-label="영수증">${round.prices.map(([p, n]) => `<p>${p} ${'●'.repeat(n)}</p>`).join('')}<p class="sum">= ${'●'.repeat(round.prices.reduce((a, p) => a + p[1], 0))}</p></div><span class="guest">🐰</span>`,
+    house: () => `<div class="roof">${round.parts[0] + round.parts[1]}</div><div class="room">${round.parts[0]}</div>`,
     train: () => `<div class="cars" aria-label="패턴 기차">${src.cars}</div>`,
     basket: () => round.order
       ? `<div class="order" aria-label="주문">${round.order.map(o => `<span>${o}</span>`).join('')}</div>` : '',

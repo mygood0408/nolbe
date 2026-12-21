@@ -18,8 +18,40 @@ export function score(id, rounds, result) {
   return result.clean / rounds.length; // 오답도 힌트도 없이 맞힌 비율
 }
 
+// 지금 단계: 같은 단계에서 연속 3판 80% 이상이면 위로, 연속 2판 50% 미만이면 아래로
+export function level(id, max) {
+  const fixed = get(`app.level.${id}`, 0); // 부모가 고른 단계. 0이면 자동
+  if (fixed) return Math.min(fixed, max);
+  const done = get(`game.game-${id}.recent`, []).filter(r => r.completed);
+  const now = done.at(-1)?.level ?? 1;
+  const last = n => { const a = done.slice(-n); return a.length === n && a.every(r => r.level === now) ? a.map(r => r.score) : null; };
+  if (last(3)?.every(s => s >= .8)) return Math.min(max, now + 1);
+  if (last(2)?.every(s => s < .5)) return Math.max(1, now - 1);
+  return Math.min(now, max);
+}
+
 export function record(entry) {
   const key = `game.game-${entry.gameId}.recent`;
   // ponytail: 난이도 단계가 생기기 전까지 level은 모두 1
   set(key, [...get(key, []), { ts: Date.now(), level: 1, levelMin: 1, levelMax: 1, ...entry }].slice(-KEEP));
+}
+
+export const AXES = ['수', '글', '관찰·집중', '논리·순서', '마음·표현'];
+const MIN = 5, GOAL = 10, DAYS = 14; // 초기값(CLAUDE.md §13-12)
+const PLAY = '마음·표현';
+
+// 5각형 값 (CLAUDE.md §8-4). index = games/index.json. value가 null이면 데이터가 적어 점수를 보여 주지 않는다.
+export function summary(index, now = Date.now()) {
+  return AXES.map(axis => {
+    const all = index.filter(g => g.category === axis).flatMap(g => get(`game.${g.id}.recent`, [])).filter(r => r.completed);
+    if (axis === PLAY) {
+      const n = all.filter(r => now - r.ts <= DAYS * 864e5).length;
+      return { axis, n, value: Math.min(100, Math.round(n / GOAL * 100)), play: true };
+    }
+    const last = all.filter(r => r.score !== null).sort((x, y) => x.ts - y.ts).slice(-KEEP);
+    if (last.length < MIN) return { axis, n: last.length, value: null };
+    // 난이도 단계가 없는 게임은 가중 없이(비율 1) 계산한다
+    const ratio = r => r.levelMax > r.levelMin ? (r.level - r.levelMin) / (r.levelMax - r.levelMin) : 1;
+    return { axis, n: last.length, value: Math.round(last.reduce((s, r) => s + r.score * (.5 + .5 * ratio(r)), 0) / last.length * 100) };
+  });
 }

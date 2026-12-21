@@ -108,8 +108,57 @@ renumber();
 assert.equal(get('game.game-18.plays'), 1);
 Object.keys = real;
 
+// 14. 한글 단계: 순서대로 3개, 3번 성공하면 위로, 힌트 2번이면 아래로, 다 하면 다음 역
+const H = await import('../js/core/hangul.js');
+assert.deepEqual(H.rounds(2).map(r => r.item), ['아', '야', '어']);
+for (let i = 0; i < 3; i++) H.report(2, { item: '아', assist: 1 }, false);
+assert.equal(get('hangul.assist.아'), 2);
+H.report(2, { item: '아', assist: 2 }, true);
+H.report(2, { item: '아', assist: 2 }, true);
+assert.equal(get('hangul.assist.아'), 1);
+assert.equal(H.rounds(2)[0].intro, H.AGAIN);
+H.ITEMS[2].forEach(i => set(`hangul.assist.${i}`, 3));
+H.report(2, { item: '이', assist: 3 }, false);
+assert.equal(get('hangul.stage'), 3);
+assert.equal(H.ITEMS[4].length, 140);
+assert.equal(H.ITEMS[4][1], '나');
+
 // 9. 도장 날짜 표시
 assert.equal(P.md('2026-12-08'), '12/8');
 assert.equal(P.md('2026-01-18', true), '1월 18일');
 
 console.log('core: all checks passed');
+
+// 배운 자음의 문제가 먼저 뽑힌다
+set('hangul.learned.jamo', ['ㅎ']);
+assert.ok(L.pickLearned([...'ㄱㄴㄷㅎ'].map(jamo => ({ jamo })), 2).some(r => r.jamo === 'ㅎ'));
+console.log('core: learned-first passed');
+
+// 난이도 단계: 3판 잘하면 위로, 2판 어려우면 아래로, 그 전에는 그대로
+const lv = (level, score) => A.record({ gameId: '13', level, score, completed: true });
+assert.equal(A.level('13', 3), 1);
+lv(1, 1); lv(1, 1);
+assert.equal(A.level('13', 3), 1);
+lv(1, .8);
+assert.equal(A.level('13', 3), 2);
+lv(2, .2);
+assert.equal(A.level('13', 3), 2);
+lv(2, .4);
+assert.equal(A.level('13', 3), 1);
+console.log('core: level passed');
+
+// 5각형 집계: 5판 미만은 점수 없음, 난이도 가중, 마음·표현은 참여
+{
+  const { summary } = await import('../js/core/ability.js');
+  const { set } = await import('../js/core/store.js');
+  const rec = (level, score, ts = Date.now()) => ({ completed: true, level, levelMin: 1, levelMax: 3, score, ts });
+  const index = [{ id: 'game-a', category: '수' }, { id: 'game-b', category: '글' }, { id: 'game-c', category: '마음·표현' }];
+  set('game.game-a.recent', Array.from({ length: 5 }, () => rec(1, 1)));
+  set('game.game-b.recent', [rec(1, 1)]);
+  set('game.game-c.recent', [rec(1, null), rec(1, null, 0)]);
+  const [num, word, , , play] = summary(index);
+  assert.equal(num.value, 50);
+  assert.equal(word.value, null);
+  assert.equal(play.value, 10);
+  console.log('core: summary passed');
+}

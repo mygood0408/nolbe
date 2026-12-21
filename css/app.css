@@ -24,8 +24,8 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .logo { font-size: 42px; font-weight: 800; }
 .logo small { font-size: 22px; margin-left: 14px; font-weight: 600; }
 .count { font-size: 26px; background: var(--panel); padding: 12px 22px; border-radius: var(--r); }
-.cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; padding: 20px 40px; height: 530px; }
-.cat { border-radius: 40px; background: var(--t1); box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; padding: 150px 40px 40px; height: 574px; background: linear-gradient(#CDEBFF 70%, #BFE3A0 70%); } /* 카드-B 동화 마을 */
+.cat { border: 5px solid #8A5A2B; border-radius: 110px 110px 24px 24px; background: var(--t1); box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
 .cat span { font-size: 130px; line-height: 1; }
 .cat small { font-size: 24px; }
 .cat:nth-child(2), .mini:nth-child(2) { background: var(--t2); }
@@ -47,11 +47,11 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .tile .nm { font-size: 26px; font-weight: 800; word-break: keep-all; text-align: center; line-height: 1.2; padding: 0 8px; }
 .tile .star { position: absolute; top: 8px; right: 12px; font-size: 36px; }
 .soon { border-radius: var(--r); border: 5px dashed #C9B29A; display: flex; align-items: center; justify-content: center; }
-.soon span { font-size: 90px; filter: grayscale(1); opacity: .25; }
+.soon span { font-size: 90px; filter: brightness(0); opacity: .22; }
 .ask { display: flex; align-items: center; gap: 12px; }
 .ask span { font-size: 80px; line-height: 1; }
 .ask p { background: #FFFFFF; color: #212121; border: 3px solid #424242; border-radius: 28px; padding: 14px 24px; font-size: 28px; margin: 0; }
-.bottom { display: flex; justify-content: space-between; align-items: center; padding: 0 40px; height: 130px; }
+.bottom { display: flex; justify-content: space-between; align-items: center; padding: 0 40px; height: 126px; }
 .btnrow, .row2 { display: flex; gap: 20px; justify-content: center; }
 .big { font-size: 30px; font-weight: 800; padding: 16px 34px; border-radius: var(--r); background: var(--btn); box-shadow: var(--sh); }
 .gear { font-size: 20px; padding: 8px 18px; border-radius: var(--r); background: var(--panel); display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
@@ -132,3 +132,23 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .pop { position: absolute; top: -60px; font-style: normal; font-size: 44px; pointer-events: none; animation: pop 1.8s ease-in both; }
 @keyframes pop { to { transform: translateY(880px) rotate(360deg); opacity: .2; } }
 .ov { overflow: hidden; }
+
+/* 부모 메뉴 */
+.parent { display: flex; gap: 16px; padding: 0 24px; height: 680px; font-size: 24px; }
+.parent .graph { width: 470px; background: var(--panel); border-radius: var(--r); text-align: center; padding: 30px 10px; }
+.parent svg { width: 100%; height: 500px; }
+.parent .ring { fill: none; stroke: #C9B29A; }
+.parent .val { fill: #1A6FC055; stroke: #1A6FC0; stroke-width: 3; }
+.parent circle { fill: #1A6FC0; }
+.parent text { font-size: 15px; font-weight: 800; fill: var(--ink); text-anchor: middle; }
+.parent text.none { fill: #757575; }
+.parent nav { width: 210px; display: flex; flex-direction: column; gap: 10px; }
+.parent nav button { height: 84px; border-radius: 20px; background: var(--panel); font-weight: 800; text-align: left; padding: 0 16px; border: 3px solid transparent; }
+.parent nav button.on { border-color: var(--ink); background: var(--btn); }
+.parent .detail { flex: 1; min-width: 0; overflow-y: auto; }
+.parent .detail .row { margin-bottom: 10px; font-size: 24px; min-height: 74px; padding: 8px 18px; gap: 10px; }
+.parent .detail .row.small { min-height: 64px; font-size: 22px; }
+.parent .detail .seg { flex-wrap: wrap; justify-content: flex-end; }
+.parent .detail .seg button { min-width: 48px; padding: 6px 14px; font-size: 22px; }
+.parent .detail .inp { min-width: 0; width: 200px; }
+.parent .detail p { margin: 10px 4px; }

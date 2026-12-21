@@ -29,6 +29,14 @@ function limb([b, c, t, wb, wt], round) {
   return `M${at(b, side(b, c, wb, 1))} Q${at(c, side(b, t, wm, 1))} ${at(t, side(c, t, wt, 1))} A${wt / 2} ${wt / 2} 0 0 0 ${at(t, side(c, t, wt, -1))} Q${at(c, side(b, t, wm, -1))} ${at(b, side(b, c, wb, -1))}${round ? ` A${wb / 2} ${wb / 2} 0 0 0 ${at(b, side(b, c, wb, 1))} Z` : ''}`;
 }
 
+// 35번 "손가락 보기": n개를 편 두 손 그림 (왼손부터)
+export function show(n) {
+  const box = document.createElement('div');
+  box.innerHTML = hand(0) + hand(1);
+  [...box.querySelectorAll('.finger')].slice(0, n).forEach((f, i) => { f.classList.add('up'); f.querySelector('text').textContent = i + 1; });
+  return box.innerHTML;
+}
+
 function hand(h) {
   const x = v => (h ? v : 440 - v); // 글자(점 번호)는 뒤집히면 안 되므로 좌표를 직접 뒤집는다
   const m = ([a, b]) => [x(a), b];
@@ -55,7 +63,8 @@ function hand(h) {
 }
 
 export function mount(el, round, onAnswer) {
-  el.innerHTML = `<div class="eh"><div class="n">${round.target}</div>${hand(0)}${hand(1)}</div>`;
+  const sum = round.add ? `${round.add[0]} + ${round.add[1]}` : round.take ? `${round.take[0]} − ${round.take[1]}` : '';
+  el.innerHTML = `<div class="eh"><div class="n${sum ? ' eq' : ''}">${sum ? `${sum} = <b>?</b>` : round.target}</div>${hand(0)}${hand(1)}</div>`;
   const root = el.firstElementChild;
   const all = [...root.querySelectorAll('.finger')];
   const up = () => all.filter(f => f.classList.contains('up'));
@@ -66,6 +75,9 @@ export function mount(el, round, onAnswer) {
     let left = hinting ? round.target - n : 0;
     all.forEach(f => f.classList.toggle('hl', !f.classList.contains('up') && left-- > 0));
   }
+
+  // 빼기는 처음 수만큼 펴 놓고 시작한다
+  all.slice(0, round.take?.[0] ?? 0).forEach((o, i) => { o.classList.add('up'); o.dataset.n = i + 1; o.querySelector('text').textContent = i + 1; });
 
   root.onclick = e => {
     const f = e.target.closest('.finger');
@@ -90,6 +102,7 @@ export function mount(el, round, onAnswer) {
     timer = setTimeout(() => {
       if (!root.isConnected) return;
       done = true;
+      if (sum) root.querySelector('.eq b').textContent = round.target;
       round.praise = { say: round.both ? praise(round.target, ...hands) : praise(round.target) };
       onAnswer(true);
     }, HOLD);

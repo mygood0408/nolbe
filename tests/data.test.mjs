@@ -4,12 +4,14 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { split } from '../js/engine/util.js';
 import { strokes } from '../js/engine/jamo.js';
 import { lines } from '../tools/lines.mjs';
+import { all } from '../js/core/hangul.js';
+import { FOOD } from '../js/engine/order.js';
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
 const CATS = ['수', '글', '관찰·집중', '논리·순서', '마음·표현'];
-assert.equal(index.length, 28);
-assert.equal(new Set(index.map(g => g.id)).size, 28);
+assert.equal(index.length, 30);
+assert.equal(new Set(index.map(g => g.id)).size, 30);
 
 const check = {
   A(r) {
@@ -19,6 +21,7 @@ const check = {
     if (r.jamo) r.items.forEach(i => assert.equal(split(i.word[0])[0] === r.jamo, !!i.answer, i.word));
   },
   B(r) {
+    if (r.layout === 'receipt') return assert.ok(r.prices.length && r.prices.reduce((a, p) => a + p[1], 0) <= 10);
     if (r.layout === 'pair') return assert.equal(new Set(r.words.map(w => w[0])).size, 3);
     if (r.layout === 'dress') return assert.ok(r.sky && r.wear.length && r.wrong.say);
     if (r.layout === 'train') return r.hidden.forEach(i => assert.ok(i < r.seq.length && r.choices.includes(r.seq[i])));
@@ -41,10 +44,13 @@ const check = {
   C: r => assert.equal(new Set(r.items.map(i => i.size)).size, r.items.length),
   D: r => assert.ok(r.dots.length >= 5 && r.box.length >= 3),
   F: r => assert.deepEqual(r.left.map(i => i.key).sort(), r.right.map(i => i.key).sort()),
-  write: r => r.pick.forEach(w => [...w].forEach(ch => assert.ok(strokes(ch).length))),
-  candy: r => assert.ok(r.mode === 'split' ? r.total >= 2 && r.total <= 10 : r.parts.every(n => n > 0)),
+  write: r => r.lines ? assert.ok(r.lines.flat().every(([x, y]) => x >= 8 && x <= 292 && y >= 8 && y <= 292), r.item) : r.pick.forEach(w => [...w].forEach(ch => assert.ok(strokes(ch).length))),
+  candy: r => assert.ok(r.mode === 'split' ? r.total >= 2 && r.total <= 10 : r.mode === 'pairs' ? r.left.every(n => n > 0 && n < r.total) && new Set(r.left).size === r.left.length : r.parts.every(n => n > 0)),
+  run: r => assert.ok(['candy', 'dodge'].includes(r.mode) && r.sec > 10),
+  order: r => assert.ok(r.steps.length >= 2 && [...r.steps.flat(), ...(r.side ?? [])].every(k => FOOD[k]) && r.steps.flat().length + (r.side?.length ?? 0) <= 6),
   fingers: r => assert.ok(r.target >= (r.both ? 2 : 1) && r.target <= 10),
   xylo: r => r.notes.forEach(n => assert.ok('CDEGA'.includes(n))),
+  friend: r => assert.ok(r.name && r.items.length === 3 && r.items.every(([w, p]) => p && split(w[0])[0] === r.jamo), r.jamo),
   dice: r => r.values.forEach(v => assert.ok(v >= 1 && v <= 6)),
   memory: r => assert.equal(new Set(r.pics).size, r.pics.length),
 };
@@ -53,8 +59,8 @@ for (const g of index) {
   const def = json(`games/${g.id}.json`);
   for (const k of ['id', 'title', 'category', 'engine']) assert.equal(def[k], g[k], `${g.id} ${k}`);
   assert.ok(CATS.includes(g.category) && check[g.engine], g.id);
-  const sets = def.themes ?? [def.rounds];
-  sets.forEach(s => assert.ok(def.passScore >= 1 && def.passScore <= s.length, g.id));
+  const sets = def.stages ? [all()] : def.levels ?? def.themes ?? [def.rounds];
+  sets.forEach(s => assert.ok(def.passScore >= 0 && def.passScore <= s.length, g.id));
   sets.flat().forEach((r, i) => {
     try {
       if (g.engine !== 'write') assert.ok(r.prompt.say && r.hint.say);

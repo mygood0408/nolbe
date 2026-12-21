@@ -15,7 +15,7 @@ export function mount(el, round, onAnswer) {
   const cards = [...el.querySelectorAll('.pr')];
   const item = c => (c.dataset.s === 'l' ? L : Rt)[c.dataset.i];
   // 선 끝: 위쪽 줄은 카드 아래 가운데, 오른쪽 줄은 카드 왼쪽 가운데
-  const anchor = c => { const b = box(el, c); return c.dataset.s === 'l' ? [b.cx, b.y + b.h] : [b.x, b.cy]; };
+  const anchor = c => { const b = box(el, c); return c.dataset.s === 'l' ? (round.columns ? [b.x + b.w, b.cy] : [b.cx, b.y + b.h]) : [b.x, b.cy]; };
   const bandEl = el.querySelector('.band');
   const setLine = (l, [x1, y1], [x2, y2]) => Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v));
   let sel = null, left = L.length;

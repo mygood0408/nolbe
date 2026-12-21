@@ -1,6 +1,11 @@
 // 35번 사탕 나눠 담기 (A · 둥근 접시).
 // round.mode: split(사탕 total개를 두 접시에 나눠 담기) | merge(두 접시를 모으면 몇 개) | lid(한 접시를 뚜껑으로 가리고 맞히기)
 // merge·lid는 parts = [왼쪽, 오른쪽]. 나눈 방법은 math.bonds.{total}에 모은다(뒤집은 것은 같은 방법).
+import { mount as drag } from './b.js';
+import { show } from './fingers.js';
+import { mount as link } from './f.js';
+
+const PAIRED = '짝꿍을 모두 찾았어!';
 import { point, box, gap, shake, shuffle } from './util.js';
 import { sfx } from '../core/sound.js';
 import { say } from '../core/voice.js';
@@ -12,10 +17,22 @@ const candy = '<i class="candy">🍬</i>';
 const WARN = '이쪽 접시에도 사탕을 넣어 줄까?';
 const praise = (a, b, again) => `${WORD[a]}, ${WORD[b]}. 모두 ${WORD[a + b]}!${again ? ' 다음엔 다른 방법도 찾아보자!' : ''}`;
 // 녹음할 문장 (tools/lines.mjs)
-export const lines = r => r.mode !== 'split' ? [praise(...r.parts)]
+export const lines = r => r.mode === 'pairs' ? [PAIRED] : r.mode !== 'split' ? [praise(...r.parts)]
   : [WARN, ...Array.from({ length: r.total - 1 }, (_, i) => [praise(i + 1, r.total - i - 1), praise(i + 1, r.total - i - 1, true)]).flat()];
 
 export function mount(el, round, onAnswer) {
+  if (round.mode === 'pairs') {
+    round.praise = { say: PAIRED };
+    const item = (n, key) => ({ key, pic: String(n), label: String(n) });
+    const view = link(el, { columns: true, left: round.left.map(n => item(n, n)), right: round.left.map(n => item(round.total - n, n)) }, onAnswer);
+    el.firstElementChild.classList.add('pairs');
+    el.firstElementChild.insertAdjacentHTML('beforeend', `<b class="sum">합이 ${round.total}</b>`);
+    return view;
+  }
+  if (round.mode === 'house') {
+    round.praise = { say: praise(...round.parts) };
+    return drag(el, { ...round, layout: 'house' }, onAnswer);
+  }
   const split = round.mode === 'split';
   const total = split ? round.total : round.parts[0] + round.parts[1];
   const answer = round.mode === 'merge' ? total : round.parts?.[1];
@@ -31,6 +48,14 @@ export function mount(el, round, onAnswer) {
   const root = el.firstElementChild;
   const plates = [...root.querySelectorAll('.plate')];
   const got = [0, 0];
+  // 손가락 보기: 전체 수만큼 편 손을 겹쳐 보여 준다. 아무 데나 누르면 닫힌다
+  root.insertAdjacentHTML('beforeend', '<button class="peek" aria-label="손가락 보기">🖐️</button>');
+  root.querySelector('.peek').addEventListener('click', e => {
+    e.stopPropagation();
+    root.insertAdjacentHTML('beforeend', `<div class="eh over">${show(total)}</div>`);
+    const over = root.lastElementChild;
+    over.onclick = over.onpointerdown = ev => { ev.stopPropagation(); if (ev.type === 'click') over.remove(); };
+  });
 
   function finish() {
     const [a, b] = split ? got : round.parts;
@@ -91,6 +116,19 @@ export function mount(el, round, onAnswer) {
         sfx.note(NOTES[(got[0] + got[1] - 1) % NOTES.length]);
       };
     };
+  }
+
+  // 방법 도감: 지금까지 찾은 나누는 방법
+  if (split) {
+    root.insertAdjacentHTML('beforeend', '<button class="peek book" aria-label="내가 찾은 방법">📖</button>');
+    root.querySelector('.book').addEventListener('click', e => {
+      e.stopPropagation();
+      const rows = get(`math.bonds.${total}`, []).map(p => `<p>${p.split('+').map(n => `<span>${'🍬'.repeat(+n)}</span>`).join('')} ⭐</p>`).join('');
+      root.insertAdjacentHTML('beforeend', `<div class="dogam"><b>${total} 만들기</b>${rows || '<p>아직 없어. 나눠 담아 보자!</p>'}</div>`);
+      const over = root.lastElementChild;
+      over.onpointerdown = ev => ev.stopPropagation();
+      over.onclick = ev => { ev.stopPropagation(); over.remove(); };
+    });
   }
 
   return {

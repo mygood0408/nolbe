@@ -241,3 +241,144 @@
 .ef .ring.found { border: 8px solid #E0412F; }
 .ef .ring.hl { border: 8px dashed var(--focus); animation: pulse 1s ease-in-out infinite alternate; }
 @keyframes pulse { to { transform: scale(1.12); } }
+
+/* 한글 쓰기 보조 수준 L1~L4 */
+.ew .road.d2 { stroke: #AFC0D0; stroke-dasharray: 2 34; }
+.ew .road.d3 { stroke: #DCE4EC; stroke-dasharray: 2 34; }
+.ew .end circle { fill: #E0412F; stroke: #FFFFFF; stroke-width: 4; }
+.ew .ord circle { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
+.ew .ord text { font-size: 22px; font-weight: 800; text-anchor: middle; fill: var(--ink); }
+.ew .demo { pointer-events: none; font-size: 56px; text-anchor: middle; }
+/* 한글 정거장 */
+.stations { position: absolute; left: 40px; right: 40px; top: 100px; display: flex; justify-content: space-between; }
+.stations::before { content: ''; position: absolute; left: 40px; right: 40px; top: 82px; height: 16px; background: #8A5A2B; }
+.stations button { position: relative; width: 176px; display: flex; flex-direction: column; align-items: center; gap: 14px; background: none; border: 0; font-size: 28px; font-weight: 700; color: var(--ink); }
+.stations b { width: 176px; height: 176px; border-radius: 50%; border: 8px solid #8A5A2B; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 64px; background: #FFD6C9; }
+.stations button:nth-child(2) b { background: #D6EBFF; }
+.stations button:nth-child(3) b { background: #D4F3E1; }
+.stations button:nth-child(4) b { background: #E9E1FF; }
+.stations button:nth-child(5) b { background: #FFF0C9; font-size: 52px; }
+.stations .now b { border-color: #E0412F; }
+.stations .now::before { content: '🚂'; position: absolute; top: -90px; font-size: 76px; }
+
+/* 15 주사위 말판 */
+.board { position: absolute; inset: 0; }
+.board .sq { position: absolute; transform: translate(-50%, -50%); width: 100px; height: 100px; border-radius: 50%; border: 5px solid #8A5A2B; font-size: 40px; font-weight: 800; background: #FFD6C9; color: var(--ink); }
+.board .sq.s1 { background: #D6EBFF; } .board .sq.s2 { background: #D4F3E1; } .board .sq.s3 { background: #E9E1FF; } .board .sq.s4 { background: #FFF0C9; }
+.board .sq.hl { border-color: var(--focus); border-width: 10px; }
+.board .man { position: absolute; transform: translate(-50%, -50%); font-size: 68px; line-height: 1; pointer-events: none; transition: left .35s, top .35s; }
+.board .die { position: absolute; right: 60px; top: 190px; width: 220px; height: 220px; }
+.board.bearturn .die { background: #FFE3B3; }
+/* 16 자음 친구 */
+.fr .who { position: absolute; left: 456px; top: 24px; width: 320px; height: 320px; border: 6px solid var(--ink); border-radius: var(--r); background: #D6EBFF; font-size: 210px; font-weight: 800; color: var(--ink); }
+.fr .who span { position: absolute; right: 24px; bottom: 12px; font-size: 60px; }
+.fr .pals { position: absolute; left: 180px; top: 364px; width: 872px; display: flex; justify-content: space-between; visibility: hidden; }
+.fr.open .pals { visibility: visible; }
+.fr.open .pal { animation: popin .45s ease-out both; }
+.fr.open .pal:nth-child(2) { animation-delay: .12s; } .fr.open .pal:nth-child(3) { animation-delay: .24s; }
+@keyframes popin { from { transform: translateY(-120px) scale(.2); opacity: 0; } }
+.fr .pal { width: 220px; height: 200px; border: 5px solid var(--ink); border-radius: var(--r); background: #FFF0C9; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 100px; line-height: 1.1; color: var(--ink); }
+.fr .pal b { font-size: 34px; }
+.fr .pal.done { background: #D4F3E1; }
+.fr .hl { border-color: var(--focus); border-width: 12px; }
+/* 보기가 4개일 때 (첫소리 찾기) */
+.ea:has(.opt:nth-child(4)) { left: 24px; right: 24px; gap: 16px; }
+.ea:has(.opt:nth-child(4)) .target { width: 210px; }
+.ea:has(.opt:nth-child(4)) .arrow { font-size: 48px; }
+.ea:has(.opt:nth-child(4)) .opts { gap: 16px; }
+.ea:has(.opt:nth-child(4)) .opt { width: 200px; }
+.opt:nth-child(4) { background: var(--t5); }
+
+/* 순서 놓기: 하늘 띠, 번호 칸 */
+.eo { position: absolute; inset: 0; }
+.eo .band { position: absolute; left: 30px; right: 30px; top: 16px; height: 80px; border-radius: 40px; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; font-size: 48px; background: linear-gradient(90deg, #FFD9A0, #9ED4FF, #2B3A75); background-size: 100% 100%; }
+.eo.end .band { animation: day 2.4s ease-in-out; }
+@keyframes day { from { background-size: 400% 100%; } }
+.eo .slots, .eo .pool { position: absolute; display: flex; gap: 24px; justify-content: center; }
+.eo .slots { left: 0; right: 0; top: 112px; }
+.eo .pool { right: 24px; top: 368px; }
+.eo .slot, .eo .home { width: 206px; height: 232px; box-sizing: border-box; border-radius: var(--r); }
+.eo .slot { border: 5px dashed #8A5A2B; background: #FFF7E8; display: flex; align-items: center; justify-content: center; font-size: 70px; color: #8A5A2B; }
+.eo .slot:has(.ani) { font-size: 0; }
+.eo .ani { width: 206px; height: 232px; border: 5px solid var(--ink); border-radius: var(--r); background: #D6EBFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 100px; line-height: 1; color: var(--ink); box-sizing: border-box; }
+.eo .ani b { font-size: 28px; }
+.eo .ani.done { background: var(--t5); }
+.eo.end .slot .ani { animation: grow .7s ease-in-out; }
+.eo.end .slot:nth-child(2) .ani { animation-delay: .7s; } .eo.end .slot:nth-child(3) .ani { animation-delay: 1.4s; } .eo.end .slot:nth-child(4) .ani { animation-delay: 2.1s; }
+@keyframes grow { 50% { transform: scale(1.18); } }
+.eo .ani.hl { border-color: var(--focus); border-width: 12px; }
+.port .eo .slots { flex-direction: column; left: 80px; right: auto; top: 130px; }
+.port .eo .pool { flex-direction: column; right: 80px; top: 130px; }
+/* 꼬마 가게 영수증 */
+.receipt .bill { position: absolute; left: 40px; top: 30px; width: 360px; min-height: 360px; border: 5px solid var(--ink); border-radius: var(--r); font-size: 44px; padding: 16px 24px; box-sizing: border-box; }
+.receipt .bill p { margin: 8px 0; }
+.receipt .bill .sum { border-top: 5px solid var(--ink); padding-top: 8px; font-weight: 800; }
+.receipt .guest { position: absolute; left: 540px; top: 100px; font-size: 160px; }
+.receipt .tg { position: absolute; background: var(--t3); flex-direction: column; }
+.receipt .pcs { left: 480px; top: 450px; width: 720px; height: 130px; }
+.receipt .pc { min-width: 0; font-size: 80px; }
+/* 숫자 집 */
+.house .roof { position: absolute; left: 466px; top: 24px; width: 300px; height: 140px; border: 6px solid #8A5A2B; border-radius: 150px 150px 12px 12px; background: #FFD6C9; display: flex; align-items: center; justify-content: center; font-size: 90px; font-weight: 800; box-sizing: border-box; }
+.house .room { position: absolute; left: 466px; top: 175px; width: 150px; height: 180px; border: 6px solid #8A5A2B; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 90px; font-weight: 800; box-sizing: border-box; }
+.house .tg { background: #FFF7E8; }
+.house .pcs { left: 300px; top: 410px; width: 640px; height: 150px; }
+.house .pc { width: 120px; height: 130px; border: 5px solid var(--ink); border-radius: var(--r); background: #D6EBFF; font-size: 70px; font-weight: 800; box-sizing: border-box; }
+.house .pc.done { border-color: transparent; background: none; }
+/* 손가락 더하기·빼기 식 */
+.eh .n.eq { width: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; background: none; border: 0; }
+
+/* 35 손가락 보기 */
+.ek .peek { position: absolute; right: 24px; top: 20px; width: 110px; height: 100px; border: 4px solid var(--ink); border-radius: var(--r); background: #FFF0C9; font-size: 60px; z-index: 4; }
+.eh.over { position: absolute; left: 0; top: 0; width: 100%; height: 420px; background: #FFFFFFF2; z-index: 5; }
+.eh.over .hand { top: 30px; }
+
+/* 게임 배경 장식 (네 귀퉁이) */
+.scene i { position: absolute; font-style: normal; font-size: 84px; opacity: .7; pointer-events: none; }
+.scene i:nth-child(1) { left: 14px; top: 10px; }
+.scene i:nth-child(2) { right: 18px; top: 14px; }
+.scene i:nth-child(3) { right: 14px; bottom: 8px; }
+.scene i:nth-child(4) { right: 130px; bottom: 6px; font-size: 64px; }
+.stage { overflow: hidden; }
+/* 35 짝꿍 잇기, 도감 */
+.ek .peek.book { top: 140px; }
+.ef.pairs .lt, .ef.pairs .rt { position: absolute; top: 70px; bottom: auto; width: 220px; height: auto; flex-direction: column; display: flex; justify-content: flex-start; gap: 14px; }
+.ef.pairs .lt { left: 300px; right: auto; } .ef.pairs .rt { left: 740px; right: auto; }
+.ef.pairs .pr { width: 220px; height: 112px; font-size: 76px; font-weight: 800; }
+.ef.pairs .sum { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-size: 52px; pointer-events: none; }
+.dogam { position: absolute; inset: 0; bottom: auto; min-height: 520px; background: #FFFFFFF5; z-index: 5; text-align: center; font-size: 46px; padding-top: 16px; }
+.dogam b { font-size: 56px; }
+.dogam p { margin: 8px; }
+.dogam span { display: inline-block; min-width: 260px; border: 4px solid var(--ink); border-radius: var(--r); padding: 4px 14px; margin: 0 8px; }
+/* 38 달려라 토끼: --l 줄(0~2), --p 토끼 쪽 끝에서의 거리(0~1) */
+.er { position: absolute; inset: 0; overflow: hidden; background: #DFF2FF; touch-action: none; }
+.er .lane { position: absolute; left: 0; right: 0; height: 33.33%; border-top: 5px solid #D8C3A5; box-sizing: border-box; }
+.er .lane:nth-child(2) { top: 33.33%; } .er .lane:nth-child(3) { top: 66.66%; }
+.er .me, .er .obj { position: absolute; font-style: normal; font-size: 100px; line-height: 1; translate: -50% -50%; left: calc(var(--p) * 100%); top: calc((var(--l) + .5) * 33.33%); pointer-events: none; }
+.er .me { font-size: 130px; transition: top .18s, left .18s; scale: -1 1; z-index: 2; }
+.er .obj.hl { filter: drop-shadow(0 0 18px var(--focus)); }
+.er .got { position: absolute; right: 20px; top: 14px; font-size: 48px; background: var(--panel); border-radius: 999px; padding: 4px 22px; z-index: 3; pointer-events: none; }
+.port .er .lane { top: 0; bottom: 0; height: auto; width: 33.33%; right: auto; border-top: 0; border-left: 5px solid #D8C3A5; }
+.port .er .lane:nth-child(2) { left: 33.33%; top: 0; } .port .er .lane:nth-child(3) { left: 66.66%; top: 0; }
+.port .er .me, .port .er .obj { left: calc((var(--l) + .5) * 33.33%); top: calc((1 - var(--p)) * 100%); }
+.port .er .me { scale: 1; }
+/* 39 주문 받기 */
+.eq39 { position: absolute; inset: 0; }
+.eq39 .who { position: absolute; left: 40px; top: 20px; font-size: 130px; line-height: 1; }
+.eq39 .slip { position: absolute; left: 210px; top: 26px; width: 560px; height: 120px; box-sizing: border-box; border: 5px solid var(--ink); border-radius: var(--r); background: #FFF0C9; display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 10px; overflow: hidden; }
+.eq39 .slip span { flex: 0 1 78px; min-width: 0; font-size: 60px; text-align: center; line-height: 1; }
+.eq39 .slip small { display: block; font-size: 22px; font-weight: 800; }
+.eq39 .slip.hide span { visibility: hidden; }
+.eq39 .dish { position: absolute; left: 250px; top: 170px; width: 380px; height: 390px; box-sizing: border-box; border: 5px dashed var(--ink); border-radius: var(--r); background: #FFFFFFCC; display: flex; flex-direction: column-reverse; align-items: center; padding: 10px; }
+.eq39 .f { font-size: 72px; line-height: 1; }
+.eq39.burger .dish .f { width: 260px; text-align: center; font-size: 56px; line-height: 1.1; border-radius: 30px; background: #FFE0B2; margin-top: 2px; }
+.eq39.pizza .dish { border-radius: 50%; flex-direction: row; flex-wrap: wrap; align-content: center; justify-content: center; border-style: solid; background: #FFE7C2; }
+.eq39.pizza .dish .dough { display: none; }
+.eq39.pizza .dish:has(.sauce) { background: #EF9A9A; }
+.eq39.pizza .dish:has(.cheese) { background: #FFE082; }
+.eq39 .side { position: absolute; left: 650px; top: 380px; width: 150px; height: 180px; box-sizing: border-box; border: 5px dashed var(--ink); border-radius: var(--r); background: #FFFFFFCC; text-align: center; font-size: 30px; font-weight: 800; }
+.eq39 .side .f { display: block; }
+.eq39 .shelf { position: absolute; right: 40px; top: 30px; display: grid; grid-template-columns: repeat(2, 170px); gap: 16px; }
+.eq39 .shelf button { height: 164px; border: 4px solid var(--ink); border-radius: var(--r); background: #D6EBFF; font-size: 80px; line-height: 1.05; position: relative; touch-action: none; z-index: 2; }
+.eq39 .shelf b { display: block; font-size: 24px; }
+.eq39 .shelf button.hl { border-color: var(--focus); border-width: 12px; }
+.eq39.end .dish { animation: grow .7s ease-in-out; }

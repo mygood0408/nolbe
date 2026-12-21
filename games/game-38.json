@@ -1,0 +1,19 @@
+{
+  "id": "game-38",
+  "title": "달려라 토끼",
+  "category": "관찰·집중",
+  "engine": "run",
+  "orientation": ["portrait","landscape"],
+  "passScore": 0,
+  "noIdle": true,
+  "fold": true,
+  "rounds": [],
+  "levels": [
+  [
+    {"prompt":{"say":"토끼가 달려요! 가고 싶은 줄을 눌러서 사탕을 먹어 줘!"},"hint":{"say":"사탕이 있는 줄을 눌러 봐."},"praise":{"say":"잘 달렸어! 사탕을 많이 모았구나!"},"mode":"candy","sec":60}
+  ],
+  [
+    {"prompt":{"say":"이번엔 돌멩이를 피하면서 사탕을 먹어 줘!"},"hint":{"say":"돌멩이가 없는 줄을 눌러 봐."},"praise":{"say":"잘 달렸어! 사탕을 많이 모았구나!"},"mode":"dodge","sec":60}
+  ]
+  ]
+}

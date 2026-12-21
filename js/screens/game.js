@@ -19,19 +19,52 @@ import * as memory from '../engine/memory.js';
 import * as candy from '../engine/candy.js';
 import * as fingers from '../engine/fingers.js';
 import * as find from '../engine/find.js';
+import * as friend from '../engine/friend.js';
+import * as run from '../engine/run.js';
+import * as order from '../engine/order.js';
+import { paint } from '../core/scenes.js';
+import { face } from '../core/store.js';
+import { pickLearned } from '../core/learn.js';
+import * as hangul from '../core/hangul.js';
 
-const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers, find };
+const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers, find, friend, run, order };
 const HINT_MS = 4000;
 const IDLE_MS = 10000, IDLE_TIMES = 2; // 입력이 없으면 다시 읽어 준다. 자리를 비운 태블릿이 계속 떠들지 않게 문제마다 두 번까지
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
+// 한글 따라 쓰기의 역 고르기. 지금 배우는 역에 기차가 서 있고, 아무 역이나 갈 수 있다
+function stations(root, meta) {
+  allowPortrait(false);
+  root.innerHTML = `<div class="scr game"><div class="hd"><button class="back" aria-label="처음으로">←</button><span class="sub">${meta.title}</span></div>
+    <div class="stage"><div class="stations">${hangul.STAGES.map(([pic, name], i) =>
+      `<button data-s="${i + 1}"${hangul.stage() === i + 1 ? ' class="now"' : ''}><b>${pic}</b>${name}</button>`).join('')}</div></div>
+    <div class="guide"><div class="char">${face()}</div><div class="bubble"><span class="msg">${hangul.PICK_SAY}</span><div class="btns"><button class="replay">🔊 다시 듣기</button></div></div></div></div>`;
+  const scr = root.firstElementChild;
+  scr.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.s) go('game', { ...meta, stage: +b.dataset.s });
+    else if (b.classList.contains('back')) go('home');
+    else say({ say: hangul.PICK_SAY });
+  };
+  say({ say: hangul.PICK_SAY });
+}
+
 export default async function game(root, meta) {
   const def = await fetch(`games/${meta.id}.json`).then(r => r.json()).catch(() => null);
   if (!def) return go('home'); // 오프라인인데 저장된 파일도 없을 때
   const engine = ENGINES[def.engine];
+  if (def.stages) {
+    if (!meta.stage) return stations(root, meta);
+    def.rounds = hangul.rounds(meta.stage);
+  }
   if (def.themes) def.rounds = def.themes[get(`game.${meta.id}.plays`, 0) % def.themes.length];
+  if (def.learnedFirst) def.rounds = pickLearned(def.rounds, def.learnedFirst);
+  let lv = 1;
+  if (def.levels) { lv = ability.level(meta.id.slice(5), def.levels.length); def.rounds = def.levels[lv - 1]; }
   if (engine.prepare) def.rounds = def.rounds.map(engine.prepare); // 판마다 달라지는 문제(한글 따라 쓰기)
+  if (def.engine === 'write' && !def.stages) def.rounds = def.rounds.map(r => ({ ...r, item: `n${r.text}`, assist: hangul.assistOf(`n${r.text}`) }));
   const g = createGame(def);
   const name = get('app.childName', '');
   allowPortrait(!!def.orientation?.includes('portrait'));
@@ -40,10 +73,11 @@ export default async function game(root, meta) {
   <div class="hd"><button class="back" aria-label="처음으로">←</button>
     <div class="prog">${def.rounds.map(() => '<i></i>').join('')}</div><span class="sub">${meta.title}</span></div>
   <div class="stage"><div class="play"></div><span class="tag" hidden>💡 힌트</span></div>
-  <div class="guide"><div class="char">🐰</div><div class="bubble"><span class="msg"></span>
+  <div class="guide"><div class="char">${face()}</div><div class="bubble"><span class="msg"></span>
     <div class="btns"><button class="replay">🔊 다시 듣기</button><button class="hint">💡 힌트</button></div></div></div>
   </div>`;
   const scr = root.firstElementChild;
+  paint(scr.querySelector('.stage'), meta.id.slice(5));
   const $ = s => scr.querySelector(s);
   let busy = false;
   let view;
@@ -51,7 +85,8 @@ export default async function game(root, meta) {
   let turn = 0;
   let idleTimer, idles = 0;
   const began = Date.now();
-  const note = (result, completed) => ability.record({ gameId: meta.id.slice(5), score: completed ? ability.score(meta.id.slice(5), def.rounds, result) : null, miss: result.wrong, ms: Date.now() - began, completed });
+  let helped = false; // 이 문제에서 힌트 버튼을 눌렀는지
+  const note = (result, completed) => ability.record({ ...(def.engine === 'write' && { level: def.rounds[0].assist, levelMax: 4 }), ...(def.levels && { level: lv, levelMax: def.levels.length }), gameId: meta.id.slice(5), score: completed ? ability.score(meta.id.slice(5), def.rounds, result) : null, miss: result.wrong, ms: Date.now() - began, completed, ...(def.rounds[0].react && { react: def.rounds[0].react }) });
 
   const tell = p => { $('.msg').textContent = p.say; return say(p); };
 
@@ -72,7 +107,7 @@ export default async function game(root, meta) {
   // 10초 동안 만지지 않으면 정답 후보를 비추고 지시문을 다시 읽는다
   function wake() {
     clearTimeout(idleTimer);
-    if (idles >= IDLE_TIMES || g.index === def.rounds.length) return;
+    if (def.noIdle || idles >= IDLE_TIMES || g.index === def.rounds.length) return;
     idleTimer = setTimeout(() => {
       if (!scr.isConnected || busy || document.hidden) return;
       idles++;
@@ -98,14 +133,15 @@ export default async function game(root, meta) {
   function show() {
     scr.querySelectorAll('.prog i').forEach((d, i) => d.classList.toggle('on', i < g.index));
     idles = 0;
+    scr.classList.toggle('fold', !!(def.fold || g.current.fold));
     view = engine.mount($('.play'), g.current, onAnswer);
-    ask(g.index === 0 && meta.title);
+    ask(g.current.intro ?? (g.index === 0 && meta.title));
   }
 
   async function onAnswer(ok) {
     if (busy) return;
     turn++;
-    const { praise, text } = g.current;
+    const cur = g.current, { praise, text } = cur;
     const res = g.answer(ok);
     if (res.type === 'wrong') {
       sfx.wrong();
@@ -118,6 +154,8 @@ export default async function game(root, meta) {
     busy = true;
     clearTimeout(idleTimer);
     if (def.engine === 'write') learnWritten(text);
+    if (def.engine === 'write') hangul.report(meta.stage ?? 0, cur, helped);
+    helped = false;
     clearHint();
     sfx.correct();
     // 칭찬을 끝까지 읽되, 완성된 그림을 볼 시간은 1.4초 이상 준다
@@ -167,6 +205,7 @@ export default async function game(root, meta) {
   $('.replay').onclick = () => { if (!busy) ask(); };
   $('.hint').onclick = () => {
     if (busy) return;
+    helped = true;
     showHint();
     tell(g.current.hint ?? g.current.prompt);
     wake();

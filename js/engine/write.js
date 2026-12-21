@@ -4,6 +4,8 @@ import { point, pickOne, split } from './util.js';
 import { strokes, NAME } from './jamo.js';
 import { sfx } from '../core/sound.js';
 import { get } from '../core/store.js';
+import { say } from '../core/voice.js';
+import { START_HERE } from '../core/hangul.js';
 
 const STEP = 8; // 300칸 기준 점 간격
 const NOTES = ['C', 'D', 'E', 'G', 'A'];
@@ -12,6 +14,7 @@ const eul = w => (split(w.at(-1))?.[2] ? '을' : '를');
 
 // 판을 시작할 때 이번에 쓸 글자를 고르고 안내 문장을 만든다
 export function prepare(round) {
+  if (round.lines) return { ...round, text: ' ' };
   const name = round.name ? [...get('app.childName', '')].filter(split).slice(0, 4).join('') : '';
   const text = name || pickOne(round.pick);
   return { ...round, text, ...(name
@@ -38,7 +41,11 @@ function sample(line) {
 
 export function mount(el, round, onAnswer) {
   const chars = [...round.text];
-  const lines = chars.flatMap((ch, c) => strokes(ch).map(s => ({ c, pts: sample(s) })));
+  const lines = round.lines
+    ? round.lines.map(s => ({ c: 0, pts: sample(s) }))
+    : chars.flatMap((ch, c) => strokes(ch).map(s => ({ c, pts: sample(s) })));
+  const assist = round.assist ?? 0; // 0 = 숫자 쓰기처럼 보조 수준이 없는 게임
+  let lost = 0; // 엉뚱한 곳에서 시작해 안내한 시각
   const flipped = []; // 거꾸로(좌우 반전) 쓰기 시작한 숫자 칸
   let si = 0, idx = 0, drawing = false, hinting = false, cell, ox, oy;
 
@@ -48,19 +55,26 @@ export function mount(el, round, onAnswer) {
   const str = (l, pts) => pts.map(p => px(l.c, p).map(v => v.toFixed(1)).join(',')).join(' ');
 
   function draw() {
-    const l = lines[si], w = cell * .075;
+    const l = lines[si], sw = cell * .075;
+    // 보조 수준: 1 전부, 2 점선, 3 흐린 점선과 시작점, 4 빈 칸. 힌트를 누르면 1로 보여 준다
+    const a = hinting && assist > 1 ? 1 : assist;
+    const dot = (p, cls, label = '') => `<g class="${cls}" transform="translate(${p})"><circle r="${sw * .7}"/>${label && `<text dy=".35em">${label}</text>`}</g>`;
     const arrow = () => {
-      const a = px(l.c, l.pts[idx]), b = px(l.c, l.pts[Math.min(idx + 5, l.pts.length - 1)]);
-      const t = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
-      return `<g class="go${hinting ? ' hl' : ''}" transform="translate(${a}) rotate(${t})"><circle r="${w * .95}"/><path d="M${-w * .35} ${-w * .45} L${w * .45} 0 L${-w * .35} ${w * .45}"/></g>`;
+      const p = px(l.c, l.pts[idx]), q = px(l.c, l.pts[Math.min(idx + 5, l.pts.length - 1)]);
+      const t = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
+      return `<g class="go${hinting || lost ? ' hl' : ''}" transform="translate(${p}) rotate(${t})"><circle r="${sw * .95}"/>${a < 3 ? `<path d="M${-sw * .35} ${-sw * .45} L${sw * .45} 0 L${-sw * .35} ${sw * .45}"/>` : ''}</g>`;
     };
+    const demo = () => `<g class="demo"><text dy="1em">👆</text><animateMotion dur="2.4s" repeatCount="indefinite" path="M${l.pts.map(p => px(l.c, p).join(' ')).join(' L')}"/></g>`;
     svg.innerHTML = chars.map((_, c) => {
       const [x, y] = px(c, [0, 0]);
       return `<rect class="cell${l && l.c === c ? ' on' : ''}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="24"/>`;
     }).join('')
-      + lines.map(q => `<polyline class="road" stroke-width="${w * 1.5}" points="${str(q, q.pts)}"/>`).join('')
-      + lines.slice(0, si).map(q => `<polyline class="ink" stroke-width="${w}" points="${str(q, q.pts)}"/>`).join('')
-      + (l ? (idx ? `<polyline class="ink" stroke-width="${w}" points="${str(l, l.pts.slice(0, idx + 1))}"/>` : '') + arrow() : '')
+      + (a < 4 || !l ? lines.map(q => `<polyline class="road d${a}" stroke-width="${a < 2 ? sw * 1.5 : sw}" points="${str(q, q.pts)}"/>`).join('') : '')
+      + lines.slice(0, si).map(q => `<polyline class="ink" stroke-width="${sw}" points="${str(q, q.pts)}"/>`).join('')
+      + (l && idx ? `<polyline class="ink" stroke-width="${sw}" points="${str(l, l.pts.slice(0, idx + 1))}"/>` : '')
+      + (l && a === 1 ? dot(px(l.c, l.pts.at(-1)), 'end') + lines.slice(si + 1).map((q, k) => dot(px(q.c, q.pts[0]), 'ord', si + k + 2)).join('') : '')
+      + (l && (a < 4 || lost) ? arrow() : '')
+      + (l && a === 1 && !idx ? demo() : '')
       // 숫자 게임: 다 쓰면 그 수만큼 그림이 하나씩 나타난다
       + (!l && round.pic ? Array.from({ length: +round.text }, (_, i) => `<text class="num" style="animation-delay:${i * .12}s" x="${920 + (i % 5) * 62}" y="${150 + Math.floor(i / 5) * 90}">${round.pic}</text>`).join('') : '');
   }
@@ -92,6 +106,8 @@ export function mount(el, round, onAnswer) {
     const size = Math.max(...l.pts.map(q => q[1])) - Math.min(...l.pts.map(q => q[1]));
     let tol = Math.max(28, Math.min(48, cell * .14));
     if (closed) tol = Math.min(tol, size * cell / 300 * .55);
+    if (assist === 4) tol *= 1.5; // 길이 안 보이므로 더 봐준다
+    // ponytail: 길을 차례로 따라가는 판정이라 문서의 '80% 통과'보다 끝까지 가야 하는 점이 다르다. 실기기에서 어려우면 바꾼다
     const near = q => { const [x, y] = px(l.c, q); return Math.hypot(p[0] - x, p[1] - y) < tol; };
     if (!near(l.pts[idx])) return false;
     while (idx < l.pts.length - 1 && near(l.pts[idx + 1])) idx++;
@@ -110,7 +126,10 @@ export function mount(el, round, onAnswer) {
     svg.setPointerCapture(e.pointerId);
     drawing = true;
     tryFlip(point(el, e));
-    if (!follow(e)) drawing = false;
+    if (follow(e)) { lost = 0; return; }
+    drawing = false;
+    // 다른 곳에서 시작하면 시작점을 비추며 부드럽게 알려 준다
+    if (assist && Date.now() - lost > 4000) { lost = Date.now(); draw(); say(START_HERE); }
   };
   svg.onpointermove = e => { if (drawing) follow(e); };
   svg.onpointerup = svg.onpointercancel = () => { drawing = false; };

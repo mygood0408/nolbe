@@ -23,3 +23,7 @@ export function renumber() {
   }
   set('app.renumbered', true);
 }
+
+// 안내 캐릭터 (부모 설정)
+export const FACES = { rabbit: '🐰', bear: '🐻', cat: '🐱' };
+export const face = () => FACES[get('app.character', 'rabbit')] ?? FACES.rabbit;
