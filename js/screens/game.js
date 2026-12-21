@@ -4,6 +4,8 @@ import { finishGame, md } from '../core/progress.js';
 import { say, LINES } from '../core/voice.js';
 import { sfx } from '../core/sound.js';
 import { get } from '../core/store.js';
+import * as ability from '../core/ability.js';
+import { learnWritten } from '../core/learn.js';
 import { go, allowPortrait } from '../main.js';
 import * as A from '../engine/a.js';
 import * as B from '../engine/b.js';
@@ -19,6 +21,7 @@ import * as fingers from '../engine/fingers.js';
 
 const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers };
 const HINT_MS = 4000;
+const IDLE_MS = 10000, IDLE_TIMES = 2; // 입력이 없으면 다시 읽어 준다. 자리를 비운 태블릿이 계속 떠들지 않게 문제마다 두 번까지
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -45,6 +48,9 @@ export default async function game(root, meta) {
   let view;
   let hintTimer;
   let turn = 0;
+  let idleTimer, idles = 0;
+  const began = Date.now();
+  const note = (result, completed) => ability.record({ gameId: meta.id.slice(5), score: completed ? ability.score(meta.id.slice(5), def.rounds, result) : null, miss: result.wrong, ms: Date.now() - began, completed });
 
   const tell = p => { $('.msg').textContent = p.say; return say(p); };
 
@@ -57,7 +63,29 @@ export default async function game(root, meta) {
       if (t !== turn || !scr.isConnected) return;
     }
     await tell(g.current.prompt);
-    if (t === turn && scr.isConnected) view.start?.();
+    if (t !== turn || !scr.isConnected) return;
+    view.start?.();
+    wake();
+  }
+
+  // 10초 동안 만지지 않으면 정답 후보를 비추고 지시문을 다시 읽는다
+  function wake() {
+    clearTimeout(idleTimer);
+    if (idles >= IDLE_TIMES || g.index === def.rounds.length) return;
+    idleTimer = setTimeout(() => {
+      if (!scr.isConnected || busy || document.hidden) return;
+      idles++;
+      showHint();
+      ask();
+    }, IDLE_MS);
+  }
+
+  function showHint() {
+    clearHint();
+    g.hinted();
+    view.hint(true);
+    $('.tag').hidden = false;
+    hintTimer = setTimeout(clearHint, HINT_MS);
   }
 
   function clearHint() {
@@ -68,6 +96,7 @@ export default async function game(root, meta) {
 
   function show() {
     scr.querySelectorAll('.prog i').forEach((d, i) => d.classList.toggle('on', i < g.index));
+    idles = 0;
     view = engine.mount($('.play'), g.current, onAnswer);
     ask(g.index === 0 && meta.title);
   }
@@ -75,10 +104,19 @@ export default async function game(root, meta) {
   async function onAnswer(ok) {
     if (busy) return;
     turn++;
-    const { praise } = g.current;
+    const { praise, text } = g.current;
     const res = g.answer(ok);
-    if (res.type === 'wrong') { sfx.wrong(); tell({ say: pick(LINES.retry) }); return; }
+    if (res.type === 'wrong') {
+      sfx.wrong();
+      // 같은 문제를 두 번 틀리면 힌트
+      if (res.misses >= 2) { showHint(); tell(g.current.hint ?? g.current.prompt); }
+      else tell({ say: pick(LINES.retry) });
+      wake();
+      return;
+    }
     busy = true;
+    clearTimeout(idleTimer);
+    if (def.engine === 'write') learnWritten(text);
     clearHint();
     sfx.correct();
     // 칭찬을 끝까지 읽되, 완성된 그림을 볼 시간은 1.4초 이상 준다
@@ -91,6 +129,7 @@ export default async function game(root, meta) {
 
   function done(result) {
     scr.querySelectorAll('.prog i').forEach(d => d.classList.add('on'));
+    note(result, true);
     const r = finishGame(meta.id, result, def.passScore);
     const ov = document.createElement('div');
     ov.className = 'ov';
@@ -112,18 +151,24 @@ export default async function game(root, meta) {
       else if (t === 'book') go('book', r.bookDone ? { book: r.book, stamps: r.stamps } : undefined);
       else if (t) go('home');
     };
+    ov.insertAdjacentHTML('afterbegin', Array.from({ length: 24 }, (_, i) =>
+      `<i class="pop" style="left:${(i * 41) % 100}%;animation-delay:${(i % 8) * .12}s">${['🎉', '✨', '🎊', '⭐'][i % 4]}</i>`).join(''));
     scr.append(ov);
   }
 
-  $('.back').onclick = () => { clearHint(); go('home'); };
+  $('.back').onclick = () => {
+    const done = g.index === def.rounds.length;
+    if (!done && (g.index || g.result.wrong)) note(g.result, false); // 하다가 나간 판
+    clearHint(); clearTimeout(idleTimer); go('home');
+  };
+  // 만지는 동안에는 기다린다
+  scr.onpointerdown = scr.onpointermove = scr.onpointerup = () => { if (!busy) wake(); };
   $('.replay').onclick = () => { if (!busy) ask(); };
   $('.hint').onclick = () => {
     if (busy) return;
-    clearHint();
-    view.hint(true);
-    $('.tag').hidden = false;
+    showHint();
     tell(g.current.hint ?? g.current.prompt);
-    hintTimer = setTimeout(clearHint, HINT_MS);
+    wake();
   };
 
   show();

@@ -20,7 +20,7 @@ export function mount(el, round, onAnswer) {
     if (cards[a.dataset.i] === cards[b.dataset.i]) {
       a.classList.add('done');
       b.classList.add('done');
-      if (--left === 0) onAnswer(true); else sfx.note('G');
+      if (--left === 0) { round.score = round.pics.length / (round.pics.length + miss); onAnswer(true); } else sfx.note('G');
       return;
     }
     lock = true;

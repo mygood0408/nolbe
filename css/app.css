@@ -127,3 +127,8 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .keys button { height: 80px; font-size: 36px; font-weight: 800; background: var(--bg); border-radius: 18px; border: 2px solid var(--ink); }
 .shake { animation: shake .4s; }
 @keyframes shake { 25% { transform: translateX(-14px); } 75% { transform: translateX(14px); } }
+
+/* 한 판 완료 폭죽 */
+.pop { position: absolute; top: -60px; font-style: normal; font-size: 44px; pointer-events: none; animation: pop 1.8s ease-in both; }
+@keyframes pop { to { transform: translateY(880px) rotate(360deg); opacity: .2; } }
+.ov { overflow: hidden; }

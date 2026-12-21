@@ -17,7 +17,7 @@ assert.equal(g.answer(true).type, 'next');
 assert.equal(g.answer(false).type, 'wrong');
 assert.equal(g.answer(true).type, 'next');
 const end = g.answer(true);
-assert.deepEqual(end, { type: 'done', result: { firstTry: 2, correct: 3, wrong: 1 } });
+assert.deepEqual(end, { type: 'done', result: { firstTry: 2, clean: 2, correct: 3, wrong: 1 } });
 
 // 2. passScore 미만이면 도장 없음, 이상이면 도장 1개 + 기록
 assert.equal(P.finishGame('game-08', end.result, 3).passed, false);
@@ -72,6 +72,27 @@ assert.equal(P.usage().plays, 0);
 // 8. 저장값이 깨져 있어도 기본값으로
 localStorage.setItem('nolbe.app.book', '{broken');
 assert.equal(get('app.book', 1), 1);
+
+// 10. 힌트를 본 문제는 clean에서만 빠진다 (도장 기준은 그대로)
+const h = createGame({ rounds: [{}, {}] });
+h.hinted();
+h.answer(true);
+assert.deepEqual(h.answer(true).result, { firstTry: 2, clean: 1, correct: 2, wrong: 0 });
+
+// 11. 능력치 기록: 게임별 점수, 최근 20판만
+const A = await import('../js/core/ability.js');
+assert.equal(A.score('11', [{}, {}], { clean: 1, wrong: 3 }), .5);
+assert.equal(A.score('31', [{ dots: [1, 2, 3] }], { clean: 0, wrong: 1 }), .75);
+assert.equal(A.score('21', [{ score: .5 }], { clean: 1, wrong: 0 }), .5);
+assert.equal(A.score('28', [{}], { clean: 1, wrong: 0 }), null);
+for (let i = 0; i < 25; i++) A.record({ gameId: '11', score: i, miss: 0, completed: true });
+assert.equal(get('game.game-11.recent').length, 20);
+assert.equal(get('game.game-11.recent')[0].score, 5);
+
+// 12. 따라 쓴 글자 모으기: 종류별로, 겹치지 않게, 숫자는 제외
+const L = await import('../js/core/learn.js');
+['ㄱ', 'ㄱ', '가', '나비', '3'].forEach(L.learnWritten);
+assert.deepEqual([L.learned('jamo'), L.learned('syllables'), L.learned('words')], [['ㄱ'], ['가'], ['나비']]);
 
 // 9. 도장 날짜 표시
 assert.equal(P.md('2026-12-08'), '12/8');
