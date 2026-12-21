@@ -18,8 +18,9 @@ import * as dice from '../engine/dice.js';
 import * as memory from '../engine/memory.js';
 import * as candy from '../engine/candy.js';
 import * as fingers from '../engine/fingers.js';
+import * as find from '../engine/find.js';
 
-const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers };
+const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers, find };
 const HINT_MS = 4000;
 const IDLE_MS = 10000, IDLE_TIMES = 2; // 입력이 없으면 다시 읽어 준다. 자리를 비운 태블릿이 계속 떠들지 않게 문제마다 두 번까지
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -35,7 +36,7 @@ export default async function game(root, meta) {
   const name = get('app.childName', '');
   allowPortrait(!!def.orientation?.includes('portrait'));
 
-  root.innerHTML = `<div class="scr game">
+  root.innerHTML = `<div class="scr game${def.fold ? ' fold' : ''}">
   <div class="hd"><button class="back" aria-label="처음으로">←</button>
     <div class="prog">${def.rounds.map(() => '<i></i>').join('')}</div><span class="sub">${meta.title}</span></div>
   <div class="stage"><div class="play"></div><span class="tag" hidden>💡 힌트</span></div>
@@ -109,8 +110,8 @@ export default async function game(root, meta) {
     if (res.type === 'wrong') {
       sfx.wrong();
       // 같은 문제를 두 번 틀리면 힌트
-      if (res.misses >= 2) { showHint(); tell(g.current.hint ?? g.current.prompt); }
-      else tell({ say: pick(LINES.retry) });
+      if (res.misses >= (def.hintAfter ?? 2)) { showHint(); tell(g.current.hint ?? g.current.prompt); }
+      else tell(g.current.wrong ?? { say: pick(LINES.retry) });
       wake();
       return;
     }

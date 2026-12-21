@@ -33,6 +33,27 @@ function train(round) {
   };
 }
 
+// 그림-글자 짝: round.words = [[낱말, 그림]...]. 글자 카드를 그림에 놓는다
+function pair(round) {
+  return {
+    pieces: round.words.map(([w]) => ({ key: w, label: w, html: `<span class="word">${w}</span>` })),
+    targets: round.words.map(([w, pic], i) => ({ pic, label: `${w} 그림`, need: { [w]: 1 }, at: [300, 24 + i * 186, 290, 170] })),
+  };
+}
+
+// 옷 입히기: round.wear = 입어야 하는 것, round.sky = 창밖 날씨. 옷마다 몸에 붙는 자리와 크기
+const CLOTHES = { umbrella: ['☂️', '우산', .98, .36, .9], boots: ['🥾', '장화', .5, .93, .7], glasses: ['🕶️', '선글라스', .5, .13, .45],
+  scarf: ['🧣', '목도리', .5, .27, .55], tshirt: ['👕', '반팔 옷', .5, .46, .8], coat: ['🧥', '두꺼운 옷', .5, .46, .9] };
+function dress(round) {
+  return {
+    pieces: Object.entries(CLOTHES).map(([key, [pic, label]]) => ({ key, pic, label })),
+    targets: [{ label: '아이', pic: '🧍', need: Object.fromEntries(round.wear.map(k => [k, 1])), at: [460, 20, 260, 540] }],
+  };
+}
+
+// 소리로 읽는 것: 낱말
+export const lines = r => r.words?.map(([w]) => w) ?? [];
+
 // 자모 칸: 모음이 오른쪽에 붙는 글자와 아래에 붙는 글자
 const SYL = {
   right: [[884, 72, 130, 220], [1034, 72, 130, 220]],
@@ -43,11 +64,12 @@ const look = p => p.html ?? (p.color ? `<span class="paint" style="--c:${p.color
 
 export function mount(el, round, onAnswer) {
   const layout = round.layout;
-  const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : round;
+  const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : layout === 'pair' ? pair(round) : layout === 'dress' ? dress(round) : round;
   const pieces = shuffle(src.pieces);
   const targets = layout === 'sort' ? shuffle(src.targets) : src.targets;
   const at = (t, i) => t.at ?? (layout === 'syl' ? SYL[round.vowel][i] : null);
   const extra = {
+    dress: () => `<div class="sky" aria-label="창밖 날씨"><span>${round.sky}</span></div>`,
     train: () => `<div class="cars" aria-label="패턴 기차">${src.cars}</div>`,
     basket: () => round.order
       ? `<div class="order" aria-label="주문">${round.order.map(o => `<span>${o}</span>`).join('')}</div>` : '',
@@ -87,6 +109,7 @@ export function mount(el, round, onAnswer) {
   function spot(i) {
     const b = box(el, tgs[i]), n = total(targets[i]), k = landed[i];
     if (layout === 'sort') return [b.x + b.w * .74, b.cy];
+    if (layout === 'pair') return [b.cx, b.y + b.h * .76];
     if (n === 1 || layout === 'mix') return [b.cx, b.cy];
     return [b.x + b.w * (k % 3 + 1) / 4, b.y + b.h * .3 + Math.floor(k / 3) * 80];
   }
@@ -99,6 +122,7 @@ export function mount(el, round, onAnswer) {
     p.classList.add('drag');
     p.style.transform = '';
     const home = box(el, p), [sx, sy] = point(el, e), piece = pieces[p.dataset.i];
+    if (layout === 'pair') say(piece.label); // 글자를 아직 못 읽으니 읽어 주는 것이 힌트
     let c;
     const move = ([x, y]) => {
       c = [now.cx + x - sx, now.cy + y - sy];
@@ -116,8 +140,10 @@ export function mount(el, round, onAnswer) {
         if (i !== null) { shake(tgs[i]); onAnswer(false); }
         return;
       }
-      const [tx, ty] = spot(i);
-      p.style.transform = `translate(${tx - home.cx}px, ${ty - home.cy}px)${layout === 'sort' || total(targets[i]) > 1 ? ' scale(.62)' : ''}`;
+      const worn = layout === 'dress' && CLOTHES[piece.key], tb = box(el, tgs[i]);
+      const [tx, ty] = worn ? [tb.x + tb.w * worn[2], tb.y + tb.h * worn[3]] : spot(i);
+      const scale = worn ? worn[4] : layout === 'pair' ? .55 : layout === 'sort' || total(targets[i]) > 1 ? .62 : 0;
+      p.style.transform = `translate(${tx - home.cx}px, ${ty - home.cy}px)${scale ? ` scale(${scale})` : ''}`;
       p.classList.add('done');
       got[i][piece.key] = (got[i][piece.key] ?? 0) + 1;
       landed[i]++;
@@ -126,6 +152,7 @@ export function mount(el, round, onAnswer) {
       if (targets.every((t, j) => !total(t) || isFull(j))) { el.firstElementChild.classList.add('end'); onAnswer(true); return; }
       sfx.note('E');
       if (round.count) say(LINES.count[landed[i] - 1]);
+      if (layout === 'pair') say(piece.label);
     };
   };
 

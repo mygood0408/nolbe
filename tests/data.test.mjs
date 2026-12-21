@@ -8,8 +8,8 @@ import { lines } from '../tools/lines.mjs';
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
 const CATS = ['수', '글', '관찰·집중', '논리·순서', '마음·표현'];
-assert.equal(index.length, 24);
-assert.equal(new Set(index.map(g => g.id)).size, 24);
+assert.equal(index.length, 28);
+assert.equal(new Set(index.map(g => g.id)).size, 28);
 
 const check = {
   A(r) {
@@ -19,6 +19,8 @@ const check = {
     if (r.jamo) r.items.forEach(i => assert.equal(split(i.word[0])[0] === r.jamo, !!i.answer, i.word));
   },
   B(r) {
+    if (r.layout === 'pair') return assert.equal(new Set(r.words.map(w => w[0])).size, 3);
+    if (r.layout === 'dress') return assert.ok(r.sky && r.wear.length && r.wrong.say);
     if (r.layout === 'train') return r.hidden.forEach(i => assert.ok(i < r.seq.length && r.choices.includes(r.seq[i])));
     if (r.layout === 'puzzle') return assert.ok(r.cols * r.rows >= 4 && r.pic);
     const need = {};
@@ -31,6 +33,10 @@ const check = {
       assert.equal(r.vowel, 'ㅗㅛㅜㅠㅡ'.includes(v) ? 'below' : 'right');
       assert.ok(r.word.includes(r.goal));
     }
+  },
+  find(r) {
+    if (r.diffs) return r.diffs.forEach(d => assert.ok(r.scene[d.i] && d.to !== r.scene[d.i][0]));
+    r.find.forEach(p => assert.equal(r.hide.filter(h => h[0] === p).length, 1, p));
   },
   C: r => assert.equal(new Set(r.items.map(i => i.size)).size, r.items.length),
   D: r => assert.ok(r.dots.length >= 5 && r.box.length >= 3),

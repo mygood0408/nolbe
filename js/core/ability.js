@@ -5,7 +5,7 @@ import { get, set } from './store.js';
 const KEEP = 20;
 const NO_SCORE = ['02', '05', '16', '28']; // 마음·표현은 참여(completed)만, 16은 탐색 카드
 // 문제 하나에 맞혀야 할 것이 여러 개인 게임: 맞힌 것 ÷ (맞힌 것 + 틀린 동작)
-const ITEMS = { '12': r => r.items.length, '17': () => 1, '20_29': r => r.items.length, '31': r => r.dots.length, '32': r => r.left.length };
+const ITEMS = { '12': r => r.items.length, '17': () => 1, '20_29': r => r.items.length, '22': r => r.diffs.length, '23': r => r.find.length, '31': r => r.dots.length, '32': r => r.left.length };
 
 // result = createGame의 결과, rounds = 이번 판의 문제들
 export function score(id, rounds, result) {

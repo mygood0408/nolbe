@@ -3,14 +3,16 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { lines as candy } from '../js/engine/candy.js';
 import { lines as fingers } from '../js/engine/fingers.js';
+import { lines as find } from '../js/engine/find.js';
+import { lines as b } from '../js/engine/b.js';
 import { LINES } from '../js/core/voice.js';
 import { phrases, NAME_ASK, NAME_DONE } from '../js/engine/write.js';
 
 const json = f => JSON.parse(readFileSync(new URL(`../games/${f}.json`, import.meta.url), 'utf8'));
 const index = json('index');
 const rounds = index.flatMap(g => { const d = json(g.id); return d.themes?.flat() ?? d.rounds; });
-const ps = rounds.flatMap(r => (r.pick ? r.pick.map(phrases) : [r])).flatMap(r => [r.prompt, r.hint, r.praise]).filter(Boolean);
-const made = { candy, fingers }; // 엔진이 만들어 읽는 문장
+const ps = rounds.flatMap(r => (r.pick ? r.pick.map(phrases) : [r])).flatMap(r => [r.prompt, r.hint, r.praise, r.wrong]).filter(Boolean);
+const made = { candy, fingers, find, B: b }; // 엔진이 만들어 읽는 문장
 const spoken = index.filter(g => made[g.engine]).flatMap(g => json(g.id).rounds.flatMap(made[g.engine]));
 export const lines = [...new Set([...spoken, ...ps.map(p => p.voice ?? p.say), NAME_ASK, NAME_DONE, ...index.map(g => g.title), ...Object.values(LINES).flat()])];
 

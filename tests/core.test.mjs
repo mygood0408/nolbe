@@ -94,6 +94,20 @@ const L = await import('../js/core/learn.js');
 ['ㄱ', 'ㄱ', '가', '나비', '3'].forEach(L.learnWritten);
 assert.deepEqual([L.learned('jamo'), L.learned('syllables'), L.learned('words')], [['ㄱ'], ['가'], ['나비']]);
 
+// 13. 번호 옮김: 옛 기록이 새 번호로 한 번만 간다
+const { renumber } = await import('../js/core/store.js');
+const keys = () => [...mem.keys()];
+globalThis.localStorage.removeItem = k => mem.delete(k);
+const real = Object.keys;
+Object.keys = o => (o === globalThis.localStorage ? keys() : real(o));
+set('game.game-18.plays', 3);
+renumber();
+assert.deepEqual([get('game.game-40.plays'), get('game.game-18.plays', 0)], [3, 0]);
+set('game.game-18.plays', 1); // 새 18번 게임의 기록은 건드리지 않는다
+renumber();
+assert.equal(get('game.game-18.plays'), 1);
+Object.keys = real;
+
 // 9. 도장 날짜 표시
 assert.equal(P.md('2026-12-08'), '12/8');
 assert.equal(P.md('2026-01-18', true), '1월 18일');

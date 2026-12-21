@@ -7,6 +7,9 @@ import game from './screens/game.js';
 import { book, coupons } from './screens/book.js';
 import settings from './screens/settings.js';
 import lock from './screens/lock.js';
+import { renumber } from './core/store.js';
+
+renumber();
 
 const SCREENS = { home, game, book, coupons, settings, lock };
 const GUARDED = ['home', 'game', 'book', 'coupons']; // 제한에 걸리면 못 들어가는 화면

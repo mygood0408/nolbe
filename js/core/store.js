@@ -11,3 +11,15 @@ export const set = (key, value) => localStorage.setItem(P + key, JSON.stringify(
 
 // 기기 시간 기준 YYYY-MM-DD
 export const today = (d = new Date()) => d.toLocaleDateString('sv-SE');
+
+// 2026-12-21 번호 옮김(18·22·23·27 → 40~43): 옛 기록을 새 번호로 한 번만 옮긴다. 옛 번호는 새 게임이 쓴다.
+export function renumber() {
+  if (get('app.renumbered', false)) return;
+  for (const [a, b] of [[18, 40], [22, 41], [23, 42], [27, 43]]) {
+    for (const k of Object.keys(localStorage).filter(k => k.startsWith(`${P}game.game-${a}.`))) {
+      localStorage.setItem(k.replace(`game-${a}.`, `game-${b}.`), localStorage.getItem(k));
+      localStorage.removeItem(k);
+    }
+  }
+  set('app.renumbered', true);
+}
