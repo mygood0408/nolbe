@@ -159,3 +159,4 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .parent .detail .seg button { min-width: 48px; padding: 6px 14px; font-size: 22px; }
 .parent .detail .inp { min-width: 0; width: 200px; }
 .parent .detail p { margin: 10px 4px; }
+.tile .lv { position: absolute; top: 8px; left: 10px; background: #1A6FC0; color: #fff; font-size: 20px; font-weight: 800; padding: 2px 12px; border-radius: 999px; }

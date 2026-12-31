@@ -3,7 +3,7 @@
 import { get, set } from './store.js';
 
 const KEEP = 20;
-const NO_SCORE = ['02', '05', '28']; // 마음·표현은 참여(completed)만
+const NO_SCORE = ['02', '05', '28']; // 오감·표현은 참여(completed)만
 // 문제 하나에 맞혀야 할 것이 여러 개인 게임: 맞힌 것 ÷ (맞힌 것 + 틀린 동작)
 const ITEMS = { '12': r => r.items.length, '17': () => 1, '20_29': r => r.items.length, '22': r => r.diffs.length, '23': r => r.find.length, '31': r => r.dots.length, '32': r => r.left.length };
 
@@ -45,9 +45,9 @@ export function record(entry) {
   set(key, [...get(key, []), { ts: Date.now(), level: 1, levelMin: 1, levelMax: 1, ...entry }].slice(-KEEP));
 }
 
-export const AXES = ['수', '글', '관찰·집중', '논리·순서', '마음·표현'];
+export const AXES = ['수', '글', '관찰·집중', '논리·순서', '오감·표현'];
 const MIN = 5, GOAL = 10, DAYS = 14; // 초기값(CLAUDE.md §13-12)
-const PLAY = '마음·표현';
+const PLAY = '오감·표현';
 
 // 5각형 값 (CLAUDE.md §8-4). index = games/index.json. value가 null이면 데이터가 적어 점수를 보여 주지 않는다.
 export function summary(index, now = Date.now()) {

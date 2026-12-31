@@ -50,7 +50,21 @@
 .paint { display: block; width: 100px; height: 86px; background: var(--c); border: 4px solid var(--ink); border-radius: 46% 54% 60% 40% / 52% 44% 56% 48%; }
 .goal { position: absolute; right: 40px; top: 40px; width: 300px; height: 170px; border-radius: var(--r); border: 4px solid var(--ink); background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 90px; line-height: 1; }
 .goal b { font-size: 40px; }
-.mix .tg { --c: #FFFFFF; position: absolute; right: 40px; top: 250px; width: 300px; height: 230px; border: 8px solid var(--ink); border-radius: 30px 30px 130px 130px; background: var(--c); transition: background .5s; }
+/* 물감 섞기: 왼쪽 팔레트, 오른쪽 이젤 위 캔버스. 팔레트의 물감을 캔버스로 끌어 놓는다 */
+.mix .goal { left: 520px; right: auto; top: 40px; width: 150px; height: 190px; flex-direction: column; gap: 8px; }
+.mix .goal .paint { width: 96px; height: 82px; }
+.mix .goal b { font-size: 30px; }
+.mix .pcs { left: 30px; top: 40px; width: 470px; height: 440px; box-sizing: border-box; padding: 64px 78px 90px 70px; gap: 6px; align-content: center; background: #EBCB98; border: 6px solid #8A5A2B; border-radius: 52% 48% 46% 54% / 56% 50% 50% 44%; box-shadow: inset 0 -8px 0 #0001; }
+.mix .pc { min-width: 0; width: 110px; height: 104px; }
+.mix .pc .paint { width: 84px; height: 72px; }
+.mix .pc b { font-size: 22px; margin-top: 2px; }
+.mix .pcs::after { content: ""; position: absolute; right: 12%; bottom: 13%; width: 58px; height: 58px; border-radius: 50%; background: #FFF3E0; border: 6px solid #8A5A2B; box-shadow: inset 0 4px 0 #0002; pointer-events: none; }
+.mix .tgs { position: absolute; right: 30px; top: 24px; width: 560px; height: 640px; }
+.mix .tg { --c: #FFFFFF; position: absolute; left: 60px; top: 10px; width: 440px; height: 350px; border: 12px solid #8A5A2B; border-radius: 10px; background: var(--c); transition: background .5s; box-shadow: 0 8px 0 #0002; }
+.mix .tg::after { content: ""; position: absolute; left: -26px; right: -26px; bottom: -40px; height: 20px; background: #8A5A2B; border-radius: 10px; }
+.mix .tgs::before, .mix .tgs::after { content: ""; position: absolute; top: 340px; width: 22px; height: 290px; background: #8A5A2B; border-radius: 10px; transform-origin: top center; }
+.mix .tgs::before { left: 120px; transform: rotate(10deg); }
+.mix .tgs::after { right: 120px; transform: rotate(-10deg); }
 .mix .pc.done { opacity: 0; }
 /* 어디 있을까: 책상 위·아래·옆 */
 /* 글자 만들기 */
@@ -227,7 +241,10 @@
 .dress .tg.near { box-shadow: none; filter: drop-shadow(0 0 12px var(--focus)); }
 .dress .pcs { left: 850px; top: 24px; width: 360px; height: 620px; }
 .dress .pc { width: 165px; height: 190px; min-width: 0; background: #E9E1FF; border: 4px solid var(--ink); border-radius: var(--r); font-size: 110px; box-sizing: border-box; }
-.dress .pc.done { background: none; border-color: transparent; }
+.dress .pc.done { visibility: hidden; }
+.dress .kid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dress .wear { opacity: 0; transition: opacity .35s; }
+.dress .wear.on { opacity: 1; }
 .dress.end { animation: hop .6s ease-in-out 2; }
 @keyframes hop { 50% { transform: translateY(-30px); } }
 /* 22·23 장면에서 찾기 */
@@ -397,6 +414,10 @@
 .er .lane { position: absolute; left: 0; right: 0; height: 33.33%; border-top: 5px solid #D8C3A5; box-sizing: border-box; }
 .er .lane:nth-child(2) { top: 33.33%; } .er .lane:nth-child(3) { top: 66.66%; }
 .er .me, .er .obj { position: absolute; font-style: normal; font-size: 100px; line-height: 1; translate: -50% -50%; left: calc(var(--p) * 100%); top: calc((var(--l) + .5) * 33.33%); pointer-events: none; }
+.er .me span { display: inline-block; }
+.er.on .me span { animation: hop .28s ease-in-out infinite alternate; }
+@keyframes hop { from { transform: translateY(6px) rotate(-5deg) scale(1.06, .92); } to { transform: translateY(-20px) rotate(7deg) scale(.96, 1.06); } }
+.er .go { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 5; padding: 22px 56px; font-size: 56px; font-weight: 800; border-radius: 999px; border: 5px solid var(--ink); background: #FFD54F; color: var(--ink); box-shadow: var(--sh); }
 .er .me { font-size: 130px; transition: top .18s, left .18s; scale: -1 1; z-index: 2; }
 .er .obj.hl { filter: drop-shadow(0 0 18px var(--focus)); }
 .er .got { position: absolute; right: 20px; top: 14px; font-size: 48px; background: var(--panel); border-radius: 999px; padding: 4px 22px; z-index: 3; pointer-events: none; }
@@ -408,20 +429,36 @@
 .eq39 { position: absolute; inset: 0; }
 .eq39 .who { position: absolute; left: 40px; top: 20px; font-size: 130px; line-height: 1; }
 .eq39 .slip { position: absolute; left: 210px; top: 26px; width: 560px; height: 120px; box-sizing: border-box; border: 5px solid var(--ink); border-radius: var(--r); background: #FFF0C9; display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 10px; overflow: hidden; }
-.eq39 .slip span { flex: 0 1 78px; min-width: 0; font-size: 60px; text-align: center; line-height: 1; }
+.eq39 .slip > span { flex: 0 1 78px; min-width: 0; font-size: 60px; text-align: center; line-height: 1; }
 .eq39 .slip small { display: block; font-size: 22px; font-weight: 800; }
 .eq39 .slip.hide span { visibility: hidden; }
-.eq39 .dish { position: absolute; left: 250px; top: 170px; width: 380px; height: 390px; box-sizing: border-box; border: 5px dashed var(--ink); border-radius: var(--r); background: #FFFFFFCC; display: flex; flex-direction: column-reverse; align-items: center; padding: 10px; }
+.eq39 .dish { position: absolute; left: 230px; top: 160px; width: 400px; height: 490px; box-sizing: border-box; border: 5px dashed var(--ink); border-radius: var(--r); background: #FFFFFFCC; overflow: hidden; }
 .eq39 .f { font-size: 72px; line-height: 1; }
-.eq39.burger .dish .f { width: 260px; text-align: center; font-size: 56px; line-height: 1.1; border-radius: 30px; background: #FFE0B2; margin-top: 2px; }
-.eq39.pizza .dish { border-radius: 50%; flex-direction: row; flex-wrap: wrap; align-content: center; justify-content: center; border-style: solid; background: #FFE7C2; }
-.eq39.pizza .dish .dough { display: none; }
-.eq39.pizza .dish:has(.sauce) { background: #EF9A9A; }
-.eq39.pizza .dish:has(.cheese) { background: #FFE082; }
+.eq39 .dish .f { position: absolute; left: 50%; translate: -50% 0; }
+.eq39 .fd { display: block; width: 100%; height: auto; overflow: visible; }
+.eq39 .em { display: flex; align-items: center; justify-content: center; height: 84px; font-size: 64px; line-height: 1; }
+.eq39.pizza .dish { top: 190px; height: 400px; border-radius: 50%; border-style: solid; background: #F6E4CB; }
+.eq39.pizza .dish .f { inset: 0; left: 0; translate: none; margin: auto; width: 340px; height: 340px; top: 25px; bottom: auto; }
 .eq39 .side { position: absolute; left: 650px; top: 380px; width: 150px; height: 180px; box-sizing: border-box; border: 5px dashed var(--ink); border-radius: var(--r); background: #FFFFFFCC; text-align: center; font-size: 30px; font-weight: 800; }
-.eq39 .side .f { display: block; }
+.eq39 .side .f { display: block; position: static; translate: none; }
+.eq39 .side .em { font-size: 80px; }
 .eq39 .shelf { position: absolute; right: 40px; top: 30px; display: grid; grid-template-columns: repeat(2, 170px); gap: 16px; }
-.eq39 .shelf button { height: 164px; border: 4px solid var(--ink); border-radius: var(--r); background: #D6EBFF; font-size: 80px; line-height: 1.05; position: relative; touch-action: none; z-index: 2; }
-.eq39 .shelf b { display: block; font-size: 24px; }
+.eq39 .shelf button { height: 164px; border: 4px solid var(--ink); border-radius: var(--r); background: #D6EBFF; font-size: 80px; line-height: 1.05; position: relative; touch-action: none; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; }
+.eq39 .shelf button .fd { width: 84px; height: 84px; }
+.eq39 .shelf.many { gap: 10px 16px; }
+.eq39 .shelf.many button { height: 138px; }
+.eq39 .shelf.many button .fd { width: 66px; height: 66px; }
+.eq39 .shelf.many .em { height: 66px; font-size: 52px; }
+.eq39 .slip > span { display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.eq39 .slip .fd { width: 54px; height: 54px; }
+.eq39 .slip .em { height: 54px; font-size: 48px; }
+.eq39 .slip small { font-size: 18px; line-height: 1; }
+.eq39 .shelf b { display: block; font-size: 24px; line-height: 1.1; margin-top: 2px; }
+.eq39 .shelf button > * { flex: none; }
 .eq39 .shelf button.hl { border-color: var(--focus); border-width: 12px; }
 .eq39.end .dish { animation: grow .7s ease-in-out; }
+/* 제자리 정리: 그림으로 그린 자리·물건 */
+.rm { width: 100%; height: 100%; display: block; overflow: visible; }
+.sort .tg .rm { width: 118px; height: 108px; flex: none; }
+.sort .pc .rm { width: 96px; height: 96px; }
+

@@ -6,6 +6,7 @@
   "orientation": ["portrait","landscape"],
   "passScore": 0,
   "noIdle": true,
+ "silentStart": true,
   "fold": true,
   "rounds": [],
   "levels": [

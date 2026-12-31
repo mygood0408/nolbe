@@ -4,6 +4,8 @@
 // round.layout: sort(오른쪽에 자리 세로줄) basket(큰 바구니 하나) mix(물감 섞는 그릇) syl(자모 칸) puzzle(조각판)
 import { shuffle, point, box, gap, shake } from './util.js';
 import { sfx } from '../core/sound.js';
+import { KID } from './kid.js';
+import { PLACE, THING } from './room.js';
 import { say, LINES } from '../core/voice.js';
 
 const SNAP = 60;
@@ -58,7 +60,7 @@ const CLOTHES = { umbrella: ['☂️', '우산', .98, .36, .9], boots: ['🥾', 
 function dress(round) {
   return {
     pieces: Object.entries(CLOTHES).map(([key, [pic, label]]) => ({ key, pic, label })),
-    targets: [{ label: '아이', pic: '🧍', need: Object.fromEntries(round.wear.map(k => [k, 1])), at: [460, 20, 260, 540] }],
+    targets: [{ label: '아이', art: KID, need: Object.fromEntries(round.wear.map(k => [k, 1])), at: [410, 20, 330, 540] }],
   };
 }
 
@@ -115,8 +117,9 @@ const look = p => p.html ?? (p.color ? `<span class="paint" style="--c:${p.color
 export function mount(el, round, onAnswer) {
   const layout = round.layout;
   const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : layout === 'dress' ? dress(round) : layout === 'receipt' ? receipt(round) : layout === 'house' ? house(round) : round;
-  const pieces = shuffle(src.pieces);
-  const targets = layout === 'sort' ? shuffle(src.targets) : src.targets;
+  const room = layout === 'sort'; // 제자리 정리: 그림으로 그린 자리·물건은 이모지 대신 쓴다
+  const pieces = shuffle(room ? src.pieces.map(p => THING[p.label] ? { ...p, html: THING[p.label] } : p) : src.pieces);
+  const targets = room ? shuffle(src.targets.map(t => PLACE[t.word] ? { ...t, pic: undefined, art: PLACE[t.word] } : t)) : src.targets;
   const at = t => t.at ?? null;
   const extra = {
     dress: () => `<div class="sky" aria-label="창밖 날씨"><span>${round.sky}</span></div>`,
@@ -134,7 +137,7 @@ export function mount(el, round, onAnswer) {
     <div class="tgs">${targets.map((t, i) => {
       const a = at(t);
       return `<div class="tg" data-i="${i}" aria-label="${t.label ?? ''}"${a ? ` style="position:absolute;left:${a[0]}px;top:${a[1]}px;width:${a[2]}px;height:${a[3]}px"` : ''}>${
-        t.ch ? `<span class="sylg" style="font-size:${a[2] * .76}px">${t.slots.map((s, n) => `<i class="part" data-n="${n}" style="clip-path:inset(${s.at.map(v => v + '%').join(' ')})">${t.ch}</i>`).join('')}</span>` : ''}${t.pic ? `<span class="pic">${t.pic}</span>` : ''}${t.word ? `<b>${t.word}</b>` : ''}${round.count ? '<b class="cnt"></b>' : ''}</div>`;
+        t.ch ? `<span class="sylg" style="font-size:${a[2] * .76}px">${t.slots.map((s, n) => `<i class="part" data-n="${n}" style="clip-path:inset(${s.at.map(v => v + '%').join(' ')})">${t.ch}</i>`).join('')}</span>` : ''}${t.art ?? ''}${t.pic ? `<span class="pic">${t.pic}</span>` : ''}${t.word ? `<b>${t.word}</b>` : ''}${round.count ? '<b class="cnt"></b>' : ''}</div>`;
     }).join('')}</div>
     <div class="pcs"${src.pool ? ` style="left:${src.pool[0]}px;top:${src.pool[1]}px;width:${src.pool[2]}px;height:${src.pool[3]}px"` : ''}>${pieces.map((p, i) => `<div class="pc" data-i="${i}" aria-label="${p.label ?? ''}">${look(p)}</div>`).join('')}</div></div>`;
 
@@ -145,7 +148,7 @@ export function mount(el, round, onAnswer) {
   });
   const total = t => Object.values(t.need ?? {}).reduce((a, b) => a + b, 0);
   const got = targets.map(() => ({}));
-  const landed = targets.map(() => 0);
+  const landed = targets.map(() => 0), mixed = [];
   const wants = (i, key) => (targets[i].need?.[key] ?? 0) > (got[i][key] ?? 0);
   const isFull = i => total(targets[i]) > 0 && landed[i] === total(targets[i]);
   const showCount = () => round.count && (el.querySelector('.cnt').textContent = `${landed[0]} / ${total(targets[0])}`);
@@ -195,18 +198,23 @@ export function mount(el, round, onAnswer) {
         return;
       }
       const worn = layout === 'dress' && CLOTHES[piece.key], tb = box(el, tgs[i]);
+      if (layout === 'dress') tgs[i].querySelector(`.wear[data-k="${piece.key}"]`).classList.add('on'); // 아이가 그 옷을 입은(쓴·든) 모습이 나타난다
       if (layout === 'syl') { // 조각은 사라지고, 완성된 글자 속 그 조각 구역이 나타난다
         const n = targets[i].slots.map((s, m) => [s, m]).filter(([s]) => s.key === piece.key)[got[i][piece.key] ?? 0][1];
         tgs[i].querySelector(`.part[data-n="${n}"]`).classList.add('on');
       }
       const [tx, ty, fit] = worn ? [tb.x + tb.w * worn[2], tb.y + tb.h * worn[3]] : spot(i, piece.key);
       const scale = fit ? fit : worn ? worn[4] : layout === 'sort' || total(targets[i]) > 1 ? .62 : 0;
-      p.style.transform = layout === 'syl' ? '' : `translate(${tx - home.cx}px, ${ty - home.cy}px)${scale ? ` scale(${[].concat(scale)})` : ''}`;
+      p.style.transform = layout === 'syl' || layout === 'dress' ? '' : `translate(${tx - home.cx}px, ${ty - home.cy}px)${scale ? ` scale(${[].concat(scale)})` : ''}`;
       p.classList.add('done');
       got[i][piece.key] = (got[i][piece.key] ?? 0) + 1;
       landed[i]++;
       showCount();
-      if (layout === 'mix') tgs[i].style.setProperty('--c', isFull(i) ? round.goal.color : piece.color);
+      if (layout === 'mix') { // 놓을 때마다 지금까지 놓은 물감이 섞인 색이 되고, 다 놓으면 만들려던 색
+        (mixed[i] ??= []).push(piece.color);
+        const rgb = mixed[i].map(c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16))), avg = [0, 1, 2].map(k => Math.round(rgb.reduce((a, c) => a + c[k], 0) / rgb.length));
+        tgs[i].style.setProperty('--c', isFull(i) ? round.goal.color : `rgb(${avg})`);
+      }
       if (targets.every((t, j) => !total(t) || isFull(j))) { el.firstElementChild.classList.add('end'); onAnswer(true); return; }
       sfx.note('E');
       if (round.count) say(LINES.count[landed[i] - 1]);

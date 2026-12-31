@@ -152,12 +152,12 @@ A.win('13', 1, 3, '2026-12-09'); // 이미 지난 단계의 성공은 세지 않
 assert.equal(A.progress('13').n, 0);
 console.log('core: level passed');
 
-// 5각형 집계: 5판 미만은 점수 없음, 난이도 가중, 마음·표현은 참여
+// 5각형 집계: 5판 미만은 점수 없음, 난이도 가중, 오감·표현은 참여
 {
   const { summary } = await import('../js/core/ability.js');
   const { set } = await import('../js/core/store.js');
   const rec = (level, score, ts = Date.now()) => ({ completed: true, level, levelMin: 1, levelMax: 3, score, ts });
-  const index = [{ id: 'game-a', category: '수' }, { id: 'game-b', category: '글' }, { id: 'game-c', category: '마음·표현' }];
+  const index = [{ id: 'game-a', category: '수' }, { id: 'game-b', category: '글' }, { id: 'game-c', category: '오감·표현' }];
   set('game.game-a.recent', Array.from({ length: 5 }, () => rec(1, 1)));
   set('game.game-b.recent', [rec(1, 1)]);
   set('game.game-c.recent', [rec(1, null), rec(1, null, 0)]);

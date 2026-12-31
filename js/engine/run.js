@@ -1,7 +1,6 @@
 // 38번 달려라 토끼 (B · 가고 싶은 줄을 터치). round = { mode: 'candy' | 'dodge', sec, goal? }
 // 가로 화면은 가로줄(사탕이 오른쪽에서), 세로 화면은 세로줄(위에서). 실패는 없다: 놓치거나 부딪혀도 그대로 달린다.
 import { sfx } from '../core/sound.js';
-import { say, LINES } from '../core/voice.js';
 import { get } from '../core/store.js';
 
 const CROSS = { slow: 5, normal: 4, fast: 3.2 }; // 끝에서 토끼까지 오는 데 걸리는 초 (settings.speed)
@@ -9,7 +8,7 @@ const GAP = 1.8; // 다음 것이 나오는 간격(초)
 const AT = .14; // 토끼 위치 (진행 방향 끝에서의 비율)
 
 export function mount(el, round, onAnswer) {
-  el.innerHTML = `<div class="er"><div class="lane"></div><div class="lane"></div><div class="lane"></div><b class="got">🍬 0</b><i class="me">🐇</i></div>`;
+  el.innerHTML = `<div class="er"><div class="lane"></div><div class="lane"></div><div class="lane"></div><b class="got">🍬 0</b><i class="me"><span>🐇</span></i><button class="go">▶ 게임 시작</button></div>`;
   const root = el.firstElementChild, me = root.querySelector('.me'), score = root.querySelector('.got');
   const cross = CROSS[get('settings.speed', 'slow')] ?? CROSS.slow;
   let lane = 1, items = [], last = null, clock = 0, next = 0, got = 0, hit = 0, total = 0, started = false, moved = 0;
@@ -55,7 +54,7 @@ export function mount(el, round, onAnswer) {
         if (o.rock) { hit++; sfx.wrong(); me.animate([{ rotate: '-20deg' }, { rotate: '20deg' }, { rotate: '0deg' }], 400); return false; }
         got++;
         score.textContent = `🍬 ${got}`;
-        say(LINES.count[(got - 1) % 10]);
+        sfx.candy();
         if (moved > o.born) reacts.push(moved - o.born); // 나온 뒤에 옮겨서 받은 것만
         return false;
       }
@@ -69,8 +68,10 @@ export function mount(el, round, onAnswer) {
     onAnswer(true);
   }
 
+  root.querySelector('.go').onclick = e => { e.stopPropagation(); e.target.remove(); if (!started) { started = true; root.classList.add('on'); requestAnimationFrame(frame); } };
+  root.onpointerdown = (old => e => { if (started) old(e); })(root.onpointerdown);
+
   return {
-    start() { if (!started) { started = true; requestAnimationFrame(frame); } },
     hint: on => items.forEach(o => o.node.classList.toggle('hl', on && !o.rock)),
   };
 }

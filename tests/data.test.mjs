@@ -5,14 +5,14 @@ import { split } from '../js/engine/util.js';
 import { strokes } from '../js/engine/jamo.js';
 import { lines } from '../tools/lines.mjs';
 import { all } from '../js/core/hangul.js';
-import { FOOD } from '../js/engine/order.js';
+import { NAME as FOOD } from '../js/engine/food.js';
 globalThis.localStorage = { getItem: () => null, setItem() {} };
 import { make, route } from '../js/engine/maze.js';
 const builders = { firstsound: await import('../js/core/firstsound.js'), makeletter: await import('../js/core/makeletter.js'), pairs: await import('../js/core/pairs.js') };
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
-const CATS = ['수', '글', '관찰·집중', '논리·순서', '마음·표현'];
+const CATS = ['수', '글', '관찰·집중', '논리·순서', '오감·표현'];
 assert.equal(index.length, 30);
 assert.equal(new Set(index.map(g => g.id)).size, 30);
 

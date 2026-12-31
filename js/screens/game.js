@@ -124,8 +124,10 @@ export default async function game(root, meta) {
   const tell = p => { $('.msg').textContent = p.say; return say(p); };
 
   // 안내를 읽고, 읽은 뒤 시작할 것이 있는 엔진(실로폰)은 이어서 시작한다
+  let silentDone = false;
   async function ask(intro) {
     const t = ++turn;
+    if (def.silentStart && !silentDone) { silentDone = true; $('.msg').textContent = g.current.prompt.say; return; } // 처음엔 아무 말 없이 시작 버튼만 (38번)
     if (intro) {
       $('.msg').textContent = g.current.prompt.say;
       await say(intro);
@@ -149,6 +151,12 @@ export default async function game(root, meta) {
     }, IDLE_MS);
   }
 
+  // n번째 힌트 문장: hint, hints[0], hints[1]… 순서. 문장이 다 떨어지면 마지막 안내
+  function hintLine() {
+    const c = g.current, list = [c.hint, ...(c.hints ?? [])].filter(Boolean), n = hints || 1;
+    return list[n - 1] ?? (c.lead != null ? { say: LINES.lastHint } : list.at(-1) ?? c.prompt);
+  }
+
   function showHint() {
     clearHint();
     g.hinted();
@@ -169,7 +177,7 @@ export default async function game(root, meta) {
     hints = 0;
     scr.classList.toggle('fold', !!(def.fold || g.current.fold));
     view = engine.mount($('.play'), g.current, onAnswer);
-    ask(g.current.intro ?? (g.index === 0 && meta.title));
+    ask(g.current.intro);
   }
 
   async function onAnswer(ok) {
@@ -180,7 +188,7 @@ export default async function game(root, meta) {
     if (res.type === 'wrong') {
       sfx.wrong();
       // 같은 문제를 두 번 틀리면 힌트
-      if (res.misses >= (def.hintAfter ?? 2)) { showHint(); if (!def.silentHint) tell(g.current.hint ?? g.current.prompt); }
+      if (res.misses >= (def.hintAfter ?? 2)) { showHint(); if (!def.silentHint) tell(hintLine()); }
       else tell(g.current.wrong ?? { say: pick(LINES.retry) });
       wake();
       return;
@@ -243,7 +251,7 @@ export default async function game(root, meta) {
     if (busy) return;
     helped = true;
     showHint();
-    if (!def.silentHint && (!def.persistHint || hints === 1)) tell(g.current.hint ?? g.current.prompt);
+    if (!def.silentHint && (!def.persistHint || hints === 1)) tell(hintLine());
     wake();
   };
 

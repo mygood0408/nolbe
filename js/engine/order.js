@@ -4,31 +4,28 @@
 import { point, box, gap, shake, shuffle } from './util.js';
 import { sfx } from '../core/sound.js';
 
-export const FOOD = {
-  cone: ['🔻', '콘'], straw: ['🍓', '딸기'], choco: ['🍫', '초코'], banana: ['🍌', '바나나'], cherry: ['🍒', '체리'], cookie: ['🍪', '과자'],
-  bun: ['🫓', '아래 빵'], patty: ['🥩', '고기'], cheese: ['🧀', '치즈'], lettuce: ['🥬', '채소'], tomato: ['🍅', '토마토'], top: ['🍞', '위 빵'],
-  dough: ['⚪', '도우'], sauce: ['🥫', '소스'], pepper: ['🫑', '피망'], mushroom: ['🍄', '버섯'], juice: ['🧃', '주스'],
-};
-const MENU = {
-  ice: ['cone', 'straw', 'choco', 'banana', 'cherry', 'cookie'],
-  burger: ['bun', 'patty', 'cheese', 'lettuce', 'tomato', 'top'],
-  pizza: ['dough', 'sauce', 'cheese', 'pepper', 'mushroom', 'tomato'],
-};
+import { NAME, MENU, icon, layer } from './food.js';
+
+const SHELF = 8; // 선반에 놓는 재료 수 (햄버거·피자는 쓰는 것 + 안 쓰는 것을 섞어 이만큼)
+const SC = 1.15; // 햄버거 층 그림 크기(가로 260 → 300px)
 const NOTES = ['C', 'D', 'E', 'G', 'A'];
 
 export function mount(el, round, onAnswer) {
   const need = [...round.steps.flat(), ...(round.side ?? [])];
   // 옆에 놓는 것이 메뉴에 없으면, 이번 주문에 안 쓰는 재료 하나와 바꾼다
-  const shown = [...MENU[round.menu]];
+  const pool = MENU[round.menu], shown = pool.length <= 6 ? [...pool] : (() => {
+    const use = new Set(need), rest = shuffle(pool.filter(k => !use.has(k))).slice(0, Math.max(0, SHELF - use.size));
+    return pool.filter(k => use.has(k) || rest.includes(k));
+  })();
   for (const k of round.side ?? []) if (!shown.includes(k)) shown[shown.findLastIndex(x => !need.includes(x))] = k;
   el.innerHTML = `<div class="eq39 ${round.menu}">
     <span class="who">🐻</span>
-    <div class="slip" aria-label="주문서">${need.map(k => `<span>${FOOD[k][0]}${round.side?.includes(k) ? '<small>옆</small>' : ''}</span>`).join('')}</div>
+    <div class="slip" aria-label="주문서">${need.map(k => `<span>${icon(k)}${round.side?.includes(k) ? '<small>옆</small>' : ''}</span>`).join('')}</div>
     <div class="dish"></div>${round.side ? '<div class="side" aria-label="접시 옆">옆</div>' : ''}
-    <div class="shelf">${shown.map(k => `<button data-k="${k}" aria-label="${FOOD[k][1]}">${FOOD[k][0]}<b>${FOOD[k][1]}</b></button>`).join('')}</div></div>`;
+    <div class="shelf${shown.length > 6 ? ' many' : ''}">${shown.map(k => `<button data-k="${k}" aria-label="${NAME[k]}">${icon(k)}<b>${NAME[k]}</b></button>`).join('')}</div></div>`;
   const root = el.firstElementChild, dish = root.querySelector('.dish'), side = root.querySelector('.side'), slip = root.querySelector('.slip');
   const left = round.steps.map(s => [...s]), beside = [...(round.side ?? [])];
-  let placed = 0, timer;
+  let placed = 0, timer, bottom = 0, scoops = 0;
   const want = () => left.find(s => s.length);
 
   function drop(key, where) {
@@ -36,7 +33,14 @@ export function mount(el, round, onAnswer) {
     const i = list?.indexOf(key) ?? -1;
     if (i < 0) return false;
     list.splice(i, 1);
-    where.insertAdjacentHTML('beforeend', `<span class="f ${key}">${FOOD[key][0]}</span>`);
+    if (where === side) where.insertAdjacentHTML('beforeend', `<span class="f">${icon(key)}</span>`);
+    else {
+      const L = layer(round.menu, key, placed), m = round.menu;
+      const pos = m === 'ice' ? (key === 'cone' ? 'bottom:0;width:150px' : `bottom:${150 + scoops++ * L.up}px;width:160px`)
+        : m === 'burger' ? `bottom:${bottom + 10}px;width:${key === 'lettuce' ? 290 * SC / 1.115 : 260 * SC}px` : '';
+      bottom += (L.up ?? 0) * SC;
+      where.insertAdjacentHTML('beforeend', `<div class="f ${key}" style="${pos}">${L.html}</div>`);
+    }
     sfx.note(NOTES[placed % NOTES.length]);
     if (++placed === need.length) { root.classList.add('end'); slip.classList.remove('hide'); onAnswer(true); }
     return true;

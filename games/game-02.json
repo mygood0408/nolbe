@@ -1,8 +1,9 @@
 {
  "id": "game-02",
  "title": "물감 섞기",
- "category": "마음·표현",
+ "category": "오감·표현",
  "engine": "B",
+ "fold": true,
  "orientation": [
   "landscape"
  ],
@@ -10,7 +11,7 @@
  "rounds": [
   {
    "prompt": {
-    "say": "주황색을 만들어 볼까? 물감 두 개를 그릇에 넣어 봐!"
+    "say": "주황을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "빨강이랑 노랑을 섞어 봐."
@@ -25,9 +26,14 @@
    },
    "pieces": [
     {
-     "key": "r",
-     "color": "#E53935",
-     "label": "빨강"
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
     },
     {
      "key": "y",
@@ -35,14 +41,14 @@
      "label": "노랑"
     },
     {
-     "key": "b",
-     "color": "#1E88E5",
-     "label": "파랑"
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
     }
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "r": 1,
       "y": 1
@@ -52,7 +58,7 @@
   },
   {
    "prompt": {
-    "say": "이번엔 초록색이야. 어떤 물감을 섞을까?"
+    "say": "초록을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "노랑이랑 파랑을 섞어 봐."
@@ -67,24 +73,29 @@
    },
    "pieces": [
     {
-     "key": "y",
-     "color": "#FDD835",
-     "label": "노랑"
-    },
-    {
      "key": "b",
      "color": "#1E88E5",
      "label": "파랑"
     },
     {
-     "key": "r",
-     "color": "#E53935",
-     "label": "빨강"
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
     }
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "y": 1,
       "b": 1
@@ -94,7 +105,7 @@
   },
   {
    "prompt": {
-    "say": "보라색을 만들어 줘!"
+    "say": "보라를 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "빨강이랑 파랑을 섞어 봐."
@@ -114,19 +125,24 @@
      "label": "빨강"
     },
     {
-     "key": "b",
-     "color": "#1E88E5",
-     "label": "파랑"
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
     },
     {
      "key": "y",
      "color": "#FDD835",
      "label": "노랑"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
     }
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "r": 1,
       "b": 1
@@ -136,7 +152,7 @@
   },
   {
    "prompt": {
-    "say": "분홍색은 어떻게 만들까?"
+    "say": "분홍을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "빨강이랑 하양을 섞어 봐."
@@ -161,6 +177,11 @@
      "label": "하양"
     },
     {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
      "key": "b",
      "color": "#1E88E5",
      "label": "파랑"
@@ -168,7 +189,7 @@
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "r": 1,
       "w": 1
@@ -178,7 +199,7 @@
   },
   {
    "prompt": {
-    "say": "마지막은 하늘색이야!"
+    "say": "하늘색을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "파랑이랑 하양을 섞어 봐."
@@ -198,6 +219,11 @@
      "label": "파랑"
     },
     {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
      "key": "w",
      "color": "#FFFFFF",
      "label": "하양"
@@ -206,27 +232,21 @@
      "key": "r",
      "color": "#E53935",
      "label": "빨강"
-    },
-    {
-     "key": "y",
-     "color": "#FDD835",
-     "label": "노랑"
     }
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "b": 1,
       "w": 1
      }
     }
-   ],
-   "last": true
+   ]
   },
   {
    "prompt": {
-    "say": "회색은 어떻게 만들까?"
+    "say": "회색을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "검정이랑 하양을 섞어 봐."
@@ -241,24 +261,29 @@
    },
    "pieces": [
     {
-     "key": "w",
-     "color": "#FFFFFF",
-     "label": "하양"
-    },
-    {
-     "key": "r",
-     "color": "#E53935",
-     "label": "빨강"
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
     },
     {
      "key": "k",
      "color": "#212121",
      "label": "검정"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
     }
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "k": 1,
       "w": 1
@@ -268,7 +293,7 @@
   },
   {
    "prompt": {
-    "say": "연한 노랑을 만들어 볼까?"
+    "say": "연한 노랑을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "노랑이랑 하양을 섞어 봐."
@@ -283,24 +308,29 @@
    },
    "pieces": [
     {
-     "key": "y",
-     "color": "#FDD835",
-     "label": "노랑"
-    },
-    {
-     "key": "b",
-     "color": "#1E88E5",
-     "label": "파랑"
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
     },
     {
      "key": "w",
      "color": "#FFFFFF",
      "label": "하양"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
     }
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "y": 1,
       "w": 1
@@ -310,7 +340,7 @@
   },
   {
    "prompt": {
-    "say": "진한 파랑을 만들어 볼까?"
+    "say": "진한 파랑을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "파랑이랑 검정을 섞어 봐."
@@ -335,14 +365,19 @@
      "label": "파랑"
     },
     {
-     "key": "y",
-     "color": "#FDD835",
-     "label": "노랑"
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
     }
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "b": 1,
       "k": 1
@@ -352,7 +387,7 @@
   },
   {
    "prompt": {
-    "say": "진한 빨강을 만들어 볼까?"
+    "say": "진한 빨강을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
    },
    "hint": {
     "say": "빨강이랑 검정을 섞어 봐."
@@ -367,6 +402,311 @@
    },
    "pieces": [
     {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "r": 1,
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "연두를 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "노랑 두 번이랑 파랑을 섞어 봐."
+   },
+   "praise": {
+    "say": "노랑 두 번이랑 파랑을 섞으니 연두가 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#9CCC65",
+    "label": "연두"
+   },
+   "pieces": [
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "y": 2,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "청록을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "파랑 두 번이랑 노랑을 섞어 봐."
+   },
+   "praise": {
+    "say": "파랑 두 번이랑 노랑을 섞으니 청록이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#26A69A",
+    "label": "청록"
+   },
+   "pieces": [
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "b": 2,
+      "y": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "갈색을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "빨강이랑 노랑이랑 파랑을 섞어 봐."
+   },
+   "praise": {
+    "say": "빨강이랑 노랑이랑 파랑을 섞으니 갈색이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#8D6E63",
+    "label": "갈색"
+   },
+   "pieces": [
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "r": 1,
+      "y": 1,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "연보라를 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "빨강이랑 파랑이랑 하양을 섞어 봐."
+   },
+   "praise": {
+    "say": "빨강이랑 파랑이랑 하양을 섞으니 연보라가 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#CE93D8",
+    "label": "연보라"
+   },
+   "pieces": [
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "r": 1,
+      "b": 1,
+      "w": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "살구색을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "빨강이랑 노랑이랑 하양을 섞어 봐."
+   },
+   "praise": {
+    "say": "빨강이랑 노랑이랑 하양을 섞으니 살구색이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#FFCC80",
+    "label": "살구색"
+   },
+   "pieces": [
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "r": 1,
+      "y": 1,
+      "w": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "자주색을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "빨강 두 번이랑 파랑을 섞어 봐."
+   },
+   "praise": {
+    "say": "빨강 두 번이랑 파랑을 섞으니 자주색이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#AD1457",
+    "label": "자주색"
+   },
+   "pieces": [
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
      "key": "k",
      "color": "#212121",
      "label": "검정"
@@ -377,6 +717,162 @@
      "label": "빨강"
     },
     {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "r": 2,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "다홍을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "빨강 두 번이랑 노랑을 섞어 봐."
+   },
+   "praise": {
+    "say": "빨강 두 번이랑 노랑을 섞으니 다홍이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#F4511E",
+    "label": "다홍"
+   },
+   "pieces": [
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "r": 2,
+      "y": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "진한 노랑을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "노랑 두 번이랑 빨강을 섞어 봐."
+   },
+   "praise": {
+    "say": "노랑 두 번이랑 빨강을 섞으니 진한 노랑이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#FFB300",
+    "label": "진한 노랑"
+   },
+   "pieces": [
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "y": 2,
+      "r": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "연분홍을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "빨강이랑 하양 두 번을 섞어 봐."
+   },
+   "praise": {
+    "say": "빨강이랑 하양 두 번을 섞으니 연분홍이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#F8BBD0",
+    "label": "연분홍"
+   },
+   "pieces": [
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
      "key": "w",
      "color": "#FFFFFF",
      "label": "하양"
@@ -384,10 +880,210 @@
    ],
    "targets": [
     {
-     "label": "물감 그릇",
+     "label": "캔버스",
      "need": {
       "r": 1,
+      "w": 2
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "연한 하늘을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "파랑이랑 하양 두 번을 섞어 봐."
+   },
+   "praise": {
+    "say": "파랑이랑 하양 두 번을 섞으니 연한 하늘이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#BBDEFB",
+    "label": "연한 하늘"
+   },
+   "pieces": [
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "b": 1,
+      "w": 2
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "진한 초록을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "노랑이랑 파랑이랑 검정을 섞어 봐."
+   },
+   "praise": {
+    "say": "노랑이랑 파랑이랑 검정을 섞으니 진한 초록이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#1B5E20",
+    "label": "진한 초록"
+   },
+   "pieces": [
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "y": 1,
+      "b": 1,
       "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "진한 보라를 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "빨강이랑 파랑이랑 검정을 섞어 봐."
+   },
+   "praise": {
+    "say": "빨강이랑 파랑이랑 검정을 섞으니 진한 보라가 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#4A148C",
+    "label": "진한 보라"
+   },
+   "pieces": [
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "r",
+     "color": "#E53935",
+     "label": "빨강"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "r": 1,
+      "b": 1,
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "진한 회색을 만들어 볼까? 물감을 캔버스에 놓아 봐!"
+   },
+   "hint": {
+    "say": "검정 두 번이랑 하양을 섞어 봐."
+   },
+   "praise": {
+    "say": "검정 두 번이랑 하양을 섞으니 진한 회색이 됐어!"
+   },
+   "layout": "mix",
+   "goal": {
+    "color": "#607D8B",
+    "label": "진한 회색"
+   },
+   "pieces": [
+    {
+     "key": "y",
+     "color": "#FDD835",
+     "label": "노랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    },
+    {
+     "key": "w",
+     "color": "#FFFFFF",
+     "label": "하양"
+    },
+    {
+     "key": "b",
+     "color": "#1E88E5",
+     "label": "파랑"
+    },
+    {
+     "key": "k",
+     "color": "#212121",
+     "label": "검정"
+    }
+   ],
+   "targets": [
+    {
+     "label": "캔버스",
+     "need": {
+      "k": 2,
+      "w": 1
      }
     }
    ]

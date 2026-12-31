@@ -33,11 +33,11 @@ export function mount(el, round, onAnswer) {
     if (--left === 0) onAnswer(true); else sfx.note('E');
   };
   return {
-    // 힌트 1번째: 정답 개수, 2번째부터: 정답 카드 강조. 개수 표시가 없는 문제는 처음부터 강조
+    // 힌트: round.lead번(없으면 개수 표시가 있으면 1번, 없으면 0번)까지는 말로만 알려 주고, 그다음 누를 때 정답 카드를 강조한다
     hint(on, step = 1) {
       const cnt = el.querySelector('.cnt');
       if (cnt && on) cnt.hidden = false;
-      opts.forEach((b, i) => b.classList.toggle('hl', on && step >= (cnt ? 2 : 1) && !!items[i].answer && !b.classList.contains('done')));
+      opts.forEach((b, i) => b.classList.toggle('hl', on && step > (round.lead ?? (cnt ? 1 : 0)) && !!items[i].answer && !b.classList.contains('done')));
     },
   };
 }

@@ -10,7 +10,7 @@ import { STAGES, stage as hangulStage } from '../core/hangul.js';
 import { set } from '../core/store.js';
 
 // [분류 이름(games.json의 category), 그림, 눌렀을 때 읽는 말 번호는 순서와 같다]
-const CATS = [['수', '🔢'], ['글', '<b class="hg">가나<br>다라</b>'], ['관찰·집중', '🔍'], ['논리·순서', '🧩'], ['마음·표현', '💗']];
+const CATS = [['수', '🔢'], ['글', '<b class="hg">가나<br>다라</b>'], ['관찰·집중', '🔍'], ['논리·순서', '🧩'], ['오감·표현', '💗']];
 const LABEL = { 수: '숫자', 글: '한글' }; // 화면에 보이는 이름 (games.json의 분류 이름은 그대로)
 const SLOTS = 10;
 let cat = null; // null이면 카드 화면. 게임을 하고 돌아오면 보던 분류 목록으로 온다
@@ -59,7 +59,7 @@ function tiles() {
   return `<div class="scr home">
   <div class="top"><button class="back" aria-label="처음으로">←</button>
     <div class="minis">${CATS.map(([name, pic], i) => `<button class="mini${i === cat ? ' on' : ''}" data-cat="${i}" aria-label="${LABEL[name] ?? name}"><span>${pic}</span><small>${LABEL[name] ?? name}</small></button>`).join('')}</div></div>
-  <div class="tiles">${list.map(g => `<button class="tile" data-id="${g.id}">${hasPlayed(g.id) ? '<span class="star">⭐</span>' : ''}<span class="ic">${g.icon}</span><span class="nm">${g.title}</span></button>`).join('')}${
+  <div class="tiles">${list.map(g => `<button class="tile" data-id="${g.id}">${hasPlayed(g.id) ? '<span class="star">⭐</span>' : ''}${LEVELED[g.id.slice(5)] || g.id === 'game-19' ? `<span class="lv">${(LEVELED[g.id.slice(5)] ?? ['', 5])[1]}단계</span>` : ''}<span class="ic">${g.icon}</span><span class="nm">${g.title}</span></button>`).join('')}${
     '<button class="soon" aria-label="곧 만나요"><span>🐰</span></button>'.repeat(Math.max(0, SLOTS - list.length))}</div>
   </div>`;
 }

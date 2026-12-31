@@ -28,4 +28,5 @@ export const sfx = {
   wrong: () => ctx && tone(330, ctx.currentTime, 0.4, 'sine', 0.15),
   stamp: () => play(['C', 'D', 'E', 'G', 'A'], 0.1),
   note: n => play([n]),
+  candy: () => { if (!ctx) return; const t = ctx.currentTime; [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => tone(f, t + i * .055, .22, 'sine', .16)); }, // 뾰로롱
 };
