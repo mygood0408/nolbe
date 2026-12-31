@@ -134,17 +134,15 @@ set('hangul.learned.jamo', ['ㅎ']);
 assert.ok(L.pickLearned([...'ㄱㄴㄷㅎ'].map(jamo => ({ jamo })), 2).some(r => r.jamo === 'ㅎ'));
 console.log('core: learned-first passed');
 
-// 난이도 단계: 3판 잘하면 위로, 2판 어려우면 아래로, 그 전에는 그대로
-const lv = (level, score) => A.record({ gameId: '13', level, score, completed: true });
+// 난이도 단계: 오답 없는 판 10번(하루 2번까지만 인정)이면 다음 단계, 내려가지 않고, 맨 위에서는 멈춘다
 assert.equal(A.level('13', 3), 1);
-lv(1, 1); lv(1, 1);
-assert.equal(A.level('13', 3), 1);
-lv(1, .8);
+for (let i = 0; i < 6; i++) A.win('13', 1, 3, '2026-12-01'); // 같은 날 6번 → 2번만
+assert.equal(A.progress('13').n, 2);
+for (let d = 2; d <= 5; d++) { A.win('13', 1, 3, `2026-12-0${d}`); A.win('13', 1, 3, `2026-12-0${d}`); }
 assert.equal(A.level('13', 3), 2);
-lv(2, .2);
-assert.equal(A.level('13', 3), 2);
-lv(2, .4);
-assert.equal(A.level('13', 3), 1);
+assert.equal(A.progress('13').n, 0);
+A.win('13', 1, 3, '2026-12-09'); // 이미 지난 단계의 성공은 세지 않는다
+assert.equal(A.progress('13').n, 0);
 console.log('core: level passed');
 
 // 5각형 집계: 5판 미만은 점수 없음, 난이도 가중, 마음·표현은 참여

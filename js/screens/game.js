@@ -26,6 +26,7 @@ import { paint } from '../core/scenes.js';
 import { face } from '../core/store.js';
 import { pickLearned } from '../core/learn.js';
 import * as hangul from '../core/hangul.js';
+import * as firstsound from '../core/firstsound.js';
 
 const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers, find, friend, run, order };
 const HINT_MS = 4000;
@@ -62,7 +63,10 @@ export default async function game(root, meta) {
   if (def.themes) def.rounds = def.themes[get(`game.${meta.id}.plays`, 0) % def.themes.length];
   if (def.learnedFirst) def.rounds = pickLearned(def.rounds, def.learnedFirst);
   let lv = 1;
-  if (def.levels) { lv = ability.level(meta.id.slice(5), def.levels.length); def.rounds = def.levels[lv - 1]; }
+  const nLv = def.levels?.length ?? def.cards?.length ?? 0;
+  if (nLv) lv = ability.level(meta.id.slice(5), nLv);
+  if (def.levels) def.rounds = def.levels[lv - 1];
+  if (def.cards) def.rounds = firstsound.build(def, lv);
   if (engine.prepare) def.rounds = def.rounds.map(engine.prepare); // 판마다 달라지는 문제(한글 따라 쓰기)
   if (def.engine === 'write' && !def.stages) def.rounds = def.rounds.map(r => ({ ...r, item: `n${r.text}`, assist: hangul.assistOf(`n${r.text}`) }));
   const g = createGame(def);
@@ -85,8 +89,9 @@ export default async function game(root, meta) {
   let turn = 0;
   let idleTimer, idles = 0;
   const began = Date.now();
+  let hints = 0; // 이 문제에서 힌트가 나온 횟수 (1번째, 2번째 힌트가 다르게 나온다)
   let helped = false; // 이 문제에서 힌트 버튼을 눌렀는지
-  const note = (result, completed) => ability.record({ ...(def.engine === 'write' && { level: def.rounds[0].assist, levelMax: 4 }), ...(def.levels && { level: lv, levelMax: def.levels.length }), gameId: meta.id.slice(5), score: completed ? ability.score(meta.id.slice(5), def.rounds, result) : null, miss: result.wrong, ms: Date.now() - began, completed, ...(def.rounds[0].react && { react: def.rounds[0].react }) });
+  const note = (result, completed) => ability.record({ ...(def.engine === 'write' && { level: def.rounds[0].assist, levelMax: 4 }), ...(nLv && { level: lv, levelMax: nLv }), gameId: meta.id.slice(5), score: completed ? ability.score(meta.id.slice(5), def.rounds, result) : null, miss: result.wrong, ms: Date.now() - began, completed, ...(def.rounds[0].react && { react: def.rounds[0].react }) });
 
   const tell = p => { $('.msg').textContent = p.say; return say(p); };
 
@@ -119,7 +124,7 @@ export default async function game(root, meta) {
   function showHint() {
     clearHint();
     g.hinted();
-    view.hint(true);
+    view.hint(true, ++hints);
     $('.tag').hidden = false;
     hintTimer = setTimeout(clearHint, HINT_MS);
   }
@@ -133,6 +138,7 @@ export default async function game(root, meta) {
   function show() {
     scr.querySelectorAll('.prog i').forEach((d, i) => d.classList.toggle('on', i < g.index));
     idles = 0;
+    hints = 0;
     scr.classList.toggle('fold', !!(def.fold || g.current.fold));
     view = engine.mount($('.play'), g.current, onAnswer);
     ask(g.current.intro ?? (g.index === 0 && meta.title));
@@ -146,7 +152,7 @@ export default async function game(root, meta) {
     if (res.type === 'wrong') {
       sfx.wrong();
       // 같은 문제를 두 번 틀리면 힌트
-      if (res.misses >= (def.hintAfter ?? 2)) { showHint(); tell(g.current.hint ?? g.current.prompt); }
+      if (res.misses >= (def.hintAfter ?? 2)) { showHint(); if (!def.silentHint) tell(g.current.hint ?? g.current.prompt); }
       else tell(g.current.wrong ?? { say: pick(LINES.retry) });
       wake();
       return;
@@ -169,6 +175,7 @@ export default async function game(root, meta) {
   function done(result) {
     scr.querySelectorAll('.prog i').forEach(d => d.classList.add('on'));
     note(result, true);
+    if (nLv && result.wrong === 0) ability.win(meta.id.slice(5), lv, nLv); // 오답 없는 판 = 승급 성공 1번
     const r = finishGame(meta.id, result, def.passScore);
     const ov = document.createElement('div');
     ov.className = 'ov';
@@ -207,7 +214,7 @@ export default async function game(root, meta) {
     if (busy) return;
     helped = true;
     showHint();
-    tell(g.current.hint ?? g.current.prompt);
+    if (!def.silentHint) tell(g.current.hint ?? g.current.prompt);
     wake();
   };
 

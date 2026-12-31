@@ -288,6 +288,19 @@
 .ea:has(.opt:nth-child(4)) .opts { gap: 16px; }
 .ea:has(.opt:nth-child(4)) .opt { width: 200px; }
 .opt:nth-child(4) { background: var(--t5); }
+/* 보기가 5개일 때 */
+.ea:has(.opt:nth-child(5)) .target { width: 180px; height: 200px; }
+.ea:has(.opt:nth-child(5)) .opts { gap: 12px; }
+.ea:has(.opt:nth-child(5)) .opt { width: 158px; height: 200px; font-size: 100px; }
+.ea:has(.opt:nth-child(5)) .opt:has(b) .pic { font-size: 80px; }
+.ea:has(.opt:nth-child(5)) .opt b { font-size: 28px; }
+.ea:has(.opt:nth-child(5)) .txt { font-size: 110px; }
+/* 첫소리 찾기: 보기 카드는 모두 같은 색, 견본 카드만 다른 색. 정답 개수 힌트는 견본 바로 밑 */
+.ea.same .opt:nth-child(n) { background: var(--t2); }
+.ea.same .opt.done:nth-child(n) { background: var(--t5); }
+.target { position: relative; }
+.cnt { position: absolute; top: 100%; left: 0; right: 0; margin-top: 10px; font-size: 44px; line-height: 1.1; text-align: center; font-weight: 400; }
+.cnt small { display: block; font-size: 22px; font-weight: 700; color: var(--ink); }
 
 /* 순서 놓기: 하늘 띠, 번호 칸 */
 .eo { position: absolute; inset: 0; }

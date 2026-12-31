@@ -3,13 +3,13 @@ import { get, set, FACES } from '../core/store.js';
 import { hasPin, setLimit } from '../core/progress.js';
 import { go, GAMES } from '../main.js';
 import { newPin } from './lock.js';
-import { summary } from '../core/ability.js';
+import { summary, progress } from '../core/ability.js';
 import { STAGES, stage } from '../core/hangul.js';
 
 // 제한 값: [기본, 한 칸, 최소, 최대, 단위]
 const RANGE = { minutes: [30, 5, 5, 180, '분'], plays: [5, 1, 1, 30, '판'] };
-const LEVELED = [['10_14', '꼬마 가게'], ['13', '패턴 기차'], ['35', '사탕 나눠 담기'], ['37', '손가락 놀이'], ['38', '달려라 토끼'], ['39', '주문 받기']];
-const LEVELS = { '10_14': 2, '13': 3, '35': 3, '37': 2, '38': 2, '39': 3 };
+const LEVELED = [['10_14', '꼬마 가게'], ['13', '패턴 기차'], ['35', '사탕 나눠 담기'], ['37', '손가락 놀이'], ['38', '달려라 토끼'], ['39', '주문 받기'], ['17', '첫소리 찾기']];
+const LEVELS = { '10_14': 2, '13': 3, '35': 3, '37': 2, '38': 2, '39': 3, '17': 5 };
 const ITEMS = [['ability', '📊 성장 기록'], ['child', '🧒 아이'], ['sound', '🔊 소리'], ['study', '📚 학습 단계'], ['run', '🐇 토끼 속도'], ['time', '⏰ 이용 시간'], ['pin', '🔑 비밀번호']];
 
 let tab = 'ability';
@@ -43,7 +43,7 @@ const PAGES = {
     <p class="note">아이 이름은 글자로만 나오고 녹음 음성은 읽지 않아요.</p>`,
   study: () => `<div class="row">한글 ${seg('hangul', stage(), STAGES.map(([pic], i) => [i + 1, i + 1]))}</div>
     <p class="note">${stage()}단계 · ${STAGES[stage() - 1][1]}</p>
-    ${LEVELED.map(([id, name]) => `<div class="row small">${name}${seg(`lv="${id}" data-v`, get(`app.level.${id}`, 0), [[0, '자동'], ...Array.from({ length: LEVELS[id] }, (_, i) => [i + 1, i + 1])])}</div>`).join('')}`,
+    ${LEVELED.map(([id, name]) => `<div class="row small">${name}<small> ${progress(id).lv}단계 ${progress(id).n}/10</small>${seg(`lv="${id}" data-v`, get(`app.level.${id}`, 0), [[0, '자동'], ...Array.from({ length: LEVELS[id] }, (_, i) => [i + 1, i + 1])])}</div>`).join('')}`,
   run: () => `<div class="row">달리는 속도${seg('speed', get('settings.speed', 'slow'), [['slow', '느림'], ['normal', '보통'], ['fast', '조금 빠름']])}</div>`,
   time() {
     const limit = get('app.limit', { mode: 'off', value: 0 }), r = RANGE[limit.mode];

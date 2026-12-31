@@ -11,8 +11,10 @@ const face = (it, round) => it.count
 export function mount(el, round, onAnswer) {
   const items = shuffle(round.items);
   const kind = items[0].count ? ' groups' : '';
-  el.innerHTML = `<div class="ea${kind}">
-    ${round.target ? `<div class="target" aria-label="견본">${round.target}</div><div class="arrow">➜</div>` : ''}
+  const total = items.filter(it => it.answer).length;
+  // round.count: 힌트로 정답이 몇 개인지 견본 카드 바로 밑에 보여 준다
+  el.innerHTML = `<div class="ea${kind}${round.same ? ' same' : ''}">
+    ${round.target ? `<div class="target" aria-label="견본">${round.target}${round.count ? `<div class="cnt" hidden aria-label="정답 ${total}개">${'⭐'.repeat(total)}<small>정답 ${total}개</small></div>` : ''}</div><div class="arrow">➜</div>` : ''}
     <div class="opts">${items.map((it, i) =>
       `<button class="opt" data-i="${i}" aria-label="${it.label ?? it.word ?? it.pic}">${face(it, round)}</button>`).join('')}</div></div>`;
   const opts = [...el.querySelectorAll('.opt')];
@@ -31,6 +33,11 @@ export function mount(el, round, onAnswer) {
     if (--left === 0) onAnswer(true); else sfx.note('E');
   };
   return {
-    hint: on => opts.forEach((b, i) => b.classList.toggle('hl', on && !!items[i].answer && !b.classList.contains('done'))),
+    // 힌트 1번째: 정답 개수, 2번째부터: 정답 카드 강조. 개수 표시가 없는 문제는 처음부터 강조
+    hint(on, step = 1) {
+      const cnt = el.querySelector('.cnt');
+      if (cnt && on) cnt.hidden = false;
+      opts.forEach((b, i) => b.classList.toggle('hl', on && step >= (cnt ? 2 : 1) && !!items[i].answer && !b.classList.contains('done')));
+    },
   };
 }

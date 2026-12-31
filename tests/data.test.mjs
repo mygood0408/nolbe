@@ -6,6 +6,8 @@ import { strokes } from '../js/engine/jamo.js';
 import { lines } from '../tools/lines.mjs';
 import { all } from '../js/core/hangul.js';
 import { FOOD } from '../js/engine/order.js';
+globalThis.localStorage = { getItem: () => null, setItem() {} };
+const { build } = await import('../js/core/firstsound.js');
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
@@ -59,12 +61,13 @@ for (const g of index) {
   const def = json(`games/${g.id}.json`);
   for (const k of ['id', 'title', 'category', 'engine']) assert.equal(def[k], g[k], `${g.id} ${k}`);
   assert.ok(CATS.includes(g.category) && check[g.engine], g.id);
-  const sets = def.stages ? [all()] : def.levels ?? def.themes ?? [def.rounds];
+  const sets = def.stages ? [all()] : def.cards ? def.cards.map((_, i) => build(def, i + 1)) : def.levels ?? def.themes ?? [def.rounds];
   sets.forEach(s => assert.ok(def.passScore >= 0 && def.passScore <= s.length, g.id));
   sets.flat().forEach((r, i) => {
     try {
-      if (g.engine !== 'write') assert.ok(r.prompt.say && r.hint.say);
+      if (g.engine !== 'write') assert.ok(r.prompt.say && (def.silentHint || r.hint.say));
       check[g.engine](r);
+      if (def.cards) { const n = def.cards[sets.findIndex(x => x.includes(r))]; assert.equal(r.items.length, n); assert.equal(new Set(r.items.map(x => x.word)).size, n); }
     } catch (e) { e.message = `${g.id} ${i + 1}번 문제: ${e.message}`; throw e; }
   });
 }

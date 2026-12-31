@@ -18,16 +18,25 @@ export function score(id, rounds, result) {
   return result.clean / rounds.length; // 오답도 힌트도 없이 맞힌 비율
 }
 
-// 지금 단계: 같은 단계에서 연속 3판 80% 이상이면 위로, 연속 2판 50% 미만이면 아래로
+// 지금 단계. 한 판을 오답 없이 끝내면 성공 1번, 같은 단계에서 10번 성공하면 다음 단계가 열린다.
+// 성공은 하루에 2번까지만 센다. 내려가지는 않는다 (부모가 직접 고를 수는 있다).
+const NEED = 10, PER_DAY = 2;
+const pkey = id => `app.prog.${id}`;
+export const progress = id => ({ lv: 1, n: 0, day: '', today: 0, ...get(pkey(id), {}) });
+
 export function level(id, max) {
   const fixed = get(`app.level.${id}`, 0); // 부모가 고른 단계. 0이면 자동
-  if (fixed) return Math.min(fixed, max);
-  const done = get(`game.game-${id}.recent`, []).filter(r => r.completed);
-  const now = done.at(-1)?.level ?? 1;
-  const last = n => { const a = done.slice(-n); return a.length === n && a.every(r => r.level === now) ? a.map(r => r.score) : null; };
-  if (last(3)?.every(s => s >= .8)) return Math.min(max, now + 1);
-  if (last(2)?.every(s => s < .5)) return Math.max(1, now - 1);
-  return Math.min(now, max);
+  return Math.min(fixed || progress(id).lv, max);
+}
+
+export function win(id, lv, max, today = new Date().toLocaleDateString('sv')) {
+  const p = progress(id);
+  if (get(`app.level.${id}`, 0) || p.lv !== lv || lv >= max) return;
+  if (p.day !== today) { p.day = today; p.today = 0; }
+  if (p.today >= PER_DAY) return;
+  p.today++;
+  if (++p.n >= NEED) { p.lv++; p.n = 0; }
+  set(pkey(id), p);
 }
 
 export function record(entry) {
