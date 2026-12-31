@@ -73,12 +73,6 @@ function dress(round) {
 // 소리로 읽는 것: 낱말
 export const lines = r => r.words?.map(([w]) => w) ?? [];
 
-// 자모 칸: 모음이 오른쪽에 붙는 글자와 아래에 붙는 글자
-const SYL = {
-  right: [[884, 72, 130, 220], [1034, 72, 130, 220]],
-  below: [[924, 46, 200, 130], [924, 188, 200, 130]],
-};
-
 const look = p => p.html ?? (p.color ? `<span class="paint" style="--c:${p.color}"></span><b>${p.label}</b>` : p.pic);
 
 export function mount(el, round, onAnswer) {
@@ -86,7 +80,7 @@ export function mount(el, round, onAnswer) {
   const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : layout === 'pair' ? pair(round) : layout === 'dress' ? dress(round) : layout === 'receipt' ? receipt(round) : layout === 'house' ? house(round) : round;
   const pieces = shuffle(src.pieces);
   const targets = layout === 'sort' ? shuffle(src.targets) : src.targets;
-  const at = (t, i) => t.at ?? (layout === 'syl' ? SYL[round.vowel][i] : null);
+  const at = t => t.at ?? null;
   const extra = {
     dress: () => `<div class="sky" aria-label="창밖 날씨"><span>${round.sky}</span></div>`,
     receipt: () => `<div class="bill" aria-label="영수증">${round.prices.map(([p, n]) => `<p>${p} ${'●'.repeat(n)}</p>`).join('')}<p class="sum">= ${'●'.repeat(round.prices.reduce((a, p) => a + p[1], 0))}</p></div><span class="guest">🐰</span>`,
@@ -95,13 +89,13 @@ export function mount(el, round, onAnswer) {
     basket: () => round.order
       ? `<div class="order" aria-label="주문">${round.order.map(o => `<span>${o}</span>`).join('')}</div>` : '',
     mix: () => `<div class="goal" aria-label="만들 색 ${round.goal.label}"><span class="paint" style="--c:${round.goal.color}"></span><b>${round.goal.label}</b></div>`,
-    syl: () => `<div class="goal" aria-label="만들 글자 ${round.goal}"><span>${round.goal}</span><b>${round.word}</b></div><div class="made" aria-hidden="true">${round.goal}</div>`,
+    syl: () => `<div class="goal${round.two ? ' two' : ''}" aria-label="만들 글자 ${round.goal}"><span>${round.goal}</span><b>${round.word}</b></div>`,
     puzzle: () => `<div class="ghost" aria-hidden="true"><span class="whole">${round.pic}</span></div>`,
   }[layout]?.() ?? '';
 
-  el.innerHTML = `<div class="eb ${layout}">${extra}
+  el.innerHTML = `<div class="eb ${layout}${round.two ? ' two' : ''}">${extra}
     <div class="tgs">${targets.map((t, i) => {
-      const a = at(t, i);
+      const a = at(t);
       return `<div class="tg" data-i="${i}" aria-label="${t.label ?? ''}"${a ? ` style="position:absolute;left:${a[0]}px;top:${a[1]}px;width:${a[2]}px;height:${a[3]}px"` : ''}>${
         t.pic ? `<span class="pic">${t.pic}</span>` : ''}${t.word ? `<b>${t.word}</b>` : ''}${round.count ? '<b class="cnt"></b>' : ''}</div>`;
     }).join('')}</div>
@@ -127,8 +121,12 @@ export function mount(el, round, onAnswer) {
   const mark = i => tgs.forEach((t, j) => t.classList.toggle('near', j === i));
 
   // 놓인 조각의 가운데 자리: 하나만 받는 자리는 가운데(sort는 이름을 안 가리게 오른쪽), 여럿이면 3칸씩 쌓는다
-  function spot(i) {
+  function spot(i, key) {
     const b = box(el, tgs[i]), n = total(targets[i]), k = landed[i];
+    if (layout === 'syl') { // 모눈종이 칸 안의 제자리 (자음·모음·받침)
+      const s = targets[i].slots.filter(x => x.key === key)[got[i][key] ?? 0].at;
+      return [b.x + b.w * s[0], b.y + b.h * s[1], s[2] * b.w / 290];
+    }
     if (layout === 'sort') return [b.x + b.w * .74, b.cy];
     if (layout === 'pair') return [b.cx, b.y + b.h * .76];
     if (n === 1 || layout === 'mix') return [b.cx, b.cy];
@@ -162,8 +160,8 @@ export function mount(el, round, onAnswer) {
         return;
       }
       const worn = layout === 'dress' && CLOTHES[piece.key], tb = box(el, tgs[i]);
-      const [tx, ty] = worn ? [tb.x + tb.w * worn[2], tb.y + tb.h * worn[3]] : spot(i);
-      const scale = worn ? worn[4] : layout === 'pair' ? .55 : layout === 'sort' || total(targets[i]) > 1 ? .62 : 0;
+      const [tx, ty, fit] = worn ? [tb.x + tb.w * worn[2], tb.y + tb.h * worn[3]] : spot(i, piece.key);
+      const scale = fit ? fit : worn ? worn[4] : layout === 'pair' ? .55 : layout === 'sort' || total(targets[i]) > 1 ? .62 : 0;
       p.style.transform = `translate(${tx - home.cx}px, ${ty - home.cy}px)${scale ? ` scale(${scale})` : ''}`;
       p.classList.add('done');
       got[i][piece.key] = (got[i][piece.key] ?? 0) + 1;

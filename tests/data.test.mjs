@@ -7,7 +7,7 @@ import { lines } from '../tools/lines.mjs';
 import { all } from '../js/core/hangul.js';
 import { FOOD } from '../js/engine/order.js';
 globalThis.localStorage = { getItem: () => null, setItem() {} };
-const { build } = await import('../js/core/firstsound.js');
+const builders = { firstsound: await import('../js/core/firstsound.js'), makeletter: await import('../js/core/makeletter.js') };
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
@@ -32,10 +32,9 @@ const check = {
     r.targets.forEach(t => Object.entries(t.need).forEach(([k, n]) => { need[k] = (need[k] ?? 0) + n; }));
     assert.ok(Object.keys(need).length);
     Object.entries(need).forEach(([k, n]) => assert.ok(r.pieces.filter(p => p.key === k).length >= n, k));
-    if (r.layout === 'syl') {
-      const [c, v] = split(r.goal);
-      assert.deepEqual(['c', 'v'].map(k => r.pieces.find(p => p.key === k).pic), [c, v]);
-      assert.equal(r.vowel, 'ㅗㅛㅜㅠㅡ'.includes(v) ? 'below' : 'right');
+    if (r.layout === 'syl') { // 칸마다 글자 하나: 칸 조각 = 그 글자의 자모, 모든 조각 key가 겹치지 않게 칸 수만큼
+      assert.equal(r.targets.length, r.two ? 2 : 1);
+      r.targets.forEach((t, i) => assert.equal(t.slots.map(x => x.key).sort().join(''), [...split(r.two ? r.goal[i] : r.goal)].filter(Boolean).sort().join('')));
       assert.ok(r.word.includes(r.goal));
     }
   },
@@ -61,13 +60,13 @@ for (const g of index) {
   const def = json(`games/${g.id}.json`);
   for (const k of ['id', 'title', 'category', 'engine']) assert.equal(def[k], g[k], `${g.id} ${k}`);
   assert.ok(CATS.includes(g.category) && check[g.engine], g.id);
-  const sets = def.stages ? [all()] : def.cards ? def.cards.map((_, i) => build(def, i + 1)) : def.levels ?? def.themes ?? [def.rounds];
+  const sets = def.stages ? [all()] : def.cards ? def.cards.map((_, i) => builders[def.builder].build(def, i + 1)) : def.levels ?? def.themes ?? [def.rounds];
   sets.forEach(s => assert.ok(def.passScore >= 0 && def.passScore <= s.length, g.id));
   sets.flat().forEach((r, i) => {
     try {
       if (g.engine !== 'write') assert.ok(r.prompt.say && (def.silentHint || r.hint.say));
       check[g.engine](r);
-      if (def.cards) { const n = def.cards[sets.findIndex(x => x.includes(r))]; assert.equal(r.items.length, n); assert.equal(new Set(r.items.map(x => x.word)).size, n); }
+      if (def.builder === 'firstsound') { const n = def.cards[sets.findIndex(x => x.includes(r))]; assert.equal(r.items.length, n); assert.equal(new Set(r.items.map(x => x.word)).size, n); }
     } catch (e) { e.message = `${g.id} ${i + 1}번 문제: ${e.message}`; throw e; }
   });
 }
