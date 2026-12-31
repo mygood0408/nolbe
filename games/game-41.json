@@ -1,15 +1,283 @@
 {
-  "id": "game-41",
-  "title": "반대말 찾기",
-  "category": "글",
-  "engine": "A",
-  "orientation": ["landscape"],
-  "passScore": 4,
-  "rounds": [
-    {"prompt":{"say":"크다의 반대말은 무엇일까?"},"hint":{"say":"개미는 어떨까?"},"praise":{"say":"맞아! 크다의 반대는 작다!"},"target":"<span class=\"t\">🐘</span><b>크다</b>","items":[{"pic":"🐜","word":"작다","answer":true},{"pic":"🌹","word":"예쁘다"},{"pic":"🍯","word":"달다"}]},
-    {"prompt":{"say":"뜨겁다의 반대말은 무엇일까?"},"hint":{"say":"얼음을 만지면 어떨까?"},"praise":{"say":"맞아! 뜨겁다의 반대는 차갑다!"},"target":"<span class=\"t\">🔥</span><b>뜨겁다</b>","items":[{"pic":"🧊","word":"차갑다","answer":true},{"pic":"🐘","word":"크다"},{"pic":"⭐","word":"빛나다"}]},
-    {"prompt":{"say":"빠르다의 반대말은 무엇일까?"},"hint":{"say":"거북이는 어떻게 걸을까?"},"praise":{"say":"맞아! 빠르다의 반대는 느리다!"},"target":"<span class=\"t\">🚀</span><b>빠르다</b>","items":[{"pic":"🐢","word":"느리다","answer":true},{"pic":"🎈","word":"가볍다"},{"pic":"🍋","word":"시다"}]},
-    {"prompt":{"say":"낮의 반대말은 무엇일까?"},"hint":{"say":"달님이 뜨는 때야."},"praise":{"say":"맞아! 낮의 반대는 밤!"},"target":"<span class=\"t\">☀️</span><b>낮</b>","items":[{"pic":"🌙","word":"밤","answer":true},{"pic":"🌧️","word":"비"},{"pic":"🌸","word":"봄"}]},
-    {"prompt":{"say":"웃다의 반대말은 무엇일까?"},"hint":{"say":"눈물이 뚝뚝 나는 얼굴이야."},"praise":{"say":"맞아! 웃다의 반대는 울다!"},"target":"<span class=\"t\">😀</span><b>웃다</b>","items":[{"pic":"😢","word":"울다","answer":true},{"pic":"😴","word":"자다"},{"pic":"😋","word":"먹다"}]}
-  ]
+ "id": "game-41",
+ "title": "반대말 찾기",
+ "category": "글",
+ "engine": "A",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 4,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "크다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "개미는 어떨까?"
+   },
+   "praise": {
+    "say": "맞아! 크다의 반대는 작다!"
+   },
+   "target": "<span class=\"t\">🐘</span><b>크다</b>",
+   "items": [
+    {
+     "pic": "🐜",
+     "word": "작다",
+     "answer": true
+    },
+    {
+     "pic": "🌹",
+     "word": "예쁘다"
+    },
+    {
+     "pic": "🍯",
+     "word": "달다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "뜨겁다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "얼음을 만지면 어떨까?"
+   },
+   "praise": {
+    "say": "맞아! 뜨겁다의 반대는 차갑다!"
+   },
+   "target": "<span class=\"t\">🔥</span><b>뜨겁다</b>",
+   "items": [
+    {
+     "pic": "🧊",
+     "word": "차갑다",
+     "answer": true
+    },
+    {
+     "pic": "🐘",
+     "word": "크다"
+    },
+    {
+     "pic": "⭐",
+     "word": "빛나다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "빠르다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "거북이는 어떻게 걸을까?"
+   },
+   "praise": {
+    "say": "맞아! 빠르다의 반대는 느리다!"
+   },
+   "target": "<span class=\"t\">🚀</span><b>빠르다</b>",
+   "items": [
+    {
+     "pic": "🐢",
+     "word": "느리다",
+     "answer": true
+    },
+    {
+     "pic": "🎈",
+     "word": "가볍다"
+    },
+    {
+     "pic": "🍋",
+     "word": "시다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "낮의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "달님이 뜨는 때야."
+   },
+   "praise": {
+    "say": "맞아! 낮의 반대는 밤!"
+   },
+   "target": "<span class=\"t\">☀️</span><b>낮</b>",
+   "items": [
+    {
+     "pic": "🌙",
+     "word": "밤",
+     "answer": true
+    },
+    {
+     "pic": "🌧️",
+     "word": "비"
+    },
+    {
+     "pic": "🌸",
+     "word": "봄"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "웃다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "눈물이 뚝뚝 나는 얼굴이야."
+   },
+   "praise": {
+    "say": "맞아! 웃다의 반대는 울다!"
+   },
+   "target": "<span class=\"t\">😀</span><b>웃다</b>",
+   "items": [
+    {
+     "pic": "😢",
+     "word": "울다",
+     "answer": true
+    },
+    {
+     "pic": "😴",
+     "word": "자다"
+    },
+    {
+     "pic": "😋",
+     "word": "먹다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "높다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "산이 아니라 작은 집이야."
+   },
+   "praise": {
+    "say": "맞아! 높다의 반대는 낮다!"
+   },
+   "target": "<span class=\"t\">🏔️</span><b>높다</b>",
+   "items": [
+    {
+     "pic": "🏠",
+     "word": "낮다",
+     "answer": true
+    },
+    {
+     "pic": "🌹",
+     "word": "예쁘다"
+    },
+    {
+     "pic": "🍯",
+     "word": "달다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "무겁다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "깃털은 어떨까?"
+   },
+   "praise": {
+    "say": "맞아! 무겁다의 반대는 가볍다!"
+   },
+   "target": "<span class=\"t\">🪨</span><b>무겁다</b>",
+   "items": [
+    {
+     "pic": "🪶",
+     "word": "가볍다",
+     "answer": true
+    },
+    {
+     "pic": "🔥",
+     "word": "뜨겁다"
+    },
+    {
+     "pic": "🐘",
+     "word": "크다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "길다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "작은 애벌레를 봐."
+   },
+   "praise": {
+    "say": "맞아! 길다의 반대는 짧다!"
+   },
+   "target": "<span class=\"t\">🐍</span><b>길다</b>",
+   "items": [
+    {
+     "pic": "🐛",
+     "word": "짧다",
+     "answer": true
+    },
+    {
+     "pic": "🧊",
+     "word": "차갑다"
+    },
+    {
+     "pic": "⭐",
+     "word": "빛나다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "밝다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "깜깜한 밤은 어떨까?"
+   },
+   "praise": {
+    "say": "맞아! 밝다의 반대는 어둡다!"
+   },
+   "target": "<span class=\"t\">☀️</span><b>밝다</b>",
+   "items": [
+    {
+     "pic": "🌑",
+     "word": "어둡다",
+     "answer": true
+    },
+    {
+     "pic": "🐜",
+     "word": "작다"
+    },
+    {
+     "pic": "🍯",
+     "word": "달다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "열다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "문을 꽝 하고 닫는 모습이야."
+   },
+   "praise": {
+    "say": "맞아! 열다의 반대는 닫다!"
+   },
+   "target": "<span class=\"t\">🚪</span><b>열다</b>",
+   "items": [
+    {
+     "pic": "🔒",
+     "word": "닫다",
+     "answer": true
+    },
+    {
+     "pic": "🐘",
+     "word": "크다"
+    },
+    {
+     "pic": "🔥",
+     "word": "뜨겁다"
+    }
+   ]
+  }
+ ],
+ "play": 5
 }

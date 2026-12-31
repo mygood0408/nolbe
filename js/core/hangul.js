@@ -23,7 +23,7 @@ const SHAPES = [
 const eul = w => ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '을' : '를');
 const shapeRound = ([name, pts]) => ({
   item: name, lines: [pts],
-  prompt: { say: `${name}${eul(name)} 따라 그어 볼까?` }, hint: { say: '초록 동그라미에서 시작해서 화살표 쪽으로 가 봐.' }, praise: { say: '우와, 잘 그었어!' },
+  prompt: { say: `${name}${eul(name)} 따라 그어 볼까?` }, hint: { say: '번호 동그라미에서 시작해서 점선 화살표를 따라가 봐.' }, praise: { say: '우와, 잘 그었어!' },
 });
 const writeRound = item => ({ item, pick: [item] });
 
@@ -49,7 +49,12 @@ export function rounds(s) {
   set('hangul.stage', s);
   if (s === 6) return [{ name: true, pick: WORDS.slice(0, 8), item: 'name', assist: level('name') }];
   const left = ITEMS[s].filter(i => !done(s, i));
-  const chosen = (left.length ? left : [...ITEMS[s]].sort(() => Math.random() - .5)).slice(0, PER);
+  // 다시 하면 지난번과 다른 것이 나온다: 지난번에 쓴 것은 빼고 (모자라면 어쩔 수 없이 포함)
+  const last = get(`hangul.last.${s}`, []);
+  const fresh = left.filter(i => !last.includes(i));
+  const pool = fresh.length >= PER ? fresh : left;
+  const chosen = (pool.length ? pool : [...ITEMS[s]].sort(() => Math.random() - .5)).slice(0, PER);
+  set(`hangul.last.${s}`, chosen);
   return chosen.map(item => {
     const intro = get(`hangul.streak.${item}`, 0) === 'down' ? AGAIN : undefined;
     return { ...round(s, item), assist: level(item), intro };

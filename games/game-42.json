@@ -1,15 +1,273 @@
 {
-  "id": "game-42",
-  "title": "수수께끼",
-  "category": "글",
-  "engine": "A",
-  "orientation": ["landscape"],
-  "passScore": 4,
-  "rounds": [
-    {"prompt":{"say":"코가 손처럼 길어요. 나는 누구일까?"},"hint":{"say":"몸집이 아주 큰 동물이야."},"praise":{"say":"딩동댕! 코끼리!"},"items":[{"pic":"🐘","word":"코끼리","answer":true},{"pic":"🐰","word":"토끼"},{"pic":"🐷","word":"돼지"}]},
-    {"prompt":{"say":"비가 올 때 쓰고 나가요. 나는 무엇일까?"},"hint":{"say":"손잡이를 잡고 활짝 펴."},"praise":{"say":"딩동댕! 우산!"},"items":[{"pic":"☂️","word":"우산","answer":true},{"pic":"👓","word":"안경"},{"pic":"🎒","word":"가방"}]},
-    {"prompt":{"say":"노랗고 길어요. 껍질을 벗겨 먹어요. 무엇일까?"},"hint":{"say":"원숭이가 좋아해."},"praise":{"say":"딩동댕! 바나나!"},"items":[{"pic":"🍌","word":"바나나","answer":true},{"pic":"🍇","word":"포도"},{"pic":"🍉","word":"수박"}]},
-    {"prompt":{"say":"집을 등에 지고 느릿느릿 기어가요. 누구일까?"},"hint":{"say":"비 오는 날 풀잎에서 만나."},"praise":{"say":"딩동댕! 달팽이!"},"items":[{"pic":"🐌","word":"달팽이","answer":true},{"pic":"🐝","word":"꿀벌"},{"pic":"🐸","word":"개구리"}]},
-    {"prompt":{"say":"불이 나면 삐뽀삐뽀 달려가요. 무엇일까?"},"hint":{"say":"빨간색 자동차야."},"praise":{"say":"딩동댕! 소방차!"},"items":[{"pic":"🚒","word":"소방차","answer":true},{"pic":"🚌","word":"버스"},{"pic":"🚜","word":"트랙터"}]}
-  ]
+ "id": "game-42",
+ "title": "수수께끼",
+ "category": "글",
+ "engine": "A",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 4,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "코가 손처럼 길어요. 나는 누구일까?"
+   },
+   "hint": {
+    "say": "몸집이 아주 큰 동물이야."
+   },
+   "praise": {
+    "say": "딩동댕! 코끼리!"
+   },
+   "items": [
+    {
+     "pic": "🐘",
+     "word": "코끼리",
+     "answer": true
+    },
+    {
+     "pic": "🐰",
+     "word": "토끼"
+    },
+    {
+     "pic": "🐷",
+     "word": "돼지"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "비가 올 때 쓰고 나가요. 나는 무엇일까?"
+   },
+   "hint": {
+    "say": "손잡이를 잡고 활짝 펴."
+   },
+   "praise": {
+    "say": "딩동댕! 우산!"
+   },
+   "items": [
+    {
+     "pic": "☂️",
+     "word": "우산",
+     "answer": true
+    },
+    {
+     "pic": "👓",
+     "word": "안경"
+    },
+    {
+     "pic": "🎒",
+     "word": "가방"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "노랗고 길어요. 껍질을 벗겨 먹어요. 무엇일까?"
+   },
+   "hint": {
+    "say": "원숭이가 좋아해."
+   },
+   "praise": {
+    "say": "딩동댕! 바나나!"
+   },
+   "items": [
+    {
+     "pic": "🍌",
+     "word": "바나나",
+     "answer": true
+    },
+    {
+     "pic": "🍇",
+     "word": "포도"
+    },
+    {
+     "pic": "🍉",
+     "word": "수박"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "집을 등에 지고 느릿느릿 기어가요. 누구일까?"
+   },
+   "hint": {
+    "say": "비 오는 날 풀잎에서 만나."
+   },
+   "praise": {
+    "say": "딩동댕! 달팽이!"
+   },
+   "items": [
+    {
+     "pic": "🐌",
+     "word": "달팽이",
+     "answer": true
+    },
+    {
+     "pic": "🐝",
+     "word": "꿀벌"
+    },
+    {
+     "pic": "🐸",
+     "word": "개구리"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "불이 나면 삐뽀삐뽀 달려가요. 무엇일까?"
+   },
+   "hint": {
+    "say": "빨간색 자동차야."
+   },
+   "praise": {
+    "say": "딩동댕! 소방차!"
+   },
+   "items": [
+    {
+     "pic": "🚒",
+     "word": "소방차",
+     "answer": true
+    },
+    {
+     "pic": "🚌",
+     "word": "버스"
+    },
+    {
+     "pic": "🚜",
+     "word": "트랙터"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "멍멍 짖고 꼬리를 흔들어요. 나는 누구일까?"
+   },
+   "hint": {
+    "say": "집을 지켜 주는 친구야."
+   },
+   "praise": {
+    "say": "딩동댕! 강아지!"
+   },
+   "items": [
+    {
+     "pic": "🐶",
+     "word": "강아지",
+     "answer": true
+    },
+    {
+     "pic": "🐱",
+     "word": "고양이"
+    },
+    {
+     "pic": "🐮",
+     "word": "소"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "깜깜한 밤하늘에서 반짝반짝 빛나요. 무엇일까?"
+   },
+   "hint": {
+    "say": "밤에만 볼 수 있어."
+   },
+   "praise": {
+    "say": "딩동댕! 별!"
+   },
+   "items": [
+    {
+     "pic": "⭐",
+     "word": "별",
+     "answer": true
+    },
+    {
+     "pic": "🌈",
+     "word": "무지개"
+    },
+    {
+     "pic": "☀️",
+     "word": "해"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "빨갛고 동글동글 아삭하게 먹어요. 무엇일까?"
+   },
+   "hint": {
+    "say": "껍질이 빨간 과일이야."
+   },
+   "praise": {
+    "say": "딩동댕! 사과!"
+   },
+   "items": [
+    {
+     "pic": "🍎",
+     "word": "사과",
+     "answer": true
+    },
+    {
+     "pic": "🍌",
+     "word": "바나나"
+    },
+    {
+     "pic": "🍇",
+     "word": "포도"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "양치할 때 쓰고 거품이 나요. 무엇일까?"
+   },
+   "hint": {
+    "say": "입 안을 깨끗하게 해 줘."
+   },
+   "praise": {
+    "say": "딩동댕! 칫솔!"
+   },
+   "items": [
+    {
+     "pic": "🪥",
+     "word": "칫솔",
+     "answer": true
+    },
+    {
+     "pic": "🥄",
+     "word": "숟가락"
+    },
+    {
+     "pic": "✏️",
+     "word": "연필"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "물속에서 헤엄치고 지느러미가 있어요. 나는 누구일까?"
+   },
+   "hint": {
+    "say": "바다나 강에 살아."
+   },
+   "praise": {
+    "say": "딩동댕! 물고기!"
+   },
+   "items": [
+    {
+     "pic": "🐟",
+     "word": "물고기",
+     "answer": true
+    },
+    {
+     "pic": "🐦",
+     "word": "새"
+    },
+    {
+     "pic": "🐸",
+     "word": "개구리"
+    }
+   ]
+  }
+ ],
+ "play": 5
 }

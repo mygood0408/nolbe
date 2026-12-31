@@ -1,15 +1,263 @@
 {
-  "id": "game-08",
-  "title": "그림자 짝",
-  "category": "관찰·집중",
-  "engine": "A",
-  "orientation": ["landscape"],
-  "passScore": 4,
-  "rounds": [
-    {"prompt":{"say":"코끼리 그림자는 어느 것일까?"},"hint":{"say":"코가 아주 긴 그림자를 찾아봐."},"shadow":true,"target":"<span class=\"t\">🐘</span>","items":[{"pic":"🐘","label":"코끼리 그림자","answer":true},{"pic":"🦒","label":"기린 그림자"},{"pic":"🐇","label":"토끼 그림자"}]},
-    {"prompt":{"say":"비행기 그림자를 찾아줘!"},"hint":{"say":"날개가 달린 그림자야."},"shadow":true,"target":"<span class=\"t\">✈️</span>","items":[{"pic":"✈️","label":"비행기 그림자","answer":true},{"pic":"🚗","label":"자동차 그림자"},{"pic":"⛵","label":"돛단배 그림자"}]},
-    {"prompt":{"say":"바나나 그림자는 어디 있을까?"},"hint":{"say":"길고 휘어진 그림자야."},"shadow":true,"target":"<span class=\"t\">🍌</span>","items":[{"pic":"🍌","label":"바나나 그림자","answer":true},{"pic":"🍎","label":"사과 그림자"},{"pic":"🍇","label":"포도 그림자"}]},
-    {"prompt":{"say":"나비 그림자를 찾아볼까?"},"hint":{"say":"날개가 활짝 펴진 그림자야."},"shadow":true,"target":"<span class=\"t\">🦋</span>","items":[{"pic":"🦋","label":"나비 그림자","answer":true},{"pic":"🐟","label":"물고기 그림자"},{"pic":"🐌","label":"달팽이 그림자"}]},
-    {"prompt":{"say":"우산 그림자는 어느 것일까?"},"hint":{"say":"위가 둥글고 손잡이가 달린 그림자야."},"shadow":true,"target":"<span class=\"t\">☂️</span>","items":[{"pic":"☂️","label":"우산 그림자","answer":true},{"pic":"🌲","label":"나무 그림자"},{"pic":"🔑","label":"열쇠 그림자"}]}
-  ]
+ "id": "game-08",
+ "title": "그림자 짝",
+ "category": "관찰·집중",
+ "engine": "A",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 4,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "코끼리 그림자는 어느 것일까?"
+   },
+   "hint": {
+    "say": "코가 아주 긴 그림자를 찾아봐."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">🐘</span>",
+   "items": [
+    {
+     "pic": "🐘",
+     "label": "코끼리 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🦒",
+     "label": "기린 그림자"
+    },
+    {
+     "pic": "🐇",
+     "label": "토끼 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "비행기 그림자를 찾아줘!"
+   },
+   "hint": {
+    "say": "날개가 달린 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">✈️</span>",
+   "items": [
+    {
+     "pic": "✈️",
+     "label": "비행기 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🚗",
+     "label": "자동차 그림자"
+    },
+    {
+     "pic": "⛵",
+     "label": "돛단배 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "바나나 그림자는 어디 있을까?"
+   },
+   "hint": {
+    "say": "길고 휘어진 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">🍌</span>",
+   "items": [
+    {
+     "pic": "🍌",
+     "label": "바나나 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🍎",
+     "label": "사과 그림자"
+    },
+    {
+     "pic": "🍇",
+     "label": "포도 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "나비 그림자를 찾아볼까?"
+   },
+   "hint": {
+    "say": "날개가 활짝 펴진 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">🦋</span>",
+   "items": [
+    {
+     "pic": "🦋",
+     "label": "나비 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🐟",
+     "label": "물고기 그림자"
+    },
+    {
+     "pic": "🐌",
+     "label": "달팽이 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "우산 그림자는 어느 것일까?"
+   },
+   "hint": {
+    "say": "위가 둥글고 손잡이가 달린 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">☂️</span>",
+   "items": [
+    {
+     "pic": "☂️",
+     "label": "우산 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🌲",
+     "label": "나무 그림자"
+    },
+    {
+     "pic": "🔑",
+     "label": "열쇠 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "사자 그림자는 어느 것일까?"
+   },
+   "hint": {
+    "say": "갈기가 있는 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">🦁</span>",
+   "items": [
+    {
+     "pic": "🦁",
+     "label": "사자 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🐢",
+     "label": "거북이 그림자"
+    },
+    {
+     "pic": "🐧",
+     "label": "펭귄 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "나무 그림자는 어느 것일까?"
+   },
+   "hint": {
+    "say": "잎이 동그랗게 퍼진 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">🌳</span>",
+   "items": [
+    {
+     "pic": "🌳",
+     "label": "나무 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🏠",
+     "label": "집 그림자"
+    },
+    {
+     "pic": "🚗",
+     "label": "자동차 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "꽃 그림자는 어느 것일까?"
+   },
+   "hint": {
+    "say": "꽃잎이 활짝 핀 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">🌸</span>",
+   "items": [
+    {
+     "pic": "🌸",
+     "label": "꽃 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🍄",
+     "label": "버섯 그림자"
+    },
+    {
+     "pic": "🌵",
+     "label": "선인장 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "자전거 그림자는 어느 것일까?"
+   },
+   "hint": {
+    "say": "바퀴가 두 개인 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">🚲</span>",
+   "items": [
+    {
+     "pic": "🚲",
+     "label": "자전거 그림자",
+     "answer": true
+    },
+    {
+     "pic": "⛵",
+     "label": "돛단배 그림자"
+    },
+    {
+     "pic": "🎈",
+     "label": "풍선 그림자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "고래 그림자는 어느 것일까?"
+   },
+   "hint": {
+    "say": "물을 뿜는 큰 그림자야."
+   },
+   "shadow": true,
+   "target": "<span class=\"t\">🐋</span>",
+   "items": [
+    {
+     "pic": "🐋",
+     "label": "고래 그림자",
+     "answer": true
+    },
+    {
+     "pic": "🦆",
+     "label": "오리 그림자"
+    },
+    {
+     "pic": "🦋",
+     "label": "나비 그림자"
+    }
+   ]
+  }
+ ],
+ "play": 5
 }

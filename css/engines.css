@@ -115,7 +115,6 @@
 .ew .ink { stroke: #E64A3B; }
 .ew .go { outline: none; }
 .ew .go circle { fill: #2E8B57; stroke: #FFFFFF; stroke-width: 4; }
-.ew .go path { fill: none; stroke: #FFFFFF; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .ew .go.hl circle { animation: pulse .6s ease-in-out infinite alternate; stroke: var(--focus); stroke-width: 8; }
 @keyframes pulse { to { transform: scale(1.6); } }
 
@@ -257,7 +256,15 @@
 .ew .end circle { fill: #E0412F; stroke: #FFFFFF; stroke-width: 4; }
 .ew .ord circle { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
 .ew .ord text { font-size: 22px; font-weight: 800; text-anchor: middle; fill: var(--ink); }
-.ew .demo { pointer-events: none; font-size: 56px; text-anchor: middle; }
+/* 모눈종이 바탕, 칸 안 십자 점선, 쓰는 방향을 보여 주는 움직이는 점선 화살표, 순서 번호 */
+.ew .paper { stroke: #E8D5BC; stroke-width: 4; }
+.ew .gl { stroke: #D9C7AA; stroke-width: 3; stroke-dasharray: 12 12; pointer-events: none; }
+.ew .flow { stroke: #1A6FC0; stroke-dasharray: 16 14; animation: flow .9s linear infinite; pointer-events: none; }
+.ew .head { fill: #1A6FC0; pointer-events: none; }
+@keyframes flow { to { stroke-dashoffset: -30; } }
+.ew .go text { font-size: 30px; font-weight: 800; text-anchor: middle; fill: #FFFFFF; pointer-events: none; }
+.ew .ord circle { r: 20px; }
+.ew .ord text { font-size: 26px; }
 /* 한글 정거장 */
 .stations { position: absolute; left: 40px; right: 40px; top: 100px; display: flex; justify-content: space-between; }
 .stations::before { content: ''; position: absolute; left: 40px; right: 40px; top: 82px; height: 16px; background: #8A5A2B; }

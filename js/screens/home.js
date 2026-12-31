@@ -4,6 +4,10 @@ import { hasPlayed, hasPin, BOOK_SIZE } from '../core/progress.js';
 import { go, GAMES } from '../main.js';
 import { say, LINES } from '../core/voice.js';
 import { askPin } from './lock.js';
+import { LEVELED } from '../core/levels.js';
+import { progress } from '../core/ability.js';
+import { STAGES, stage as hangulStage } from '../core/hangul.js';
+import { set } from '../core/store.js';
 
 // [분류 이름(games.json의 category), 그림, 눌렀을 때 읽는 말 번호는 순서와 같다]
 const CATS = [['수', '🔢'], ['글', '🔤'], ['관찰·집중', '🔍'], ['논리·순서', '🧩'], ['마음·표현', '💗']];
@@ -23,7 +27,7 @@ export default function home(root) {
     else if (b.classList.contains('soon')) say(LINES.soon);
     else if (b.classList.contains('back')) { cat = null; home(root); }
   };
-  if (cat !== null) return;
+  if (cat !== null) { longPress(scr); return; }
   say(LINES.home);
 
   // 부모 설정: 3초 길게 누르기 (비밀번호를 정해 두었으면 비밀번호도 확인)
@@ -57,4 +61,40 @@ function tiles() {
   <div class="tiles">${list.map(g => `<button class="tile" data-id="${g.id}">${hasPlayed(g.id) ? '<span class="star">⭐</span>' : ''}<span class="ic">${g.icon}</span><span class="nm">${g.title}</span></button>`).join('')}${
     '<button class="soon" aria-label="곧 만나요"><span>🐰</span></button>'.repeat(Math.max(0, SLOTS - list.length))}</div>
   </div>`;
+}
+
+// 단계가 있는 게임 타일을 꾹 누르면 단계를 고른다. 한글 따라 쓰기는 역(1~6단계), 나머지는 자동 또는 1~N단계
+function longPress(scr) {
+  let timer, held = false;
+  const cancel = () => clearTimeout(timer);
+  scr.addEventListener('contextmenu', e => e.target.closest('.tile') && e.preventDefault());
+  scr.addEventListener('click', e => { if (held) { held = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  scr.addEventListener('pointerdown', e => {
+    const t = e.target.closest('.tile');
+    const id = t?.dataset.id.slice(5);
+    if (!t || !(id in LEVELED || id === '19')) return;
+    timer = setTimeout(() => { held = true; levelSheet(scr, t.dataset.id, id); }, 600);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach(ev => scr.addEventListener(ev, e => {
+    if (ev !== 'pointermove' || e.target.closest('.tile') === null) cancel();
+    if (ev === 'pointerup' || ev === 'pointercancel') setTimeout(() => { held = false; }, 150); // 손을 뗄 때 오는 클릭 한 번만 막는다
+  }));
+}
+
+function levelSheet(scr, gid, id) {
+  const g = GAMES.find(x => x.id === gid), isHangul = id === '19';
+  const now = isHangul ? hangulStage() : get(`app.level.${id}`, 0);
+  const opts = isHangul ? STAGES.map(([pic, name], i) => [i + 1, `${pic} ${name}`]) : [[0, '자동'], ...Array.from({ length: LEVELED[id][1] }, (_, i) => [i + 1, `${i + 1}단계`])];
+  const p = isHangul ? null : progress(id);
+  const ov = document.createElement('div');
+  ov.className = 'ov lvl';
+  ov.innerHTML = `<div class="card"><h2>${g.icon} ${g.title}</h2><p>${isHangul ? '어느 역에서 시작할까?' : `단계를 골라 보세요${p ? `<br><small>자동: 지금 ${p.lv}단계 (${p.n}/10)</small>` : ''}`}</p>
+    <div class="seg wrap">${opts.map(([v, label]) => `<button data-v="${v}" class="${v === now ? 'on' : ''}">${label}</button>`).join('')}</div>
+    <button class="big" data-close>닫기</button></div>`;
+  ov.onclick = e => {
+    const b = e.target.closest('button');
+    if (b?.dataset.v !== undefined) { isHangul ? set('hangul.stage', +b.dataset.v) : set(`app.level.${id}`, +b.dataset.v); ov.remove(); }
+    else if (b || e.target === ov) ov.remove();
+  };
+  scr.append(ov);
 }

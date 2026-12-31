@@ -8,6 +8,7 @@ import { say } from '../core/voice.js';
 import { START_HERE } from '../core/hangul.js';
 
 const STEP = 8; // 300칸 기준 점 간격
+const REACH = 10; // 한 번에 앞으로 갈 수 있는 점 수
 const NOTES = ['C', 'D', 'E', 'G', 'A'];
 
 const eul = w => (split(w.at(-1))?.[2] ? '을' : '를');
@@ -26,7 +27,7 @@ export function prepare(round) {
 export const NAME_ASK = '내 이름을 써 볼까?', NAME_DONE = '이름을 잘 썼어!';
 export function phrases(text) {
   const read = NAME[text] ?? text;
-  return { prompt: { say: `${read}${eul(read)} 따라 써 볼까?` }, hint: { say: '초록 동그라미에서 시작해서 화살표 쪽으로 가 봐.' }, praise: { say: `${read}! 잘 썼어!` } };
+  return { prompt: { say: `${read}${eul(read)} 따라 써 볼까?` }, hint: { say: '번호 동그라미에서 시작해서 점선 화살표를 따라가 봐.' }, praise: { say: `${read}! 잘 썼어!` } };
 }
 
 // 꺾은선을 STEP 간격의 점으로
@@ -58,23 +59,29 @@ export function mount(el, round, onAnswer) {
     const l = lines[si], sw = cell * .075;
     // 보조 수준: 1 전부, 2 점선, 3 흐린 점선과 시작점, 4 빈 칸. 힌트를 누르면 1로 보여 준다
     const a = hinting && assist > 1 ? 1 : assist;
-    const dot = (p, cls, label = '') => `<g class="${cls}" transform="translate(${p})"><circle r="${sw * .7}"/>${label && `<text dy=".35em">${label}</text>`}</g>`;
-    const arrow = () => {
-      const p = px(l.c, l.pts[idx]), q = px(l.c, l.pts[Math.min(idx + 5, l.pts.length - 1)]);
-      const t = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
-      return `<g class="go${hinting || lost ? ' hl' : ''}" transform="translate(${p}) rotate(${t})"><circle r="${sw * .95}"/>${a < 3 ? `<path d="M${-sw * .35} ${-sw * .45} L${sw * .45} 0 L${-sw * .35} ${sw * .45}"/>` : ''}</g>`;
+    const no = q => lines.filter(x => x.c === q.c).indexOf(q) + 1; // 글자마다 1번, 2번…
+    const dot = (p, cls, label = '') => `<g class="${cls}" transform="translate(${p})"><circle r="${sw * .75}"/>${label && `<text dy=".35em">${label}</text>`}</g>`;
+    // 쓸 방향: 남은 길을 따라 흐르는 점선과 끝의 화살촉 (손가락 그림 대신)
+    const flow = () => {
+      const rest = l.pts.slice(idx), [p, q] = [px(l.c, rest.at(-2) ?? rest[0]), px(l.c, rest.at(-1))];
+      const t = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI, h = sw * 1.1;
+      return `<polyline class="flow" stroke-width="${sw * .4}" points="${str(l, rest)}"/><path class="head" transform="translate(${q}) rotate(${t})" d="M${-h} ${-h * .8} L${h * .5} 0 L${-h} ${h * .8} Z"/>`;
     };
-    const demo = () => `<g class="demo"><text dy="1em">👆</text><animateMotion dur="2.4s" repeatCount="indefinite" path="M${l.pts.map(p => px(l.c, p).join(' ')).join(' L')}"/></g>`;
-    svg.innerHTML = chars.map((_, c) => {
-      const [x, y] = px(c, [0, 0]);
-      return `<rect class="cell${l && l.c === c ? ' on' : ''}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="24"/>`;
-    }).join('')
+    const [px0, py0, pw, ph] = [ox - 26, oy - 26, chars.length * cell + (chars.length - 1) * 12 + 52, cell + 52];
+    svg.innerHTML = `<defs><pattern id="gp" width="${cell / 6}" height="${cell / 6}" patternUnits="userSpaceOnUse"><path d="M${cell / 6} 0H0V${cell / 6}" fill="none" stroke="#EADFCB" stroke-width="2"/></pattern></defs>`
+      + `<rect class="paper" x="${px0}" y="${py0}" width="${pw}" height="${ph}" rx="30" fill="url(#gp)"/>`
+      + chars.map((_, c) => {
+        const [x, y] = px(c, [0, 0]);
+        return `<rect class="cell${l && l.c === c ? ' on' : ''}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="24"/>`
+          + `<line class="gl" x1="${x + cell / 2}" y1="${y + 8}" x2="${x + cell / 2}" y2="${y + cell - 8}"/><line class="gl" x1="${x + 8}" y1="${y + cell / 2}" x2="${x + cell - 8}" y2="${y + cell / 2}"/>`;
+      }).join('')
       + (a < 4 || !l ? lines.map(q => `<polyline class="road d${a}" stroke-width="${a < 2 ? sw * 1.5 : sw}" points="${str(q, q.pts)}"/>`).join('') : '')
       + lines.slice(0, si).map(q => `<polyline class="ink" stroke-width="${sw}" points="${str(q, q.pts)}"/>`).join('')
       + (l && idx ? `<polyline class="ink" stroke-width="${sw}" points="${str(l, l.pts.slice(0, idx + 1))}"/>` : '')
-      + (l && a === 1 ? dot(px(l.c, l.pts.at(-1)), 'end') + lines.slice(si + 1).map((q, k) => dot(px(q.c, q.pts[0]), 'ord', si + k + 2)).join('') : '')
-      + (l && (a < 4 || lost) ? arrow() : '')
-      + (l && a === 1 && !idx ? demo() : '')
+      + (l && a < 4 ? flow() : '')
+      // 쓰는 순서: 아직 안 쓴 획마다 시작점에 번호 (지금 획은 손가락 자리에서 번호가 따라간다)
+      + (l && a < 4 ? lines.slice(si + 1).map(q => dot(px(q.c, q.pts[0]), 'ord', no(q))).join('') : '')
+      + (l && (a < 4 || lost) ? `<g class="go${hinting || lost ? ' hl' : ''}" transform="translate(${px(l.c, l.pts[idx])})"><circle r="${sw * .95}"/><text dy=".35em">${no(l)}</text></g>` : '')
       // 숫자 게임: 다 쓰면 그 수만큼 그림이 하나씩 나타난다
       + (!l && round.pic ? Array.from({ length: +round.text }, (_, i) => `<text class="num" style="animation-delay:${i * .12}s" x="${920 + (i % 5) * 62}" y="${150 + Math.floor(i / 5) * 90}">${round.pic}</text>`).join('') : '');
   }
@@ -104,13 +111,18 @@ export function mount(el, round, onAnswer) {
     const closed = Math.hypot(l.pts[0][0] - l.pts.at(-1)[0], l.pts[0][1] - l.pts.at(-1)[1]) < 1;
     // 손가락 굵기만큼 봐준다. 동그라미는 한 번 누른 것만으로 다 채워지지 않게 크기에 맞춰 줄인다
     const size = Math.max(...l.pts.map(q => q[1])) - Math.min(...l.pts.map(q => q[1]));
-    let tol = Math.max(28, Math.min(48, cell * .14));
+    let tol = Math.max(22, Math.min(34, cell * .11));
     if (closed) tol = Math.min(tol, size * cell / 300 * .55);
     if (assist === 4) tol *= 1.5; // 길이 안 보이므로 더 봐준다
-    // ponytail: 길을 차례로 따라가는 판정이라 문서의 '80% 통과'보다 끝까지 가야 하는 점이 다르다. 실기기에서 어려우면 바꾼다
-    const near = q => { const [x, y] = px(l.c, q); return Math.hypot(p[0] - x, p[1] - y) < tol; };
-    if (!near(l.pts[idx])) return false;
-    while (idx < l.pts.length - 1 && near(l.pts[idx + 1])) idx++;
+    // 잉크는 손가락과 가장 가까운 길 위의 점까지만 간다: 선 밖으로 나가지 않고, 손가락보다 앞서 가지도 않는다.
+    // 한 번에 REACH점(약 80칸)까지만 앞으로 가므로 살짝 눌러서 한꺼번에 완성되지 않는다.
+    let best = -1, bd = tol;
+    for (let j = idx; j <= Math.min(idx + REACH, l.pts.length - 1); j++) {
+      const [x, y] = px(l.c, l.pts[j]), d = Math.hypot(p[0] - x, p[1] - y);
+      if (d < bd) { bd = d; best = j; }
+    }
+    if (best < 0) return false;
+    idx = best;
     if (idx === l.pts.length - 1) {
       drawing = false; // 다음 획은 손을 떼고 새로 시작한다
       si++; idx = 0;

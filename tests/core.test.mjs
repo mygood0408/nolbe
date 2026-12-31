@@ -111,6 +111,8 @@ Object.keys = real;
 // 14. 한글 단계: 순서대로 3개, 3번 성공하면 위로, 힌트 2번이면 아래로, 다 하면 다음 역
 const H = await import('../js/core/hangul.js');
 assert.deepEqual(H.rounds(2).map(r => r.item), ['아', '야', '어']);
+assert.deepEqual(H.rounds(2).map(r => r.item), ['여', '오', '요']); // 다시 하면 지난번과 다른 것
+set('hangul.last.2', []);
 for (let i = 0; i < 3; i++) H.report(2, { item: '아', assist: 1 }, false);
 assert.equal(get('hangul.assist.아'), 2);
 H.report(2, { item: '아', assist: 2 }, true);

@@ -3,7 +3,7 @@ import { createGame } from '../core/game.js';
 import { finishGame, md } from '../core/progress.js';
 import { say, LINES } from '../core/voice.js';
 import { sfx } from '../core/sound.js';
-import { get } from '../core/store.js';
+import { get, set } from '../core/store.js';
 import * as ability from '../core/ability.js';
 import { learnWritten } from '../core/learn.js';
 import { go, allowPortrait } from '../main.js';
@@ -54,6 +54,17 @@ function stations(root, meta) {
   say({ say: hangul.PICK_SAY });
 }
 
+// 문제가 더 많은 게임: 다시 하면 지난번에 낸 문제는 빼고 다른 문제를 낸다. 다 돌고 나면 처음부터 다시 섞는다.
+// 순서는 원래 순서를 지키고(쉬운 것 → 어려운 것), last 표시가 있는 문제("마지막이야!")는 뒤로 보낸다.
+function fresh(id, pool, play) {
+  const key = r => r.prompt?.say ?? JSON.stringify(r), mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+  const seen = get(`game.${id}.seen`, []);
+  const unseen = pool.filter(r => !seen.includes(key(r)));
+  const pickd = unseen.length >= play ? mix(unseen).slice(0, play) : [...unseen, ...mix(pool.filter(r => !unseen.includes(r))).slice(0, play - unseen.length)];
+  set(`game.${id}.seen`, unseen.length >= play ? [...seen, ...pickd.map(key)] : pickd.filter(r => !unseen.includes(r)).map(key));
+  return pickd.sort((a, b) => (a.last ? 1 : 0) - (b.last ? 1 : 0) || pool.indexOf(a) - pool.indexOf(b));
+}
+
 export default async function game(root, meta) {
   const def = await fetch(`games/${meta.id}.json`).then(r => r.json()).catch(() => null);
   if (!def) return go('home'); // 오프라인인데 저장된 파일도 없을 때
@@ -69,6 +80,7 @@ export default async function game(root, meta) {
   if (nLv) lv = ability.level(meta.id.slice(5), nLv);
   if (def.levels) def.rounds = def.levels[lv - 1];
   if (def.cards) def.rounds = { firstsound, makeletter, pairs }[def.builder].build(def, lv);
+  if (def.play && def.rounds.length > def.play) def.rounds = fresh(meta.id, def.rounds, def.play);
   if (engine.prepare) def.rounds = def.rounds.map(engine.prepare); // 판마다 달라지는 문제(한글 따라 쓰기)
   if (def.engine === 'write' && !def.stages) def.rounds = def.rounds.map(r => ({ ...r, item: `n${r.text}`, assist: hangul.assistOf(`n${r.text}`) }));
   const g = createGame(def);
