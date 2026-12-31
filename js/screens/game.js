@@ -28,6 +28,7 @@ import { pickLearned } from '../core/learn.js';
 import * as hangul from '../core/hangul.js';
 import * as firstsound from '../core/firstsound.js';
 import * as makeletter from '../core/makeletter.js';
+import * as pairs from '../core/pairs.js';
 
 const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers, find, friend, run, order };
 const HINT_MS = 4000;
@@ -67,7 +68,7 @@ export default async function game(root, meta) {
   const nLv = def.levels?.length ?? def.cards?.length ?? 0;
   if (nLv) lv = ability.level(meta.id.slice(5), nLv);
   if (def.levels) def.rounds = def.levels[lv - 1];
-  if (def.cards) def.rounds = { firstsound, makeletter }[def.builder].build(def, lv);
+  if (def.cards) def.rounds = { firstsound, makeletter, pairs }[def.builder].build(def, lv);
   if (engine.prepare) def.rounds = def.rounds.map(engine.prepare); // 판마다 달라지는 문제(한글 따라 쓰기)
   if (def.engine === 'write' && !def.stages) def.rounds = def.rounds.map(r => ({ ...r, item: `n${r.text}`, assist: hangul.assistOf(`n${r.text}`) }));
   const g = createGame(def);

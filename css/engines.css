@@ -214,11 +214,13 @@
 .fold .msg { display: none; }
 .fold .btns { margin: 0; }
 /* 18 그림-글자 짝 */
-.pair .pcs { left: 660px; top: 24px; width: 290px; height: 542px; flex-direction: column; flex-wrap: nowrap; }
-.pair .pc { width: 290px; height: 170px; background: var(--t2); border: 5px solid var(--ink); border-radius: var(--r); font-size: 80px; font-weight: 800; box-sizing: border-box; }
-.pair .pc.done { height: 170px; }
-.pair .tg { background: #FFF0C9; border-style: solid; align-items: flex-start; }
-.pair .tg .pic { margin-top: 8px; }
+.pair .pcs { gap: 16px; align-content: center; justify-content: center; }
+.pair .pc { width: 150px; height: 150px; min-width: 0; padding: 0; background: var(--t2); border: 5px solid var(--ink); border-radius: var(--r); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.pair .pc .pic { display: block; font-size: 100px; line-height: 1; }
+.pair .pc.done { background: none; border-color: transparent; }
+.pair .tg { background: #FFF0C9; border-style: solid; justify-content: flex-start; padding-left: 24px; box-sizing: border-box; }
+.pair .tg b { font-size: 64px; font-weight: 800; line-height: 1; }
+.pair.long .tg b { font-size: 52px; }
 /* 27 날씨 옷 */
 .dress .sky { position: absolute; left: 40px; top: 40px; width: 320px; height: 300px; border: 10px solid #8A5A2B; border-radius: var(--r); background: #CDE3F7; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .dress .sky span { font-size: 170px; animation: sky 1.6s ease-in-out infinite alternate; }

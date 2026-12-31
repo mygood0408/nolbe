@@ -1,9 +1,9 @@
 // 오프라인 지원: 온라인이면 항상 새 파일(네트워크 우선), 끊기면 저장해 둔 파일.
-const CACHE = 'nolbe-v13';
+const CACHE = 'nolbe-v14';
 const VOICE = 'nolbe-voice'; // 녹음 음성. 파일 이름이 내용마다 달라서 앱 버전이 올라가도 그대로 쓴다
 const CORE = [
   './', 'index.html', 'manifest.json', 'css/app.css', 'css/engines.css',
-  'js/main.js', 'js/core/store.js', 'js/core/progress.js', 'js/core/game.js', 'js/core/voice.js', 'js/core/sound.js', 'js/engine/friend.js', 'js/engine/run.js', 'js/engine/order.js', 'js/core/scenes.js', 'js/core/hangul.js', 'js/core/firstsound.js', 'js/core/makeletter.js', 'js/core/syllable.js', 'js/engine/find.js', 'js/core/ability.js', 'js/core/learn.js',
+  'js/main.js', 'js/core/store.js', 'js/core/progress.js', 'js/core/game.js', 'js/core/voice.js', 'js/core/sound.js', 'js/engine/friend.js', 'js/engine/run.js', 'js/engine/order.js', 'js/core/scenes.js', 'js/core/hangul.js', 'js/core/firstsound.js', 'js/core/makeletter.js', 'js/core/pairs.js', 'js/core/syllable.js', 'js/engine/find.js', 'js/core/ability.js', 'js/core/learn.js',
   'js/screens/home.js', 'js/screens/game.js', 'js/screens/book.js', 'js/screens/settings.js', 'js/screens/lock.js',
   'js/engine/a.js', 'js/engine/b.js', 'js/engine/c.js', 'js/engine/candy.js', 'js/engine/fingers.js', 'img/plate-black.png', 'img/plate-white.png', 'js/engine/d.js', 'js/engine/dice.js', 'js/engine/f.js', 'js/engine/jamo.js', 'js/engine/memory.js', 'js/engine/util.js', 'js/engine/write.js', 'js/engine/xylo.js',
   'games/index.json', 'audio/index.json',

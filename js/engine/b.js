@@ -33,11 +33,16 @@ function train(round) {
   };
 }
 
-// 그림-글자 짝: round.words = [[낱말, 그림]...]. 글자 카드를 그림에 놓는다
+// 그림-글자 짝: round.words = [[낱말, 그림]...]. 그림을 끌어 글자 카드 위에 놓는다.
+// 글자 카드는 3장이면 한 줄, 4장 이상이면 두 줄(칸), 그림 더미는 오른쪽. 카드는 늘어나도 높이 170 안에서 화면 안에 든다.
+export const PAIR_PIC = 150;
 function pair(round) {
+  const n = round.words.length, cols = n > 3 ? 2 : 1, rows = Math.ceil(n / cols), W = cols === 1 ? 400 : 310, x0 = cols === 1 ? 260 : 200;
+  const H = Math.min(170, (630 - (rows - 1) * 16) / rows);
   return {
-    pieces: round.words.map(([w]) => ({ key: w, label: w, html: `<span class="word">${w}</span>` })),
-    targets: round.words.map(([w, pic], i) => ({ pic, label: `${w} 그림`, need: { [w]: 1 }, at: [300, 24 + i * 186, 290, 170] })),
+    pieces: round.words.map(([w, pic]) => ({ key: w, label: w, html: `<span class="pic">${pic}</span>` })),
+    targets: round.words.map(([w], i) => ({ word: w, label: `${w} 글자`, need: { [w]: 1 }, at: [x0 + (i % cols) * (W + 20), 24 + Math.floor(i / cols) * (H + 16), W, H] })),
+    pool: cols === 1 ? [740, 24, 170, 600] : [x0 + 2 * W + 60, 24, 320, 600],
   };
 }
 
@@ -93,13 +98,13 @@ export function mount(el, round, onAnswer) {
     puzzle: () => `<div class="ghost" aria-hidden="true"><span class="whole">${round.pic}</span></div>`,
   }[layout]?.() ?? '';
 
-  el.innerHTML = `<div class="eb ${layout}${round.two ? ' two' : ''}">${extra}
+  el.innerHTML = `<div class="eb ${layout}${round.two ? ' two' : ''}${round.long ? ' long' : ''}">${extra}
     <div class="tgs">${targets.map((t, i) => {
       const a = at(t);
       return `<div class="tg" data-i="${i}" aria-label="${t.label ?? ''}"${a ? ` style="position:absolute;left:${a[0]}px;top:${a[1]}px;width:${a[2]}px;height:${a[3]}px"` : ''}>${
         t.pic ? `<span class="pic">${t.pic}</span>` : ''}${t.word ? `<b>${t.word}</b>` : ''}${round.count ? '<b class="cnt"></b>' : ''}</div>`;
     }).join('')}</div>
-    <div class="pcs">${pieces.map((p, i) => `<div class="pc" data-i="${i}" aria-label="${p.label ?? ''}">${look(p)}</div>`).join('')}</div></div>`;
+    <div class="pcs"${src.pool ? ` style="left:${src.pool[0]}px;top:${src.pool[1]}px;width:${src.pool[2]}px;height:${src.pool[3]}px"` : ''}>${pieces.map((p, i) => `<div class="pc" data-i="${i}" aria-label="${p.label ?? ''}">${look(p)}</div>`).join('')}</div></div>`;
 
   const pcs = [...el.querySelectorAll('.pc')], tgs = [...el.querySelectorAll('.tg')];
   const total = t => Object.values(t.need ?? {}).reduce((a, b) => a + b, 0);
@@ -128,11 +133,13 @@ export function mount(el, round, onAnswer) {
       return [b.x + b.w * s[0], b.y + b.h * s[1], s[2] * b.w / 290];
     }
     if (layout === 'sort') return [b.x + b.w * .74, b.cy];
-    if (layout === 'pair') return [b.cx, b.y + b.h * .76];
+    if (layout === 'pair') return [b.x + b.w - b.h * .5, b.cy]; // 글자 카드 오른쪽에 그림이 앉는다
     if (n === 1 || layout === 'mix') return [b.cx, b.cy];
     return [b.x + b.w * (k % 3 + 1) / 4, b.y + b.h * .3 + Math.floor(k / 3) * 80];
   }
 
+  // 글자를 아직 못 읽으니 글자 카드를 누르면 읽어 준다 (그림 짝 맞추기의 힌트)
+  el.onclick = e => { const t = e.target.closest('.tg'); if (layout === 'pair' && t) say(targets[t.dataset.i].word); };
   el.onpointerdown = e => {
     const p = e.target.closest('.pc:not(.done)');
     if (!p) return;
@@ -141,7 +148,6 @@ export function mount(el, round, onAnswer) {
     p.classList.add('drag');
     p.style.transform = '';
     const home = box(el, p), [sx, sy] = point(el, e), piece = pieces[p.dataset.i];
-    if (layout === 'pair') say(piece.label); // 글자를 아직 못 읽으니 읽어 주는 것이 힌트
     let c;
     const move = ([x, y]) => {
       c = [now.cx + x - sx, now.cy + y - sy];
@@ -161,7 +167,7 @@ export function mount(el, round, onAnswer) {
       }
       const worn = layout === 'dress' && CLOTHES[piece.key], tb = box(el, tgs[i]);
       const [tx, ty, fit] = worn ? [tb.x + tb.w * worn[2], tb.y + tb.h * worn[3]] : spot(i, piece.key);
-      const scale = fit ? fit : worn ? worn[4] : layout === 'pair' ? .55 : layout === 'sort' || total(targets[i]) > 1 ? .62 : 0;
+      const scale = fit ? fit : worn ? worn[4] : layout === 'pair' ? tb.h * .82 / PAIR_PIC : layout === 'sort' || total(targets[i]) > 1 ? .62 : 0;
       p.style.transform = `translate(${tx - home.cx}px, ${ty - home.cy}px)${scale ? ` scale(${scale})` : ''}`;
       p.classList.add('done');
       got[i][piece.key] = (got[i][piece.key] ?? 0) + 1;

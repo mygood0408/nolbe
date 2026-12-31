@@ -7,7 +7,7 @@ import { lines } from '../tools/lines.mjs';
 import { all } from '../js/core/hangul.js';
 import { FOOD } from '../js/engine/order.js';
 globalThis.localStorage = { getItem: () => null, setItem() {} };
-const builders = { firstsound: await import('../js/core/firstsound.js'), makeletter: await import('../js/core/makeletter.js') };
+const builders = { firstsound: await import('../js/core/firstsound.js'), makeletter: await import('../js/core/makeletter.js'), pairs: await import('../js/core/pairs.js') };
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
 const index = json('games/index.json');
@@ -24,7 +24,7 @@ const check = {
   },
   B(r) {
     if (r.layout === 'receipt') return assert.ok(r.prices.length && r.prices.reduce((a, p) => a + p[1], 0) <= 10);
-    if (r.layout === 'pair') return assert.equal(new Set(r.words.map(w => w[0])).size, 3);
+    if (r.layout === 'pair') return assert.equal(new Set(r.words.map(w => w[0][0])).size, r.words.length);
     if (r.layout === 'dress') return assert.ok(r.sky && r.wear.length && r.wrong.say);
     if (r.layout === 'train') return r.hidden.forEach(i => assert.ok(i < r.seq.length && r.choices.includes(r.seq[i])));
     if (r.layout === 'puzzle') return assert.ok(r.cols * r.rows >= 4 && r.pic);
