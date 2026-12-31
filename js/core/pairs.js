@@ -15,7 +15,8 @@ export function build(def, lv) {
   const n = def.cards[lv - 1];
   return Array.from({ length: 4 }, () => {
     const words = pickRound(def, lv, n);
-    return { prompt: def.prompt, hint: def.hint, praise: def.praise, layout: 'pair', words, long: words.some(w => w[0].length > 2) };
+    return { prompt: def.prompt, hint: def.hint, praise: def.praise, columns: true, words: true,
+      left: words.map(([w]) => ({ pic: w, key: w, label: w })), right: words.map(([w, pic]) => ({ pic, key: w, label: w })) };
   });
 }
 

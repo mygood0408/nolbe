@@ -1,12 +1,93 @@
 {
-  "id": "game-15",
-  "title": "주사위 놀이",
-  "category": "수",
-  "engine": "dice",
-  "orientation": ["landscape"],
-  "passScore": 0,
-  "fold": true,
-  "rounds": [
-    {"prompt":{"say":"주사위를 굴리고, 나온 수만큼 한 칸씩 눌러 봐!"},"hint":{"say":"반짝이는 곳을 눌러 봐."},"praise":{"say":"집에 도착했어! 잘 세었어!"},"values":[1,2,3]}
-  ]
+ "id": "game-15",
+ "title": "주사위 놀이",
+ "category": "수",
+ "engine": "dice",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 0,
+ "fold": true,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "주사위를 굴리고, 나온 수만큼 한 칸씩 눌러 봐!"
+   },
+   "hint": {
+    "say": "반짝이는 곳을 눌러 봐."
+   },
+   "praise": {
+    "say": "집에 도착했어! 잘 세었어!"
+   },
+   "values": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "prompt": {
+    "say": "주사위를 굴리고, 나온 수만큼 한 칸씩 눌러 봐!"
+   },
+   "hint": {
+    "say": "반짝이는 곳을 눌러 봐."
+   },
+   "praise": {
+    "say": "집에 도착했어! 잘 세었어!"
+   },
+   "values": [
+    1,
+    2
+   ]
+  },
+  {
+   "prompt": {
+    "say": "주사위를 굴리고, 나온 수만큼 한 칸씩 눌러 봐!"
+   },
+   "hint": {
+    "say": "반짝이는 곳을 눌러 봐."
+   },
+   "praise": {
+    "say": "집에 도착했어! 잘 세었어!"
+   },
+   "values": [
+    2,
+    3
+   ]
+  },
+  {
+   "prompt": {
+    "say": "주사위를 굴리고, 나온 수만큼 한 칸씩 눌러 봐!"
+   },
+   "hint": {
+    "say": "반짝이는 곳을 눌러 봐."
+   },
+   "praise": {
+    "say": "집에 도착했어! 잘 세었어!"
+   },
+   "values": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "prompt": {
+    "say": "주사위를 굴리고, 나온 수만큼 한 칸씩 눌러 봐!"
+   },
+   "hint": {
+    "say": "반짝이는 곳을 눌러 봐."
+   },
+   "praise": {
+    "say": "집에 도착했어! 잘 세었어!"
+   },
+   "values": [
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "play": 1
 }

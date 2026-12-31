@@ -2,6 +2,7 @@
 // 끌어서 잇거나, 하나를 누르고 짝을 눌러도 된다. 짝 가장자리에서 60px 안이면 판정.
 import { shuffle, point, box, gap, shake } from './util.js';
 import { sfx } from '../core/sound.js';
+import { say } from '../core/voice.js';
 
 const SNAP = 60;
 
@@ -9,7 +10,8 @@ export function mount(el, round, onAnswer) {
   const L = shuffle(round.left), Rt = shuffle(round.right);
   const W = el.offsetWidth, H = el.offsetHeight;
   const card = (it, side, i) => `<button class="pr" data-s="${side}" data-i="${i}" aria-label="${it.label ?? ''}">${it.pic}</button>`;
-  el.innerHTML = `<div class="ef"><svg viewBox="0 0 ${W} ${H}"><g class="lines"></g><line class="band" visibility="hidden"/></svg>
+  const ch = Math.min(150, (H - 110) / L.length - 14); // 글자·그림 카드는 같은 크기, 장수가 늘면 줄어든다
+  el.innerHTML = `<div class="ef${round.words ? ' words' : ''}"${round.words ? ` style="--ch:${ch}px"` : ''}><svg viewBox="0 0 ${W} ${H}"><g class="lines"></g><line class="band" visibility="hidden"/></svg>
     <div class="lt">${L.map((it, i) => card(it, 'l', i)).join('')}</div>
     <div class="rt">${Rt.map((it, i) => card(it, 'r', i)).join('')}</div></div>`;
   const cards = [...el.querySelectorAll('.pr')];
@@ -20,7 +22,7 @@ export function mount(el, round, onAnswer) {
   const setLine = (l, [x1, y1], [x2, y2]) => Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v));
   let sel = null, left = L.length;
 
-  const pick = c => { sel = c; cards.forEach(x => x.classList.toggle('sel', x === c)); };
+  const pick = c => { sel = c; cards.forEach(x => x.classList.toggle('sel', x === c)); if (c && round.words) say(item(c).label); }; // 글자를 못 읽으니 눌러 보면 읽어 준다
   const nearOther = p => {
     let best = null, d = SNAP;
     cards.forEach(c => {

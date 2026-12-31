@@ -277,6 +277,519 @@
      "word": "뜨겁다"
     }
    ]
+  },
+  {
+   "prompt": {
+    "say": "빠르다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 빠르다의 반대는 느리다!"
+   },
+   "target": "<span class=\"t\">🐆</span><b>빠르다</b>",
+   "items": [
+    {
+     "pic": "🐢",
+     "word": "느리다",
+     "answer": true
+    },
+    {
+     "pic": "😭",
+     "word": "울다"
+    },
+    {
+     "pic": "📢",
+     "word": "시끄럽다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "깨끗하다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 깨끗하다의 반대는 더럽다!"
+   },
+   "target": "<span class=\"t\">🛁</span><b>깨끗하다</b>",
+   "items": [
+    {
+     "pic": "🐷",
+     "word": "더럽다",
+     "answer": true
+    },
+    {
+     "pic": "🧊",
+     "word": "차갑다"
+    },
+    {
+     "pic": "⛄",
+     "word": "겨울"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "웃다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 웃다의 반대는 울다!"
+   },
+   "target": "<span class=\"t\">😄</span><b>웃다</b>",
+   "items": [
+    {
+     "pic": "😭",
+     "word": "울다",
+     "answer": true
+    },
+    {
+     "pic": "🛁",
+     "word": "깨끗하다"
+    },
+    {
+     "pic": "🐢",
+     "word": "느리다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "두껍다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 두껍다의 반대는 얇다!"
+   },
+   "target": "<span class=\"t\">📚</span><b>두껍다</b>",
+   "items": [
+    {
+     "pic": "📄",
+     "word": "얇다",
+     "answer": true
+    },
+    {
+     "pic": "🐘",
+     "word": "크다"
+    },
+    {
+     "pic": "😋",
+     "word": "먹다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "이기다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 이기다의 반대는 지다!"
+   },
+   "target": "<span class=\"t\">🏆</span><b>이기다</b>",
+   "items": [
+    {
+     "pic": "😢",
+     "word": "지다",
+     "answer": true
+    },
+    {
+     "pic": "🤫",
+     "word": "조용하다"
+    },
+    {
+     "pic": "👦",
+     "word": "남자"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "자다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 자다의 반대는 일어나다!"
+   },
+   "target": "<span class=\"t\">😴</span><b>자다</b>",
+   "items": [
+    {
+     "pic": "🌞",
+     "word": "일어나다",
+     "answer": true
+    },
+    {
+     "pic": "🛁",
+     "word": "깨끗하다"
+    },
+    {
+     "pic": "🧸",
+     "word": "부드럽다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "오르다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 오르다의 반대는 내리다!"
+   },
+   "target": "<span class=\"t\">⬆️</span><b>오르다</b>",
+   "items": [
+    {
+     "pic": "⬇️",
+     "word": "내리다",
+     "answer": true
+    },
+    {
+     "pic": "😴",
+     "word": "자다"
+    },
+    {
+     "pic": "🐢",
+     "word": "느리다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "젖다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 젖다의 반대는 마르다!"
+   },
+   "target": "<span class=\"t\">🌧️</span><b>젖다</b>",
+   "items": [
+    {
+     "pic": "☀️",
+     "word": "마르다",
+     "answer": true
+    },
+    {
+     "pic": "🌹",
+     "word": "예쁘다"
+    },
+    {
+     "pic": "🔒",
+     "word": "닫다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "가득의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 가득의 반대는 비었다!"
+   },
+   "target": "<span class=\"t\">🥛</span><b>가득</b>",
+   "items": [
+    {
+     "pic": "🫙",
+     "word": "비었다",
+     "answer": true
+    },
+    {
+     "pic": "☝️",
+     "word": "위"
+    },
+    {
+     "pic": "😭",
+     "word": "울다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "시끄럽다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 시끄럽다의 반대는 조용하다!"
+   },
+   "target": "<span class=\"t\">📢</span><b>시끄럽다</b>",
+   "items": [
+    {
+     "pic": "🤫",
+     "word": "조용하다",
+     "answer": true
+    },
+    {
+     "pic": "⭐",
+     "word": "빛나다"
+    },
+    {
+     "pic": "🧸",
+     "word": "부드럽다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "딱딱하다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 딱딱하다의 반대는 부드럽다!"
+   },
+   "target": "<span class=\"t\">🪨</span><b>딱딱하다</b>",
+   "items": [
+    {
+     "pic": "🧸",
+     "word": "부드럽다",
+     "answer": true
+    },
+    {
+     "pic": "🐘",
+     "word": "크다"
+    },
+    {
+     "pic": "🌙",
+     "word": "밤"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "어리다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 어리다의 반대는 늙다!"
+   },
+   "target": "<span class=\"t\">👶</span><b>어리다</b>",
+   "items": [
+    {
+     "pic": "👴",
+     "word": "늙다",
+     "answer": true
+    },
+    {
+     "pic": "🍯",
+     "word": "달다"
+    },
+    {
+     "pic": "☀️",
+     "word": "낮"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "위의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 위의 반대는 아래!"
+   },
+   "target": "<span class=\"t\">☝️</span><b>위</b>",
+   "items": [
+    {
+     "pic": "👇",
+     "word": "아래",
+     "answer": true
+    },
+    {
+     "pic": "🌹",
+     "word": "예쁘다"
+    },
+    {
+     "pic": "🐜",
+     "word": "작다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "안의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 안의 반대는 밖!"
+   },
+   "target": "<span class=\"t\">🏠</span><b>안</b>",
+   "items": [
+    {
+     "pic": "🌳",
+     "word": "밖",
+     "answer": true
+    },
+    {
+     "pic": "🐜",
+     "word": "작다"
+    },
+    {
+     "pic": "🍯",
+     "word": "달다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "낮의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 낮의 반대는 밤!"
+   },
+   "target": "<span class=\"t\">☀️</span><b>낮</b>",
+   "items": [
+    {
+     "pic": "🌙",
+     "word": "밤",
+     "answer": true
+    },
+    {
+     "pic": "🐘",
+     "word": "크다"
+    },
+    {
+     "pic": "🧊",
+     "word": "차갑다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "여름의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 여름의 반대는 겨울!"
+   },
+   "target": "<span class=\"t\">🏖️</span><b>여름</b>",
+   "items": [
+    {
+     "pic": "⛄",
+     "word": "겨울",
+     "answer": true
+    },
+    {
+     "pic": "🐛",
+     "word": "짧다"
+    },
+    {
+     "pic": "📄",
+     "word": "얇다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "남자의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 남자의 반대는 여자!"
+   },
+   "target": "<span class=\"t\">👦</span><b>남자</b>",
+   "items": [
+    {
+     "pic": "👧",
+     "word": "여자",
+     "answer": true
+    },
+    {
+     "pic": "😴",
+     "word": "자다"
+    },
+    {
+     "pic": "🐜",
+     "word": "작다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "켜다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 켜다의 반대는 끄다!"
+   },
+   "target": "<span class=\"t\">💡</span><b>켜다</b>",
+   "items": [
+    {
+     "pic": "🌑",
+     "word": "끄다",
+     "answer": true
+    },
+    {
+     "pic": "🍯",
+     "word": "달다"
+    },
+    {
+     "pic": "⭐",
+     "word": "빛나다"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "사다의 반대말은 무엇일까?"
+   },
+   "hint": {
+    "say": "그림을 잘 보고 반대되는 것을 찾아봐."
+   },
+   "praise": {
+    "say": "맞아! 사다의 반대는 팔다!"
+   },
+   "target": "<span class=\"t\">🛒</span><b>사다</b>",
+   "items": [
+    {
+     "pic": "🏪",
+     "word": "팔다",
+     "answer": true
+    },
+    {
+     "pic": "🐜",
+     "word": "작다"
+    },
+    {
+     "pic": "🤫",
+     "word": "조용하다"
+    }
+   ]
   }
  ],
  "play": 5

@@ -33,19 +33,6 @@ function train(round) {
   };
 }
 
-// 그림-글자 짝: round.words = [[낱말, 그림]...]. 그림을 끌어 글자 카드 위에 놓는다.
-// 글자 카드는 3장이면 한 줄, 4장 이상이면 두 줄(칸), 그림 더미는 오른쪽. 카드는 늘어나도 높이 170 안에서 화면 안에 든다.
-export const PAIR_PIC = 150;
-function pair(round) {
-  const n = round.words.length, cols = n > 3 ? 2 : 1, rows = Math.ceil(n / cols), W = cols === 1 ? 400 : 310, x0 = cols === 1 ? 260 : 200;
-  const H = Math.min(170, (630 - (rows - 1) * 16) / rows);
-  return {
-    pieces: round.words.map(([w, pic]) => ({ key: w, label: w, html: `<span class="pic">${pic}</span>` })),
-    targets: round.words.map(([w], i) => ({ word: w, label: `${w} 글자`, need: { [w]: 1 }, at: [x0 + (i % cols) * (W + 20), 24 + Math.floor(i / cols) * (H + 16), W, H] })),
-    pool: cols === 1 ? [740, 24, 170, 600] : [x0 + 2 * W + 60, 24, 320, 600],
-  };
-}
-
 // 꼬마 가게 영수증: round.prices = [[물건, 값]...], 합만큼 동전을 낸다
 function receipt(round) {
   const sum = round.prices.reduce((a, p) => a + p[1], 0);
@@ -75,6 +62,51 @@ function dress(round) {
   };
 }
 
+// 글자 칸: 완성된 글자를 칸에 크게 그리고, 이어진 덩어리(자음·모음·받침)별로 나누어 조각마다 한 장씩 만든다.
+// 조각을 놓으면 그 덩어리가 나타나므로 제시어 글자와 똑같은 모양이 된다. 나누기가 안 되면 네모 구역(at)으로 가린다.
+const ROLE = {
+  right: (x, y) => (x < .56 ? 'c' : 'v'), below: (x, y) => (y < .5 ? 'c' : 'v'),
+  rightF: (x, y) => (y > .62 ? 'f' : x < .56 ? 'c' : 'v'), belowF: (x, y) => (y < .42 ? 'c' : y < .72 ? 'v' : 'f'),
+};
+function sylParts(host, t, size) {
+  const R = 2, S = Math.round(size * R), cv = document.createElement('canvas');
+  cv.width = cv.height = S;
+  const ctx = cv.getContext('2d', { willReadFrequently: true }), cs = getComputedStyle(host);
+  ctx.font = `800 ${S * .76}px ${cs.fontFamily}`;
+  ctx.fillStyle = cs.getPropertyValue('--ink').trim() || '#4A2E12';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(t.ch, S / 2, S / 2 + S * .04);
+  const px = ctx.getImageData(0, 0, S, S).data, lab = new Int32Array(S * S), comps = [];
+  for (let i = 0; i < S * S; i++) {
+    if (lab[i] || px[i * 4 + 3] < 40) continue;
+    const id = comps.length + 1, stack = [i], c = { id, n: 0, sx: 0, sy: 0 };
+    lab[i] = id;
+    while (stack.length) {
+      const q = stack.pop(), x = q % S, y = (q - x) / S;
+      c.n++; c.sx += x; c.sy += y;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= S || ny >= S) continue;
+        const n = ny * S + nx;
+        if (!lab[n] && px[n * 4 + 3] >= 40) { lab[n] = id; stack.push(n); }
+      }
+    }
+    if (c.n > S * S * .0008) comps.push({ ...c, role: ROLE[t.kind](c.sx / c.n / S, c.sy / c.n / S) }); // 점 같은 잡티는 버린다
+  }
+  const out = t.slots.map(s => {
+    const mine = comps.filter(c => c.role === s.role);
+    if (!mine.length) return null;
+    const layer = document.createElement('canvas');
+    layer.width = layer.height = S;
+    const lc = layer.getContext('2d'), img = lc.createImageData(S, S), ids = new Set(mine.map(c => c.id));
+    for (let i = 0; i < S * S; i++) if (ids.has(lab[i])) for (let k = 0; k < 4; k++) img.data[i * 4 + k] = px[i * 4 + k];
+    lc.putImageData(img, 0, 0);
+    layer.className = 'part';
+    return layer;
+  });
+  return out.every(Boolean) ? out : null;
+}
+
 // 소리로 읽는 것: 낱말
 export const lines = r => r.words?.map(([w]) => w) ?? [];
 
@@ -82,7 +114,7 @@ const look = p => p.html ?? (p.color ? `<span class="paint" style="--c:${p.color
 
 export function mount(el, round, onAnswer) {
   const layout = round.layout;
-  const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : layout === 'pair' ? pair(round) : layout === 'dress' ? dress(round) : layout === 'receipt' ? receipt(round) : layout === 'house' ? house(round) : round;
+  const src = layout === 'puzzle' ? cut(round) : layout === 'train' ? train(round) : layout === 'dress' ? dress(round) : layout === 'receipt' ? receipt(round) : layout === 'house' ? house(round) : round;
   const pieces = shuffle(src.pieces);
   const targets = layout === 'sort' ? shuffle(src.targets) : src.targets;
   const at = t => t.at ?? null;
@@ -102,11 +134,15 @@ export function mount(el, round, onAnswer) {
     <div class="tgs">${targets.map((t, i) => {
       const a = at(t);
       return `<div class="tg" data-i="${i}" aria-label="${t.label ?? ''}"${a ? ` style="position:absolute;left:${a[0]}px;top:${a[1]}px;width:${a[2]}px;height:${a[3]}px"` : ''}>${
-        t.pic ? `<span class="pic">${t.pic}</span>` : ''}${t.word ? `<b>${t.word}</b>` : ''}${round.count ? '<b class="cnt"></b>' : ''}</div>`;
+        t.ch ? `<span class="sylg" style="font-size:${a[2] * .76}px">${t.slots.map((s, n) => `<i class="part" data-n="${n}" style="clip-path:inset(${s.at.map(v => v + '%').join(' ')})">${t.ch}</i>`).join('')}</span>` : ''}${t.pic ? `<span class="pic">${t.pic}</span>` : ''}${t.word ? `<b>${t.word}</b>` : ''}${round.count ? '<b class="cnt"></b>' : ''}</div>`;
     }).join('')}</div>
     <div class="pcs"${src.pool ? ` style="left:${src.pool[0]}px;top:${src.pool[1]}px;width:${src.pool[2]}px;height:${src.pool[3]}px"` : ''}>${pieces.map((p, i) => `<div class="pc" data-i="${i}" aria-label="${p.label ?? ''}">${look(p)}</div>`).join('')}</div></div>`;
 
   const pcs = [...el.querySelectorAll('.pc')], tgs = [...el.querySelectorAll('.tg')];
+  if (layout === 'syl') targets.forEach((t, i) => {
+    const host = tgs[i].querySelector('.sylg'), layers = host && sylParts(host, t, t.at[2]);
+    if (layers) { host.innerHTML = ''; layers.forEach((c, n) => { c.dataset.n = n; host.append(c); }); } // 못 나누면 네모 구역으로 가린다
+  });
   const total = t => Object.values(t.need ?? {}).reduce((a, b) => a + b, 0);
   const got = targets.map(() => ({}));
   const landed = targets.map(() => 0);
@@ -128,18 +164,11 @@ export function mount(el, round, onAnswer) {
   // 놓인 조각의 가운데 자리: 하나만 받는 자리는 가운데(sort는 이름을 안 가리게 오른쪽), 여럿이면 3칸씩 쌓는다
   function spot(i, key) {
     const b = box(el, tgs[i]), n = total(targets[i]), k = landed[i];
-    if (layout === 'syl') { // 모눈종이 칸 안의 제자리 (자음·모음·받침)
-      const s = targets[i].slots.filter(x => x.key === key)[got[i][key] ?? 0].at;
-      return [b.x + b.w * s[0], b.y + b.h * s[1], s[2] * b.w / 290];
-    }
     if (layout === 'sort') return [b.x + b.w * .74, b.cy];
-    if (layout === 'pair') return [b.x + b.w - b.h * .5, b.cy]; // 글자 카드 오른쪽에 그림이 앉는다
     if (n === 1 || layout === 'mix') return [b.cx, b.cy];
     return [b.x + b.w * (k % 3 + 1) / 4, b.y + b.h * .3 + Math.floor(k / 3) * 80];
   }
 
-  // 글자를 아직 못 읽으니 글자 카드를 누르면 읽어 준다 (그림 짝 맞추기의 힌트)
-  el.onclick = e => { const t = e.target.closest('.tg'); if (layout === 'pair' && t) say(targets[t.dataset.i].word); };
   el.onpointerdown = e => {
     const p = e.target.closest('.pc:not(.done)');
     if (!p) return;
@@ -166,9 +195,13 @@ export function mount(el, round, onAnswer) {
         return;
       }
       const worn = layout === 'dress' && CLOTHES[piece.key], tb = box(el, tgs[i]);
+      if (layout === 'syl') { // 조각은 사라지고, 완성된 글자 속 그 조각 구역이 나타난다
+        const n = targets[i].slots.map((s, m) => [s, m]).filter(([s]) => s.key === piece.key)[got[i][piece.key] ?? 0][1];
+        tgs[i].querySelector(`.part[data-n="${n}"]`).classList.add('on');
+      }
       const [tx, ty, fit] = worn ? [tb.x + tb.w * worn[2], tb.y + tb.h * worn[3]] : spot(i, piece.key);
-      const scale = fit ? fit : worn ? worn[4] : layout === 'pair' ? tb.h * .82 / PAIR_PIC : layout === 'sort' || total(targets[i]) > 1 ? .62 : 0;
-      p.style.transform = `translate(${tx - home.cx}px, ${ty - home.cy}px)${scale ? ` scale(${scale})` : ''}`;
+      const scale = fit ? fit : worn ? worn[4] : layout === 'sort' || total(targets[i]) > 1 ? .62 : 0;
+      p.style.transform = layout === 'syl' ? '' : `translate(${tx - home.cx}px, ${ty - home.cy}px)${scale ? ` scale(${[].concat(scale)})` : ''}`;
       p.classList.add('done');
       got[i][piece.key] = (got[i][piece.key] ?? 0) + 1;
       landed[i]++;
@@ -177,7 +210,6 @@ export function mount(el, round, onAnswer) {
       if (targets.every((t, j) => !total(t) || isFull(j))) { el.firstElementChild.classList.add('end'); onAnswer(true); return; }
       sfx.note('E');
       if (round.count) say(LINES.count[landed[i] - 1]);
-      if (layout === 'pair') say(piece.label);
     };
   };
 

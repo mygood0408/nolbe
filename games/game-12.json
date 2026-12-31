@@ -1,14 +1,340 @@
 {
-  "id": "game-12",
-  "title": "키 순서",
-  "category": "수",
-  "engine": "C",
-  "orientation": ["landscape","portrait"],
-  "passScore": 3,
-  "rounds": [
-    {"prompt":{"say":"제일 작은 동물부터 차례로 눌러 볼까?"},"hint":{"say":"제일 작은 친구는 개미야."},"items":[{"pic":"🐜","size":1,"label":"개미"},{"pic":"🐈","size":2,"label":"고양이"},{"pic":"🐘","size":3,"label":"코끼리"}]},
-    {"prompt":{"say":"작은 친구부터 줄을 세워 줘!"},"hint":{"say":"제일 작은 친구는 생쥐야."},"items":[{"pic":"🐁","size":1,"label":"생쥐"},{"pic":"🐕","size":2,"label":"강아지"},{"pic":"🦒","size":3,"label":"기린"}]},
-    {"prompt":{"say":"이번엔 네 친구야. 작은 친구부터 눌러 볼까?"},"hint":{"say":"개미, 토끼, 소, 코끼리 순서야."},"items":[{"pic":"🐜","size":1,"label":"개미"},{"pic":"🐇","size":2,"label":"토끼"},{"pic":"🐄","size":3,"label":"소"},{"pic":"🐘","size":4,"label":"코끼리"}]},
-    {"prompt":{"say":"마지막이야! 작은 친구부터 줄을 세워 줘!"},"hint":{"say":"생쥐, 닭, 강아지, 기린 순서야."},"items":[{"pic":"🐁","size":1,"label":"생쥐"},{"pic":"🐓","size":2,"label":"닭"},{"pic":"🐕","size":3,"label":"강아지"},{"pic":"🦒","size":4,"label":"기린"}]}
-  ]
+ "id": "game-12",
+ "title": "키 순서",
+ "category": "수",
+ "engine": "C",
+ "orientation": [
+  "landscape",
+  "portrait"
+ ],
+ "passScore": 3,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "제일 작은 동물부터 차례로 눌러 볼까?"
+   },
+   "hint": {
+    "say": "제일 작은 친구는 개미야."
+   },
+   "items": [
+    {
+     "pic": "🐜",
+     "size": 1,
+     "label": "개미"
+    },
+    {
+     "pic": "🐈",
+     "size": 2,
+     "label": "고양이"
+    },
+    {
+     "pic": "🐘",
+     "size": 3,
+     "label": "코끼리"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "작은 친구부터 줄을 세워 줘!"
+   },
+   "hint": {
+    "say": "제일 작은 친구는 생쥐야."
+   },
+   "items": [
+    {
+     "pic": "🐁",
+     "size": 1,
+     "label": "생쥐"
+    },
+    {
+     "pic": "🐕",
+     "size": 2,
+     "label": "강아지"
+    },
+    {
+     "pic": "🦒",
+     "size": 3,
+     "label": "기린"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "작은 친구부터 차례로 눌러 볼까?"
+   },
+   "hint": {
+    "say": "제일 작은 친구는 애벌레야."
+   },
+   "items": [
+    {
+     "pic": "🐛",
+     "size": 1,
+     "label": "애벌레"
+    },
+    {
+     "pic": "🐇",
+     "size": 2,
+     "label": "토끼"
+    },
+    {
+     "pic": "🐎",
+     "size": 3,
+     "label": "말"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "작은 과일부터 차례로 눌러 볼까?"
+   },
+   "hint": {
+    "say": "제일 작은 과일은 딸기야."
+   },
+   "items": [
+    {
+     "pic": "🍓",
+     "size": 1,
+     "label": "딸기"
+    },
+    {
+     "pic": "🍎",
+     "size": 2,
+     "label": "사과"
+    },
+    {
+     "pic": "🍉",
+     "size": 3,
+     "label": "수박"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "작은 것부터 차례로 눌러 줘!"
+   },
+   "hint": {
+    "say": "제일 작은 건 새싹이야."
+   },
+   "items": [
+    {
+     "pic": "🌱",
+     "size": 1,
+     "label": "새싹"
+    },
+    {
+     "pic": "🌷",
+     "size": 2,
+     "label": "꽃"
+    },
+    {
+     "pic": "🌳",
+     "size": 3,
+     "label": "나무"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "작은 것부터 차례로 눌러 줘!"
+   },
+   "hint": {
+    "say": "제일 작은 건 자전거야."
+   },
+   "items": [
+    {
+     "pic": "🚲",
+     "size": 1,
+     "label": "자전거"
+    },
+    {
+     "pic": "🚗",
+     "size": 2,
+     "label": "자동차"
+    },
+    {
+     "pic": "🚌",
+     "size": 3,
+     "label": "버스"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "작은 친구부터 차례로 눌러 줘!"
+   },
+   "hint": {
+    "say": "제일 작은 친구는 병아리야."
+   },
+   "items": [
+    {
+     "pic": "🐥",
+     "size": 1,
+     "label": "병아리"
+    },
+    {
+     "pic": "🐕",
+     "size": 2,
+     "label": "강아지"
+    },
+    {
+     "pic": "🐄",
+     "size": 3,
+     "label": "소"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "이번엔 네 친구야. 작은 친구부터 눌러 볼까?"
+   },
+   "hint": {
+    "say": "개미, 토끼, 소, 코끼리 순서야."
+   },
+   "items": [
+    {
+     "pic": "🐜",
+     "size": 1,
+     "label": "개미"
+    },
+    {
+     "pic": "🐇",
+     "size": 2,
+     "label": "토끼"
+    },
+    {
+     "pic": "🐄",
+     "size": 3,
+     "label": "소"
+    },
+    {
+     "pic": "🐘",
+     "size": 4,
+     "label": "코끼리"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "이번엔 네 친구야. 작은 친구부터 눌러 볼까?"
+   },
+   "hint": {
+    "say": "개미, 생쥐, 고양이, 곰 순서야."
+   },
+   "items": [
+    {
+     "pic": "🐜",
+     "size": 1,
+     "label": "개미"
+    },
+    {
+     "pic": "🐁",
+     "size": 2,
+     "label": "생쥐"
+    },
+    {
+     "pic": "🐈",
+     "size": 3,
+     "label": "고양이"
+    },
+    {
+     "pic": "🐻",
+     "size": 4,
+     "label": "곰"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "이번엔 네 개야. 작은 것부터 눌러 볼까?"
+   },
+   "hint": {
+    "say": "체리, 귤, 사과, 수박 순서야."
+   },
+   "items": [
+    {
+     "pic": "🍒",
+     "size": 1,
+     "label": "체리"
+    },
+    {
+     "pic": "🍊",
+     "size": 2,
+     "label": "귤"
+    },
+    {
+     "pic": "🍎",
+     "size": 3,
+     "label": "사과"
+    },
+    {
+     "pic": "🍉",
+     "size": 4,
+     "label": "수박"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "이번엔 네 친구야. 작은 친구부터 눌러 볼까?"
+   },
+   "hint": {
+    "say": "벌, 새, 강아지, 코끼리 순서야."
+   },
+   "items": [
+    {
+     "pic": "🐝",
+     "size": 1,
+     "label": "벌"
+    },
+    {
+     "pic": "🐦",
+     "size": 2,
+     "label": "새"
+    },
+    {
+     "pic": "🐕",
+     "size": 3,
+     "label": "강아지"
+    },
+    {
+     "pic": "🐘",
+     "size": 4,
+     "label": "코끼리"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "마지막이야! 작은 친구부터 줄을 세워 줘!"
+   },
+   "hint": {
+    "say": "생쥐, 닭, 강아지, 기린 순서야."
+   },
+   "items": [
+    {
+     "pic": "🐁",
+     "size": 1,
+     "label": "생쥐"
+    },
+    {
+     "pic": "🐓",
+     "size": 2,
+     "label": "닭"
+    },
+    {
+     "pic": "🐕",
+     "size": 3,
+     "label": "강아지"
+    },
+    {
+     "pic": "🦒",
+     "size": 4,
+     "label": "기린"
+    }
+   ],
+   "last": true
+  }
+ ],
+ "play": 4
 }

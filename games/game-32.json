@@ -1,14 +1,392 @@
 {
-  "id": "game-32",
-  "title": "짝 맞추기",
-  "category": "논리·순서",
-  "engine": "F",
-  "orientation": ["landscape"],
-  "passScore": 3,
-  "rounds": [
-    {"prompt":{"say":"동물 친구에게 좋아하는 먹이를 이어 줄까?"},"hint":{"say":"토끼는 당근을 좋아해."},"left":[{"pic":"🐰","key":"a","label":"토끼"},{"pic":"🐶","key":"b","label":"강아지"},{"pic":"🐵","key":"c","label":"원숭이"}],"right":[{"pic":"🥕","key":"a","label":"당근"},{"pic":"🦴","key":"b","label":"뼈다귀"},{"pic":"🍌","key":"c","label":"바나나"}]},
-    {"prompt":{"say":"누가 무엇을 먹을까? 선으로 이어 줘!"},"hint":{"say":"고양이는 생선을 좋아해."},"left":[{"pic":"🐱","key":"a","label":"고양이"},{"pic":"🐿️","key":"b","label":"다람쥐"},{"pic":"🐝","key":"c","label":"꿀벌"}],"right":[{"pic":"🐟","key":"a","label":"생선"},{"pic":"🌰","key":"b","label":"도토리"},{"pic":"🌼","key":"c","label":"꽃"}]},
-    {"prompt":{"say":"배고픈 친구들이야. 먹이를 이어 줄까?"},"hint":{"say":"판다는 대나무를 좋아해."},"left":[{"pic":"🐼","key":"a","label":"판다"},{"pic":"🐭","key":"b","label":"생쥐"},{"pic":"🐮","key":"c","label":"소"}],"right":[{"pic":"🎋","key":"a","label":"대나무"},{"pic":"🧀","key":"b","label":"치즈"},{"pic":"🌿","key":"c","label":"풀"}]},
-    {"prompt":{"say":"마지막이야! 짝을 찾아 이어 줘!"},"hint":{"say":"곰은 꿀을 좋아해."},"left":[{"pic":"🐻","key":"a","label":"곰"},{"pic":"🐔","key":"b","label":"닭"},{"pic":"🐦","key":"c","label":"새"}],"right":[{"pic":"🍯","key":"a","label":"꿀"},{"pic":"🌽","key":"b","label":"옥수수"},{"pic":"🐛","key":"c","label":"애벌레"}]}
-  ]
+ "id": "game-32",
+ "title": "짝 맞추기",
+ "category": "논리·순서",
+ "engine": "F",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 3,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "동물 친구에게 좋아하는 먹이를 이어 줄까?"
+   },
+   "hint": {
+    "say": "토끼는 당근을 좋아해."
+   },
+   "left": [
+    {
+     "pic": "🐰",
+     "key": "a",
+     "label": "토끼"
+    },
+    {
+     "pic": "🐶",
+     "key": "b",
+     "label": "강아지"
+    },
+    {
+     "pic": "🐵",
+     "key": "c",
+     "label": "원숭이"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🥕",
+     "key": "a",
+     "label": "당근"
+    },
+    {
+     "pic": "🦴",
+     "key": "b",
+     "label": "뼈다귀"
+    },
+    {
+     "pic": "🍌",
+     "key": "c",
+     "label": "바나나"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "누가 무엇을 먹을까? 선으로 이어 줘!"
+   },
+   "hint": {
+    "say": "고양이는 생선을 좋아해."
+   },
+   "left": [
+    {
+     "pic": "🐱",
+     "key": "a",
+     "label": "고양이"
+    },
+    {
+     "pic": "🐿️",
+     "key": "b",
+     "label": "다람쥐"
+    },
+    {
+     "pic": "🐝",
+     "key": "c",
+     "label": "꿀벌"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🐟",
+     "key": "a",
+     "label": "생선"
+    },
+    {
+     "pic": "🌰",
+     "key": "b",
+     "label": "도토리"
+    },
+    {
+     "pic": "🌼",
+     "key": "c",
+     "label": "꽃"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "배고픈 친구들이야. 먹이를 이어 줄까?"
+   },
+   "hint": {
+    "say": "판다는 대나무를 좋아해."
+   },
+   "left": [
+    {
+     "pic": "🐼",
+     "key": "a",
+     "label": "판다"
+    },
+    {
+     "pic": "🐭",
+     "key": "b",
+     "label": "생쥐"
+    },
+    {
+     "pic": "🐮",
+     "key": "c",
+     "label": "소"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🎋",
+     "key": "a",
+     "label": "대나무"
+    },
+    {
+     "pic": "🧀",
+     "key": "b",
+     "label": "치즈"
+    },
+    {
+     "pic": "🌿",
+     "key": "c",
+     "label": "풀"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "배고픈 친구들이야. 먹이를 이어 줄까?"
+   },
+   "hint": {
+    "say": "소는 풀을 좋아해."
+   },
+   "left": [
+    {
+     "pic": "🐮",
+     "key": "a",
+     "label": "소"
+    },
+    {
+     "pic": "🐔",
+     "key": "b",
+     "label": "닭"
+    },
+    {
+     "pic": "🐭",
+     "key": "c",
+     "label": "생쥐"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🌿",
+     "key": "a",
+     "label": "풀"
+    },
+    {
+     "pic": "🌽",
+     "key": "b",
+     "label": "옥수수"
+    },
+    {
+     "pic": "🧀",
+     "key": "c",
+     "label": "치즈"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "물건과 어울리는 날씨를 이어 줄까?"
+   },
+   "hint": {
+    "say": "우산은 비 올 때 써."
+   },
+   "left": [
+    {
+     "pic": "☂️",
+     "key": "a",
+     "label": "우산"
+    },
+    {
+     "pic": "🧤",
+     "key": "b",
+     "label": "장갑"
+    },
+    {
+     "pic": "🕶️",
+     "key": "c",
+     "label": "선글라스"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🌧️",
+     "key": "a",
+     "label": "비"
+    },
+    {
+     "pic": "❄️",
+     "key": "b",
+     "label": "눈"
+    },
+    {
+     "pic": "☀️",
+     "key": "c",
+     "label": "해"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "같이 쓰는 것을 이어 줄까?"
+   },
+   "hint": {
+    "say": "칫솔은 이를 닦을 때 써."
+   },
+   "left": [
+    {
+     "pic": "🪥",
+     "key": "a",
+     "label": "칫솔"
+    },
+    {
+     "pic": "🛏️",
+     "key": "b",
+     "label": "침대"
+    },
+    {
+     "pic": "🥄",
+     "key": "c",
+     "label": "숟가락"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🦷",
+     "key": "a",
+     "label": "이"
+    },
+    {
+     "pic": "😴",
+     "key": "b",
+     "label": "잠"
+    },
+    {
+     "pic": "🍚",
+     "key": "c",
+     "label": "밥"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "동물 친구의 집을 이어 줄까?"
+   },
+   "hint": {
+    "say": "강아지는 집에서 살아."
+   },
+   "left": [
+    {
+     "pic": "🐶",
+     "key": "a",
+     "label": "강아지"
+    },
+    {
+     "pic": "🐦",
+     "key": "b",
+     "label": "새"
+    },
+    {
+     "pic": "🐟",
+     "key": "c",
+     "label": "물고기"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🏠",
+     "key": "a",
+     "label": "집"
+    },
+    {
+     "pic": "🪺",
+     "key": "b",
+     "label": "둥지"
+    },
+    {
+     "pic": "🌊",
+     "key": "c",
+     "label": "물"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "누가 무엇을 줄까? 선으로 이어 줘!"
+   },
+   "hint": {
+    "say": "소는 우유를 줘."
+   },
+   "left": [
+    {
+     "pic": "🐄",
+     "key": "a",
+     "label": "소"
+    },
+    {
+     "pic": "🐔",
+     "key": "b",
+     "label": "닭"
+    },
+    {
+     "pic": "🐑",
+     "key": "c",
+     "label": "양"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🥛",
+     "key": "a",
+     "label": "우유"
+    },
+    {
+     "pic": "🥚",
+     "key": "b",
+     "label": "달걀"
+    },
+    {
+     "pic": "🧶",
+     "key": "c",
+     "label": "털실"
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "마지막이야! 짝을 찾아 이어 줘!"
+   },
+   "hint": {
+    "say": "곰은 꿀을 좋아해."
+   },
+   "left": [
+    {
+     "pic": "🐻",
+     "key": "a",
+     "label": "곰"
+    },
+    {
+     "pic": "🐔",
+     "key": "b",
+     "label": "닭"
+    },
+    {
+     "pic": "🐦",
+     "key": "c",
+     "label": "새"
+    }
+   ],
+   "right": [
+    {
+     "pic": "🍯",
+     "key": "a",
+     "label": "꿀"
+    },
+    {
+     "pic": "🌽",
+     "key": "b",
+     "label": "옥수수"
+    },
+    {
+     "pic": "🐛",
+     "key": "c",
+     "label": "애벌레"
+    }
+   ],
+   "last": true
+  }
+ ],
+ "play": 4
 }

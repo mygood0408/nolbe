@@ -13,13 +13,13 @@ import * as C from '../engine/c.js';
 import * as D from '../engine/d.js';
 import * as F from '../engine/f.js';
 import * as write from '../engine/write.js';
+import * as maze from '../engine/maze.js';
 import * as xylo from '../engine/xylo.js';
 import * as dice from '../engine/dice.js';
 import * as memory from '../engine/memory.js';
 import * as candy from '../engine/candy.js';
 import * as fingers from '../engine/fingers.js';
 import * as find from '../engine/find.js';
-import * as friend from '../engine/friend.js';
 import * as run from '../engine/run.js';
 import * as order from '../engine/order.js';
 import { paint } from '../core/scenes.js';
@@ -30,7 +30,7 @@ import * as firstsound from '../core/firstsound.js';
 import * as makeletter from '../core/makeletter.js';
 import * as pairs from '../core/pairs.js';
 
-const ENGINES = { A, B, C, D, F, write, xylo, dice, memory, candy, fingers, find, friend, run, order };
+const ENGINES = { A, B, C, D, F, write, maze, xylo, dice, memory, candy, fingers, find, run, order };
 const HINT_MS = 4000;
 const IDLE_MS = 10000, IDLE_TIMES = 2; // 입력이 없으면 다시 읽어 준다. 자리를 비운 태블릿이 계속 떠들지 않게 문제마다 두 번까지
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -55,14 +55,28 @@ function stations(root, meta) {
 }
 
 // 문제가 더 많은 게임: 다시 하면 지난번에 낸 문제는 빼고 다른 문제를 낸다. 다 돌고 나면 처음부터 다시 섞는다.
-// 순서는 원래 순서를 지키고(쉬운 것 → 어려운 것), last 표시가 있는 문제("마지막이야!")는 뒤로 보낸다.
+// 순서는 원래 순서를 지킨다(쉬운 것 → 어려운 것). last 표시가 있는 문제("마지막이야!")는 한 판에 하나만, 맨 끝에 놓는다.
+// grp가 같은 문제(손님 주문 → 계산)는 한 쌍으로 함께 뽑는다.
 function fresh(id, pool, play) {
-  const key = r => r.prompt?.say ?? JSON.stringify(r), mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
-  const seen = get(`game.${id}.seen`, []);
-  const unseen = pool.filter(r => !seen.includes(key(r)));
-  const pickd = unseen.length >= play ? mix(unseen).slice(0, play) : [...unseen, ...mix(pool.filter(r => !unseen.includes(r))).slice(0, play - unseen.length)];
-  set(`game.${id}.seen`, unseen.length >= play ? [...seen, ...pickd.map(key)] : pickd.filter(r => !unseen.includes(r)).map(key));
-  return pickd.sort((a, b) => (a.last ? 1 : 0) - (b.last ? 1 : 0) || pool.indexOf(a) - pool.indexOf(b));
+  const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+  let seen = get(`game.${id}.seen`, []);
+  const units = [];
+  pool.forEach(r => { const u = r.grp && units.find(x => x.grp === r.grp); if (u) u.rs.push(r); else units.push({ grp: r.grp, rs: [r] }); });
+  const key = u => JSON.stringify(u.rs), lasts = units.filter(u => u.rs.some(r => r.last)), norm = units.filter(u => !lasts.includes(u));
+  const take = (list, k) => {
+    let un = list.filter(u => !seen.includes(key(u)));
+    if (un.length < k) { // 한 바퀴 다 돌았다: 이 목록의 기록을 지우고 새로 시작
+      seen = seen.filter(s => !list.some(u => key(u) === s));
+      un = [...un, ...mix(list.filter(u => !un.includes(u))).slice(0, k - un.length)];
+    }
+    const out = mix(un).slice(0, k);
+    seen = [...seen, ...out.map(key)];
+    return out;
+  };
+  const k = Math.round(play / norm[0].rs.length);
+  const picked = [...take(norm, lasts.length ? k - 1 : k).sort((x, y) => units.indexOf(x) - units.indexOf(y)), ...(lasts.length ? take(lasts, 1) : [])];
+  set(`game.${id}.seen`, seen);
+  return picked.flatMap(u => u.rs);
 }
 
 export default async function game(root, meta) {
@@ -130,7 +144,7 @@ export default async function game(root, meta) {
     idleTimer = setTimeout(() => {
       if (!scr.isConnected || busy || document.hidden) return;
       idles++;
-      showHint();
+      if (!def.persistHint) showHint(); // 한글 따라 쓰기는 힌트를 아이가 직접 누를 때만 (성공 기준에 힌트가 들어 있다)
       ask();
     }, IDLE_MS);
   }
@@ -140,12 +154,12 @@ export default async function game(root, meta) {
     g.hinted();
     view.hint(true, ++hints);
     $('.tag').hidden = false;
-    hintTimer = setTimeout(clearHint, HINT_MS);
+    if (!def.persistHint) hintTimer = setTimeout(clearHint, HINT_MS); // persistHint: 힌트(쓰기 순서)는 이 문제가 끝날 때까지 계속 보인다
   }
 
   function clearHint() {
     clearTimeout(hintTimer);
-    view?.hint(false);
+    if (!def.persistHint || busy) view?.hint(false);
     $('.tag').hidden = true;
   }
 
@@ -174,7 +188,8 @@ export default async function game(root, meta) {
     busy = true;
     clearTimeout(idleTimer);
     if (def.engine === 'write') learnWritten(text);
-    if (def.engine === 'write') hangul.report(meta.stage ?? 0, cur, helped);
+    // 한글 따라 쓰기 '성공': 힌트 없이, 쓰기 순서가 맞고, 길 안에 85% 이상 (숫자 쓰기는 힌트만 본다)
+    if (def.engine === 'write') hangul.report(meta.stage ?? 0, cur, helped || (def.stages && !(cur.quality?.order && cur.quality.ratio >= write.PASS)));
     helped = false;
     clearHint();
     sfx.correct();
@@ -228,7 +243,7 @@ export default async function game(root, meta) {
     if (busy) return;
     helped = true;
     showHint();
-    if (!def.silentHint) tell(g.current.hint ?? g.current.prompt);
+    if (!def.silentHint && (!def.persistHint || hints === 1)) tell(g.current.hint ?? g.current.prompt);
     wake();
   };
 

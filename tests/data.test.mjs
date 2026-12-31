@@ -7,6 +7,7 @@ import { lines } from '../tools/lines.mjs';
 import { all } from '../js/core/hangul.js';
 import { FOOD } from '../js/engine/order.js';
 globalThis.localStorage = { getItem: () => null, setItem() {} };
+import { make, route } from '../js/engine/maze.js';
 const builders = { firstsound: await import('../js/core/firstsound.js'), makeletter: await import('../js/core/makeletter.js'), pairs: await import('../js/core/pairs.js') };
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'));
@@ -24,7 +25,6 @@ const check = {
   },
   B(r) {
     if (r.layout === 'receipt') return assert.ok(r.prices.length && r.prices.reduce((a, p) => a + p[1], 0) <= 10);
-    if (r.layout === 'pair') return assert.equal(new Set(r.words.map(w => w[0][0])).size, r.words.length);
     if (r.layout === 'dress') return assert.ok(r.sky && r.wear.length && r.wrong.say);
     if (r.layout === 'train') return r.hidden.forEach(i => assert.ok(i < r.seq.length && r.choices.includes(r.seq[i])));
     if (r.layout === 'puzzle') return assert.ok(r.cols * r.rows >= 4 && r.pic);
@@ -44,14 +44,14 @@ const check = {
   },
   C: r => assert.equal(new Set(r.items.map(i => i.size)).size, r.items.length),
   D: r => assert.ok(r.dots.length >= 5 && r.box.length >= 3),
-  F: r => assert.deepEqual(r.left.map(i => i.key).sort(), r.right.map(i => i.key).sort()),
+  F: r => { assert.deepEqual(r.left.map(i => i.key).sort(), r.right.map(i => i.key).sort()); if (r.words) assert.equal(new Set(r.left.map(i => i.key[0])).size, r.left.length); },
   write: r => r.lines ? assert.ok(r.lines.flat().every(([x, y]) => x >= 8 && x <= 292 && y >= 8 && y <= 292), r.item) : r.pick.forEach(w => [...w].forEach(ch => assert.ok(strokes(ch).length))),
   candy: r => assert.ok(r.mode === 'split' ? r.total >= 2 && r.total <= 10 : r.mode === 'pairs' ? r.left.every(n => n > 0 && n < r.total) && new Set(r.left).size === r.left.length : r.parts.every(n => n > 0)),
   run: r => assert.ok(['candy', 'dodge'].includes(r.mode) && r.sec > 10),
   order: r => assert.ok(r.steps.length >= 2 && [...r.steps.flat(), ...(r.side ?? [])].every(k => FOOD[k]) && r.steps.flat().length + (r.side?.length ?? 0) <= 6),
   fingers: r => assert.ok(r.target >= (r.both ? 2 : 1) && r.target <= 10),
+  maze: r => { const o = make(r.cols, r.rows), w = route(o, r.cols, 0, r.cols * r.rows - 1); assert.ok(w[0] === 0 && w.at(-1) === r.cols * r.rows - 1 && w.length >= r.cols + r.rows - 1); },
   xylo: r => r.notes.forEach(n => assert.ok('CDEGA'.includes(n))),
-  friend: r => assert.ok(r.name && r.items.length === 3 && r.items.every(([w, p]) => p && split(w[0])[0] === r.jamo), r.jamo),
   dice: r => r.values.forEach(v => assert.ok(v >= 1 && v <= 6)),
   memory: r => assert.equal(new Set(r.pics).size, r.pics.length),
 };

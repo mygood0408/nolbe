@@ -1,25 +1,313 @@
 {
-  "id": "game-37",
-  "title": "손가락 놀이",
-  "category": "수",
-  "engine": "fingers",
-  "orientation": ["landscape"],
-  "passScore": 4,
-  "rounds": [],
-  "levels": [
+ "id": "game-37",
+ "title": "손가락 놀이",
+ "category": "수",
+ "engine": "fingers",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 4,
+ "rounds": [],
+ "levels": [
   [
-    {"prompt":{"say":"손가락 두 개를 펴 볼까?"},"hint":{"say":"손가락을 하나씩 눌러 펴 봐."},"target":2},
-    {"prompt":{"say":"이번엔 손가락 네 개를 펴 줘!"},"hint":{"say":"하나씩 세면서 펴 봐."},"target":4},
-    {"prompt":{"say":"손가락 일곱 개를 펴 볼까?"},"hint":{"say":"한 손을 다 펴고 더 펴 봐."},"target":7},
-    {"prompt":{"say":"두 손을 같이 써서 다섯을 만들어 볼까?"},"hint":{"say":"왼손에도 오른손에도 펴 봐."},"target":5,"both":true},
-    {"prompt":{"say":"두 손으로 여덟을 만들어 줘!"},"hint":{"say":"왼손에도 오른손에도 펴 봐."},"target":8,"both":true}
+   {
+    "prompt": {
+     "say": "손가락 두 개를 펴 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나씩 눌러 펴 봐."
+    },
+    "target": 2
+   },
+   {
+    "prompt": {
+     "say": "이번엔 손가락 네 개를 펴 줘!"
+    },
+    "hint": {
+     "say": "하나씩 세면서 펴 봐."
+    },
+    "target": 4
+   },
+   {
+    "prompt": {
+     "say": "손가락 일곱 개를 펴 볼까?"
+    },
+    "hint": {
+     "say": "한 손을 다 펴고 더 펴 봐."
+    },
+    "target": 7
+   },
+   {
+    "prompt": {
+     "say": "두 손을 같이 써서 다섯을 만들어 볼까?"
+    },
+    "hint": {
+     "say": "왼손에도 오른손에도 펴 봐."
+    },
+    "target": 5,
+    "both": true
+   },
+   {
+    "prompt": {
+     "say": "두 손으로 여덟을 만들어 줘!"
+    },
+    "hint": {
+     "say": "왼손에도 오른손에도 펴 봐."
+    },
+    "target": 8,
+    "both": true
+   },
+   {
+    "prompt": {
+     "say": "손가락 한 개를 펴 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나 눌러 펴 봐."
+    },
+    "target": 1
+   },
+   {
+    "prompt": {
+     "say": "손가락 세 개를 펴 줘!"
+    },
+    "hint": {
+     "say": "하나씩 세면서 펴 봐."
+    },
+    "target": 3
+   },
+   {
+    "prompt": {
+     "say": "손가락 다섯 개를 모두 펴 볼까?"
+    },
+    "hint": {
+     "say": "한 손을 활짝 펴 봐."
+    },
+    "target": 5
+   },
+   {
+    "prompt": {
+     "say": "손가락 여섯 개를 펴 볼까?"
+    },
+    "hint": {
+     "say": "한 손을 다 펴고 더 펴 봐."
+    },
+    "target": 6
+   },
+   {
+    "prompt": {
+     "say": "두 손으로 아홉을 만들어 줘!"
+    },
+    "hint": {
+     "say": "왼손에도 오른손에도 펴 봐."
+    },
+    "target": 9,
+    "both": true
+   },
+   {
+    "prompt": {
+     "say": "두 손을 다 펴서 열을 만들어 볼까?"
+    },
+    "hint": {
+     "say": "왼손에도 오른손에도 펴 봐."
+    },
+    "target": 10,
+    "both": true
+   },
+   {
+    "prompt": {
+     "say": "두 손으로 여섯을 만들어 줘!"
+    },
+    "hint": {
+     "say": "왼손에도 오른손에도 펴 봐."
+    },
+    "target": 6,
+    "both": true
+   }
   ],
   [
-    {"prompt":{"say":"셋 더하기 둘! 손가락으로 세어 볼까?"},"hint":{"say":"손가락을 하나씩 눌러 세어 봐."},"fold":true,"add":[3,2],"target":5},
-    {"prompt":{"say":"넷 더하기 셋! 손가락으로 세어 볼까?"},"hint":{"say":"손가락을 하나씩 눌러 세어 봐."},"fold":true,"add":[4,3],"target":7},
-    {"prompt":{"say":"다섯에서 둘을 빼 볼까?"},"hint":{"say":"접을 만큼 손가락을 눌러 접어 봐."},"fold":true,"take":[5,2],"target":3},
-    {"prompt":{"say":"다섯 더하기 넷! 손가락으로 세어 볼까?"},"hint":{"say":"손가락을 하나씩 눌러 세어 봐."},"fold":true,"add":[5,4],"target":9},
-    {"prompt":{"say":"여덟에서 셋을 빼 볼까?"},"hint":{"say":"접을 만큼 손가락을 눌러 접어 봐."},"fold":true,"take":[8,3],"target":5}
+   {
+    "prompt": {
+     "say": "셋 더하기 둘! 손가락으로 세어 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나씩 눌러 세어 봐."
+    },
+    "fold": true,
+    "add": [
+     3,
+     2
+    ],
+    "target": 5
+   },
+   {
+    "prompt": {
+     "say": "넷 더하기 셋! 손가락으로 세어 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나씩 눌러 세어 봐."
+    },
+    "fold": true,
+    "add": [
+     4,
+     3
+    ],
+    "target": 7
+   },
+   {
+    "prompt": {
+     "say": "다섯에서 둘을 빼 볼까?"
+    },
+    "hint": {
+     "say": "접을 만큼 손가락을 눌러 접어 봐."
+    },
+    "fold": true,
+    "take": [
+     5,
+     2
+    ],
+    "target": 3
+   },
+   {
+    "prompt": {
+     "say": "다섯 더하기 넷! 손가락으로 세어 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나씩 눌러 세어 봐."
+    },
+    "fold": true,
+    "add": [
+     5,
+     4
+    ],
+    "target": 9
+   },
+   {
+    "prompt": {
+     "say": "여덟에서 셋을 빼 볼까?"
+    },
+    "hint": {
+     "say": "접을 만큼 손가락을 눌러 접어 봐."
+    },
+    "fold": true,
+    "take": [
+     8,
+     3
+    ],
+    "target": 5
+   },
+   {
+    "prompt": {
+     "say": "둘 더하기 셋! 손가락으로 세어 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나씩 눌러 세어 봐."
+    },
+    "fold": true,
+    "add": [
+     2,
+     3
+    ],
+    "target": 5
+   },
+   {
+    "prompt": {
+     "say": "하나 더하기 넷! 손가락으로 세어 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나씩 눌러 세어 봐."
+    },
+    "fold": true,
+    "add": [
+     1,
+     4
+    ],
+    "target": 5
+   },
+   {
+    "prompt": {
+     "say": "셋 더하기 셋! 손가락으로 세어 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나씩 눌러 세어 봐."
+    },
+    "fold": true,
+    "add": [
+     3,
+     3
+    ],
+    "target": 6
+   },
+   {
+    "prompt": {
+     "say": "둘 더하기 다섯! 손가락으로 세어 볼까?"
+    },
+    "hint": {
+     "say": "손가락을 하나씩 눌러 세어 봐."
+    },
+    "fold": true,
+    "add": [
+     2,
+     5
+    ],
+    "target": 7
+   },
+   {
+    "prompt": {
+     "say": "여섯에서 둘을 빼 볼까?"
+    },
+    "hint": {
+     "say": "접을 만큼 손가락을 눌러 접어 봐."
+    },
+    "fold": true,
+    "take": [
+     6,
+     2
+    ],
+    "target": 4
+   },
+   {
+    "prompt": {
+     "say": "넷에서 하나를 빼 볼까?"
+    },
+    "hint": {
+     "say": "접을 만큼 손가락을 눌러 접어 봐."
+    },
+    "fold": true,
+    "take": [
+     4,
+     1
+    ],
+    "target": 3
+   },
+   {
+    "prompt": {
+     "say": "일곱에서 넷을 빼 볼까?"
+    },
+    "hint": {
+     "say": "접을 만큼 손가락을 눌러 접어 봐."
+    },
+    "fold": true,
+    "take": [
+     7,
+     4
+    ],
+    "target": 3
+   },
+   {
+    "prompt": {
+     "say": "아홉에서 다섯을 빼 볼까?"
+    },
+    "hint": {
+     "say": "접을 만큼 손가락을 눌러 접어 봐."
+    },
+    "fold": true,
+    "take": [
+     9,
+     5
+    ],
+    "target": 4
+   }
   ]
-  ]
+ ],
+ "play": 5
 }

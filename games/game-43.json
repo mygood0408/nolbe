@@ -1,14 +1,509 @@
 {
-  "id": "game-43",
-  "title": "제자리 정리",
-  "category": "논리·순서",
-  "engine": "B",
-  "orientation": ["landscape"],
-  "passScore": 3,
-  "rounds": [
-    {"prompt":{"say":"방이 어질러졌어. 제자리에 놓아 줄까?"},"hint":{"say":"책은 책꽂이에 꽂아."},"praise":{"say":"깨끗해졌다! 정리를 잘하는구나!"},"layout":"sort","pieces":[{"key":"book","pic":"📕","label":"책"},{"key":"toy","pic":"⚽","label":"공"},{"key":"trash","pic":"🧻","label":"휴지"}],"targets":[{"pic":"📚","word":"책꽂이","label":"책꽂이","need":{"book":1}},{"pic":"📦","word":"장난감 상자","label":"장난감 상자","need":{"toy":1}},{"pic":"🗑️","word":"휴지통","label":"휴지통","need":{"trash":1}}]},
-    {"prompt":{"say":"물건들이 집에 가고 싶대!"},"hint":{"say":"양말은 빨래 바구니에 넣어."},"praise":{"say":"깨끗해졌다! 정리를 잘하는구나!"},"layout":"sort","pieces":[{"key":"wash","pic":"🧦","label":"양말"},{"key":"toy","pic":"🧸","label":"곰 인형"},{"key":"book","pic":"📗","label":"책"}],"targets":[{"pic":"🧺","word":"빨래 바구니","label":"빨래 바구니","need":{"wash":1}},{"pic":"📦","word":"장난감 상자","label":"장난감 상자","need":{"toy":1}},{"pic":"📚","word":"책꽂이","label":"책꽂이","need":{"book":1}}]},
-    {"prompt":{"say":"어디에 두면 좋을까?"},"hint":{"say":"비누는 욕실에 있어야 해."},"praise":{"say":"깨끗해졌다! 정리를 잘하는구나!"},"layout":"sort","pieces":[{"key":"bath","pic":"🧼","label":"비누"},{"key":"wash","pic":"👕","label":"옷"},{"key":"toy","pic":"🚗","label":"장난감 자동차"}],"targets":[{"pic":"🛁","word":"욕실","label":"욕실","need":{"bath":1}},{"pic":"🧺","word":"빨래 바구니","label":"빨래 바구니","need":{"wash":1}},{"pic":"📦","word":"장난감 상자","label":"장난감 상자","need":{"toy":1}}]},
-    {"prompt":{"say":"마지막이야! 반짝반짝 정리해 볼까?"},"hint":{"say":"빈 컵은 휴지통에 버려."},"praise":{"say":"깨끗해졌다! 정리를 잘하는구나!"},"layout":"sort","pieces":[{"key":"trash","pic":"🥤","label":"빈 컵"},{"key":"wash","pic":"👖","label":"바지"},{"key":"book","pic":"📘","label":"책"}],"targets":[{"pic":"🗑️","word":"휴지통","label":"휴지통","need":{"trash":1}},{"pic":"🧺","word":"빨래 바구니","label":"빨래 바구니","need":{"wash":1}},{"pic":"📚","word":"책꽂이","label":"책꽂이","need":{"book":1}}]}
-  ]
+ "id": "game-43",
+ "title": "제자리 정리",
+ "category": "논리·순서",
+ "engine": "B",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 3,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "방이 어질러졌어. 제자리에 놓아 줄까?"
+   },
+   "hint": {
+    "say": "책은 책꽂이에 꽂아."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "book",
+     "pic": "📕",
+     "label": "책"
+    },
+    {
+     "key": "toy",
+     "pic": "⚽",
+     "label": "공"
+    },
+    {
+     "key": "trash",
+     "pic": "🧻",
+     "label": "휴지"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "📚",
+     "word": "책꽂이",
+     "label": "책꽂이",
+     "need": {
+      "book": 1
+     }
+    },
+    {
+     "pic": "📦",
+     "word": "장난감 상자",
+     "label": "장난감 상자",
+     "need": {
+      "toy": 1
+     }
+    },
+    {
+     "pic": "🗑️",
+     "word": "휴지통",
+     "label": "휴지통",
+     "need": {
+      "trash": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "물건들이 집에 가고 싶대!"
+   },
+   "hint": {
+    "say": "양말은 빨래 바구니에 넣어."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "wash",
+     "pic": "🧦",
+     "label": "양말"
+    },
+    {
+     "key": "toy",
+     "pic": "🧸",
+     "label": "곰 인형"
+    },
+    {
+     "key": "book",
+     "pic": "📗",
+     "label": "책"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "🧺",
+     "word": "빨래 바구니",
+     "label": "빨래 바구니",
+     "need": {
+      "wash": 1
+     }
+    },
+    {
+     "pic": "📦",
+     "word": "장난감 상자",
+     "label": "장난감 상자",
+     "need": {
+      "toy": 1
+     }
+    },
+    {
+     "pic": "📚",
+     "word": "책꽂이",
+     "label": "책꽂이",
+     "need": {
+      "book": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "어디에 두면 좋을까?"
+   },
+   "hint": {
+    "say": "비누는 욕실에 있어야 해."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "bath",
+     "pic": "🧼",
+     "label": "비누"
+    },
+    {
+     "key": "wash",
+     "pic": "👕",
+     "label": "옷"
+    },
+    {
+     "key": "toy",
+     "pic": "🚗",
+     "label": "장난감 자동차"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "🛁",
+     "word": "욕실",
+     "label": "욕실",
+     "need": {
+      "bath": 1
+     }
+    },
+    {
+     "pic": "🧺",
+     "word": "빨래 바구니",
+     "label": "빨래 바구니",
+     "need": {
+      "wash": 1
+     }
+    },
+    {
+     "pic": "📦",
+     "word": "장난감 상자",
+     "label": "장난감 상자",
+     "need": {
+      "toy": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "방이 어질러졌어. 제자리에 놓아 줄까?"
+   },
+   "hint": {
+    "say": "인형은 장난감 상자에 넣어."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "a",
+     "pic": "📘",
+     "label": "책"
+    },
+    {
+     "key": "b",
+     "pic": "🧦",
+     "label": "양말"
+    },
+    {
+     "key": "c",
+     "pic": "🪆",
+     "label": "인형"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "📚",
+     "word": "책꽂이",
+     "label": "책꽂이",
+     "need": {
+      "a": 1
+     }
+    },
+    {
+     "pic": "🧺",
+     "word": "빨래 바구니",
+     "label": "빨래 바구니",
+     "need": {
+      "b": 1
+     }
+    },
+    {
+     "pic": "📦",
+     "word": "장난감 상자",
+     "label": "장난감 상자",
+     "need": {
+      "c": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "물건들이 집에 가고 싶대!"
+   },
+   "hint": {
+    "say": "칫솔은 욕실에 있어야 해."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "a",
+     "pic": "🪥",
+     "label": "칫솔"
+    },
+    {
+     "key": "b",
+     "pic": "🍎",
+     "label": "사과"
+    },
+    {
+     "key": "c",
+     "pic": "👟",
+     "label": "신발"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "🛁",
+     "word": "욕실",
+     "label": "욕실",
+     "need": {
+      "a": 1
+     }
+    },
+    {
+     "pic": "🧊",
+     "word": "냉장고",
+     "label": "냉장고",
+     "need": {
+      "b": 1
+     }
+    },
+    {
+     "pic": "🚪",
+     "word": "신발장",
+     "label": "신발장",
+     "need": {
+      "c": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "어디에 두면 좋을까?"
+   },
+   "hint": {
+    "say": "우유는 냉장고에 넣어."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "a",
+     "pic": "🥛",
+     "label": "우유"
+    },
+    {
+     "key": "b",
+     "pic": "⚽",
+     "label": "공"
+    },
+    {
+     "key": "c",
+     "pic": "🖍️",
+     "label": "크레파스"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "🧊",
+     "word": "냉장고",
+     "label": "냉장고",
+     "need": {
+      "a": 1
+     }
+    },
+    {
+     "pic": "📦",
+     "word": "장난감 상자",
+     "label": "장난감 상자",
+     "need": {
+      "b": 1
+     }
+    },
+    {
+     "pic": "✏️",
+     "word": "필통",
+     "label": "필통",
+     "need": {
+      "c": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "방이 어질러졌어. 제자리에 놓아 줄까?"
+   },
+   "hint": {
+    "say": "바나나 껍질은 휴지통에 버려."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "a",
+     "pic": "🍌",
+     "label": "바나나 껍질"
+    },
+    {
+     "key": "b",
+     "pic": "🧢",
+     "label": "모자"
+    },
+    {
+     "key": "c",
+     "pic": "🥤",
+     "label": "빈 컵"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "🗑️",
+     "word": "휴지통",
+     "label": "휴지통",
+     "need": {
+      "a": 1
+     }
+    },
+    {
+     "pic": "🧥",
+     "word": "옷걸이",
+     "label": "옷걸이",
+     "need": {
+      "b": 1
+     }
+    },
+    {
+     "pic": "🚰",
+     "word": "싱크대",
+     "label": "싱크대",
+     "need": {
+      "c": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "물건들이 집에 가고 싶대!"
+   },
+   "hint": {
+    "say": "수건은 욕실에 두자."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "a",
+     "pic": "🧻",
+     "label": "수건"
+    },
+    {
+     "key": "b",
+     "pic": "🧸",
+     "label": "곰 인형"
+    },
+    {
+     "key": "c",
+     "pic": "📗",
+     "label": "책"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "🛁",
+     "word": "욕실",
+     "label": "욕실",
+     "need": {
+      "a": 1
+     }
+    },
+    {
+     "pic": "📦",
+     "word": "장난감 상자",
+     "label": "장난감 상자",
+     "need": {
+      "b": 1
+     }
+    },
+    {
+     "pic": "📚",
+     "word": "책꽂이",
+     "label": "책꽂이",
+     "need": {
+      "c": 1
+     }
+    }
+   ]
+  },
+  {
+   "prompt": {
+    "say": "마지막이야! 반짝반짝 정리해 볼까?"
+   },
+   "hint": {
+    "say": "빈 컵은 휴지통에 버려."
+   },
+   "praise": {
+    "say": "깨끗해졌다! 정리를 잘하는구나!"
+   },
+   "layout": "sort",
+   "pieces": [
+    {
+     "key": "trash",
+     "pic": "🥤",
+     "label": "빈 컵"
+    },
+    {
+     "key": "wash",
+     "pic": "👖",
+     "label": "바지"
+    },
+    {
+     "key": "book",
+     "pic": "📘",
+     "label": "책"
+    }
+   ],
+   "targets": [
+    {
+     "pic": "🗑️",
+     "word": "휴지통",
+     "label": "휴지통",
+     "need": {
+      "trash": 1
+     }
+    },
+    {
+     "pic": "🧺",
+     "word": "빨래 바구니",
+     "label": "빨래 바구니",
+     "need": {
+      "wash": 1
+     }
+    },
+    {
+     "pic": "📚",
+     "word": "책꽂이",
+     "label": "책꽂이",
+     "need": {
+      "book": 1
+     }
+    }
+   ],
+   "last": true
+  }
+ ],
+ "play": 4
 }

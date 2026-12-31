@@ -1,14 +1,194 @@
 {
-  "id": "game-07",
-  "title": "조각 퍼즐",
-  "category": "관찰·집중",
-  "engine": "B",
-  "orientation": ["landscape"],
-  "passScore": 3,
-  "rounds": [
-    {"prompt":{"say":"조각을 맞춰 기차를 만들어 볼까?"},"hint":{"say":"반짝이는 조각을 반짝이는 자리에 놓아 봐."},"praise":{"say":"칙칙폭폭, 기차 완성!"},"layout":"puzzle","pic":"🚂","cols":2,"rows":2},
-    {"prompt":{"say":"코끼리 그림을 맞춰 줘!"},"hint":{"say":"반짝이는 조각을 반짝이는 자리에 놓아 봐."},"praise":{"say":"코끼리 완성!"},"layout":"puzzle","pic":"🐘","cols":2,"rows":2},
-    {"prompt":{"say":"이번엔 조각이 여섯 개야. 기린을 맞춰 볼까?"},"hint":{"say":"반짝이는 조각을 반짝이는 자리에 놓아 봐."},"praise":{"say":"기린 완성!"},"layout":"puzzle","pic":"🦒","cols":3,"rows":2},
-    {"prompt":{"say":"마지막이야! 소방차를 완성해 줘!"},"hint":{"say":"반짝이는 조각을 반짝이는 자리에 놓아 봐."},"praise":{"say":"소방차 완성!"},"layout":"puzzle","pic":"🚒","cols":3,"rows":2}
-  ]
+ "id": "game-07",
+ "title": "조각 퍼즐",
+ "category": "관찰·집중",
+ "engine": "B",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 3,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "조각을 맞춰 기차를 만들어 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "칙칙폭폭, 기차 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🚂",
+   "cols": 2,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "코끼리 그림을 맞춰 줘!"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "코끼리 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🐘",
+   "cols": 2,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "사과 그림을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "사과 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🍎",
+   "cols": 2,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "해바라기 그림을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "해바라기 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🌻",
+   "cols": 2,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "물고기 그림을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "물고기 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🐟",
+   "cols": 2,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "자동차 그림을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "자동차 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🚗",
+   "cols": 2,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "집 그림을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "집 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🏠",
+   "cols": 2,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "이번엔 조각이 여섯 개야. 기린을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "기린 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🦒",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "이번엔 조각이 여섯 개야. 나비 그림을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "나비 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🦋",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "이번엔 조각이 여섯 개야. 로켓 그림을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "로켓 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🚀",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "이번엔 조각이 여섯 개야. 고양이 그림을 맞춰 볼까?"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "고양이 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🐱",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "prompt": {
+    "say": "마지막이야! 소방차를 완성해 줘!"
+   },
+   "hint": {
+    "say": "반짝이는 조각을 반짝이는 자리에 놓아 봐."
+   },
+   "praise": {
+    "say": "소방차 완성!"
+   },
+   "layout": "puzzle",
+   "pic": "🚒",
+   "cols": 3,
+   "rows": 2,
+   "last": true
+  }
+ ],
+ "play": 4
 }

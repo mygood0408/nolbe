@@ -3,8 +3,12 @@
   "title": "한글 따라 쓰기",
   "category": "글",
   "engine": "write",
-  "orientation": ["portrait","landscape"],
+  "orientation": [
+    "portrait",
+    "landscape"
+  ],
   "passScore": 1,
   "stages": true,
-  "rounds": []
+  "rounds": [],
+  "persistHint": true
 }

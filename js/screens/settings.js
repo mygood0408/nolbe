@@ -4,7 +4,7 @@ import { hasPin, setLimit } from '../core/progress.js';
 import { go, GAMES } from '../main.js';
 import { newPin } from './lock.js';
 import { summary, progress } from '../core/ability.js';
-import { STAGES, stage } from '../core/hangul.js';
+import { STAGES, stage, progress as hangulProg, NEED } from '../core/hangul.js';
 import { LEVELED } from '../core/levels.js';
 
 // 제한 값: [기본, 한 칸, 최소, 최대, 단위]
@@ -41,7 +41,7 @@ const PAGES = {
   sound: () => `<div class="row">음성${seg('voice', get('app.voiceMode', 'recorded'), [['recorded', '녹음 음성'], ['tts', '기계 음성']])}</div>
     <p class="note">아이 이름은 글자로만 나오고 녹음 음성은 읽지 않아요.</p>`,
   study: () => `<div class="row">한글 ${seg('hangul', stage(), STAGES.map(([pic], i) => [i + 1, i + 1]))}</div>
-    <p class="note">${stage()}단계 · ${STAGES[stage() - 1][1]}</p>
+    <p class="note">${stage()}단계 · ${STAGES[stage() - 1][1]} · 잘 쓴 글자 ${hangulProg(stage())}/${NEED}</p>
     ${Object.entries(LEVELED).map(([id, [name, n]]) => `<div class="row small">${name}<small> ${progress(id).lv}단계 ${progress(id).n}/10</small>${seg(`lv="${id}" data-v`, get(`app.level.${id}`, 0), [[0, '자동'], ...Array.from({ length: n }, (_, i) => [i + 1, i + 1])])}</div>`).join('')}`,
   run: () => `<div class="row">달리는 속도${seg('speed', get('settings.speed', 'slow'), [['slow', '느림'], ['normal', '보통'], ['fast', '조금 빠름']])}</div>`,
   time() {

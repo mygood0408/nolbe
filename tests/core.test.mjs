@@ -110,20 +110,25 @@ Object.keys = real;
 
 // 14. 한글 단계: 순서대로 3개, 3번 성공하면 위로, 힌트 2번이면 아래로, 다 하면 다음 역
 const H = await import('../js/core/hangul.js');
-assert.deepEqual(H.rounds(2).map(r => r.item), ['아', '야', '어']);
-assert.deepEqual(H.rounds(2).map(r => r.item), ['여', '오', '요']); // 다시 하면 지난번과 다른 것
-set('hangul.last.2', []);
-for (let i = 0; i < 3; i++) H.report(2, { item: '아', assist: 1 }, false);
+const first = H.rounds(1);
+assert.deepEqual(first.map(r => r.item), ['아', '야', '어']); // 모음은 교과서 순서
+assert.ok(first.every(r => r.hide)); // 처음엔 쓰는 순서를 숨긴다
+assert.deepEqual(H.rounds(1).map(r => r.item), ['여', '오', '요']); // 다시 하면 지난번과 다른 것
+set('hangul.last.1', []);
+for (let i = 0; i < 3; i++) H.report(1, { item: '아', assist: 1 }, false);
 assert.equal(get('hangul.assist.아'), 2);
-H.report(2, { item: '아', assist: 2 }, true);
-H.report(2, { item: '아', assist: 2 }, true);
+H.report(1, { item: '아', assist: 2 }, true);
+H.report(1, { item: '아', assist: 2 }, true);
 assert.equal(get('hangul.assist.아'), 1);
-assert.equal(H.rounds(2)[0].intro, H.AGAIN);
-H.ITEMS[2].forEach(i => set(`hangul.assist.${i}`, 3));
-H.report(2, { item: '이', assist: 3 }, false);
-assert.equal(get('hangul.stage'), 3);
-assert.equal(H.ITEMS[4].length, 140);
-assert.equal(H.ITEMS[4][1], '나');
+assert.equal(H.rounds(1)[0].intro, H.AGAIN);
+// 잘 쓴 글자(clean) 10번이면 다음 단계. 3번 했으니 7번 더
+assert.equal(H.progress(1), 3);
+for (let i = 0; i < 6; i++) H.report(1, { item: '이', assist: 3 }, false);
+assert.equal(get('hangul.stage'), 1);
+H.report(1, { item: '이', assist: 3 }, false);
+assert.equal(get('hangul.stage'), 2);
+assert.equal(H.ITEMS[3].length, 140);
+assert.equal(H.ITEMS[3][1], '나');
 
 // 9. 도장 날짜 표시
 assert.equal(P.md('2026-12-08'), '12/8');

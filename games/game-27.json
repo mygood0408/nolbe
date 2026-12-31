@@ -1,14 +1,154 @@
 {
-  "id": "game-27",
-  "title": "날씨 옷",
-  "category": "논리·순서",
-  "engine": "B",
-  "orientation": ["landscape"],
-  "passScore": 2,
-  "fold": true,
-  "rounds": [
-    {"prompt":{"say":"비가 와! 무엇을 챙기면 좋을까?"},"hint":{"say":"비를 막는 우산이랑 장화를 챙겨 봐."},"praise":{"say":"이제 빗속에서도 걱정 없어!"},"wrong":{"say":"음, 비 오는 날에 이건 아닌 것 같아."},"layout":"dress","sky":"🌧️","wear":["umbrella","boots"]},
-    {"prompt":{"say":"햇볕이 쨍쨍해! 무엇을 입을까?"},"hint":{"say":"선글라스랑 반팔 옷을 골라 봐."},"praise":{"say":"시원하게 잘 입었어!"},"wrong":{"say":"음, 더운 날에 이건 아닌 것 같아."},"layout":"dress","sky":"☀️","wear":["glasses","tshirt"]},
-    {"prompt":{"say":"눈이 펑펑 와! 무엇을 입을까?"},"hint":{"say":"목도리랑 두꺼운 옷을 골라 봐."},"praise":{"say":"따뜻하게 잘 입었어!"},"wrong":{"say":"음, 추운 날에 이건 아닌 것 같아."},"layout":"dress","sky":"❄️","wear":["scarf","coat"]}
-  ]
+ "id": "game-27",
+ "title": "날씨 옷",
+ "category": "논리·순서",
+ "engine": "B",
+ "orientation": [
+  "landscape"
+ ],
+ "passScore": 2,
+ "fold": true,
+ "rounds": [
+  {
+   "prompt": {
+    "say": "비가 와! 무엇을 챙기면 좋을까?"
+   },
+   "hint": {
+    "say": "비를 막는 우산이랑 장화를 챙겨 봐."
+   },
+   "praise": {
+    "say": "이제 빗속에서도 걱정 없어!"
+   },
+   "wrong": {
+    "say": "음, 비 오는 날에 이건 아닌 것 같아."
+   },
+   "layout": "dress",
+   "sky": "🌧️",
+   "wear": [
+    "umbrella",
+    "boots"
+   ]
+  },
+  {
+   "prompt": {
+    "say": "햇볕이 쨍쨍해! 무엇을 입을까?"
+   },
+   "hint": {
+    "say": "선글라스랑 반팔 옷을 골라 봐."
+   },
+   "praise": {
+    "say": "시원하게 잘 입었어!"
+   },
+   "wrong": {
+    "say": "음, 더운 날에 이건 아닌 것 같아."
+   },
+   "layout": "dress",
+   "sky": "☀️",
+   "wear": [
+    "glasses",
+    "tshirt"
+   ]
+  },
+  {
+   "prompt": {
+    "say": "눈이 펑펑 와! 무엇을 입을까?"
+   },
+   "hint": {
+    "say": "목도리랑 두꺼운 옷을 골라 봐."
+   },
+   "praise": {
+    "say": "따뜻하게 잘 입었어!"
+   },
+   "wrong": {
+    "say": "음, 추운 날에 이건 아닌 것 같아."
+   },
+   "layout": "dress",
+   "sky": "❄️",
+   "wear": [
+    "scarf",
+    "coat"
+   ]
+  },
+  {
+   "prompt": {
+    "say": "바람이 쌩쌩 불어! 무엇을 입을까?"
+   },
+   "hint": {
+    "say": "목도리랑 두꺼운 옷을 챙겨 봐."
+   },
+   "praise": {
+    "say": "따뜻하게 잘 입었어!"
+   },
+   "wrong": {
+    "say": "음, 바람 부는 날에 이건 아닌 것 같아."
+   },
+   "layout": "dress",
+   "sky": "💨",
+   "wear": [
+    "scarf",
+    "coat"
+   ]
+  },
+  {
+   "prompt": {
+    "say": "바닷가에 놀러 왔어! 무엇을 입을까?"
+   },
+   "hint": {
+    "say": "선글라스랑 반팔 옷을 골라 봐."
+   },
+   "praise": {
+    "say": "신나게 놀 준비 끝!"
+   },
+   "wrong": {
+    "say": "음, 바닷가에서 이건 아닌 것 같아."
+   },
+   "layout": "dress",
+   "sky": "🏖️",
+   "wear": [
+    "glasses",
+    "tshirt"
+   ]
+  },
+  {
+   "prompt": {
+    "say": "소나기가 쏟아져! 무엇을 챙길까?"
+   },
+   "hint": {
+    "say": "우산이랑 장화를 챙겨 봐."
+   },
+   "praise": {
+    "say": "비가 와도 걱정 없어!"
+   },
+   "wrong": {
+    "say": "음, 소나기 오는 날에 이건 아닌 것 같아."
+   },
+   "layout": "dress",
+   "sky": "⛈️",
+   "wear": [
+    "umbrella",
+    "boots"
+   ]
+  },
+  {
+   "prompt": {
+    "say": "꽁꽁 추운 겨울이야! 무엇을 입을까?"
+   },
+   "hint": {
+    "say": "두꺼운 옷이랑 목도리를 골라 봐."
+   },
+   "praise": {
+    "say": "포근하게 잘 입었어!"
+   },
+   "wrong": {
+    "say": "음, 추운 날에 이건 아닌 것 같아."
+   },
+   "layout": "dress",
+   "sky": "🥶",
+   "wear": [
+    "coat",
+    "scarf"
+   ]
+  }
+ ],
+ "play": 3
 }
